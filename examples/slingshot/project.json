@@ -1,0 +1,1042 @@
+{
+ "name": "demo-slingshot",
+ "version": 1,
+ "settings": {
+  "title": "На слом",
+  "width": 960,
+  "height": 540,
+  "scaleMode": "letterbox",
+  "pixelArt": false,
+  "background": "#f7ecd4",
+  "gravity": 820,
+  "startScene": "Menu"
+ },
+ "assets": {
+  "images": [
+   {
+    "name": "landscape",
+    "file": "assets/landscape.png"
+   },
+   {
+    "name": "ground",
+    "file": "assets/ground.png"
+   },
+   {
+    "name": "fork",
+    "file": "assets/fork.png"
+   },
+   {
+    "name": "ball",
+    "file": "assets/ball.png"
+   },
+   {
+    "name": "crate",
+    "file": "assets/crate.png"
+   },
+   {
+    "name": "target",
+    "file": "assets/target.png"
+   },
+   {
+    "name": "barrel",
+    "file": "assets/barrel.png"
+   },
+   {
+    "name": "beam",
+    "file": "assets/beam.png"
+   },
+   {
+    "name": "placard",
+    "file": "assets/placard.png"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "release",
+    "file": "assets/release.wav"
+   },
+   {
+    "name": "blast",
+    "file": "assets/blast.wav"
+   },
+   {
+    "name": "crack",
+    "file": "assets/crack.wav"
+   }
+  ],
+  "fonts": []
+ },
+ "objects": [
+  {
+   "name": "Landscape",
+   "kind": "sprite",
+   "width": 960,
+   "height": 540,
+   "origin": [
+    0.5,
+    0.5
+   ],
+   "collision": "none",
+   "animations": [
+    {
+     "name": "default",
+     "image": "landscape",
+     "frames": [
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Ground",
+   "kind": "sprite",
+   "width": 960,
+   "height": 78,
+   "origin": [
+    0.5,
+    0.5
+   ],
+   "collision": "box",
+   "animations": [
+    {
+     "name": "default",
+     "image": "ground",
+     "frames": [
+      0
+     ]
+    }
+   ],
+   "behaviors": [
+    {
+     "type": "physics",
+     "bodyType": 1,
+     "friction": 0.8
+    }
+   ]
+  },
+  {
+   "name": "Fork",
+   "kind": "sprite",
+   "width": 72,
+   "height": 98,
+   "origin": [
+    0.5,
+    0.5
+   ],
+   "collision": "none",
+   "animations": [
+    {
+     "name": "default",
+     "image": "fork",
+     "frames": [
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Ball",
+   "kind": "sprite",
+   "width": 40,
+   "height": 40,
+   "origin": [
+    0.5,
+    0.5
+   ],
+   "collision": "circle",
+   "animations": [
+    {
+     "name": "default",
+     "image": "ball",
+     "frames": [
+      0
+     ]
+    }
+   ],
+   "behaviors": [
+    {
+     "type": "physics",
+     "bodyType": 1,
+     "density": 3.5,
+     "friction": 0.55,
+     "elasticity": 0.22
+    }
+   ]
+  },
+  {
+   "name": "Crate",
+   "kind": "sprite",
+   "width": 52,
+   "height": 52,
+   "origin": [
+    0.5,
+    0.5
+   ],
+   "collision": "box",
+   "animations": [
+    {
+     "name": "default",
+     "image": "crate",
+     "frames": [
+      0
+     ]
+    }
+   ],
+   "behaviors": [
+    {
+     "type": "physics",
+     "density": 0.8,
+     "friction": 0.7,
+     "elasticity": 0.08
+    }
+   ],
+   "script": "scripts/Crate.js",
+   "tags": [
+    "Structure"
+   ]
+  },
+  {
+   "name": "Splinters",
+   "kind": "particles",
+   "width": 10,
+   "height": 10,
+   "collision": "none",
+   "particles": {
+    "rate": 0,
+    "burst": 12,
+    "lifeMin": 0.22,
+    "lifeMax": 0.48,
+    "speedMin": 50,
+    "speedMax": 170,
+    "gravity": 360,
+    "sizeStart": 6,
+    "sizeEnd": 1,
+    "colorStart": "#f5bd73",
+    "colorEnd": "#8a5239",
+    "alphaStart": 1,
+    "alphaEnd": 0,
+    "duration": 0.05,
+    "destroyWhenDone": true
+   }
+  },
+  {
+   "name": "Status",
+   "kind": "text",
+   "width": 580,
+   "height": 55,
+   "origin": [
+    0,
+    0
+   ],
+   "collision": "none",
+   "text": "",
+   "font": "sans-serif",
+   "fontSize": 35,
+   "color": "#294b42",
+   "bold": true,
+   "align": "left",
+   "valign": "center"
+  },
+  {
+   "name": "Hint",
+   "kind": "text",
+   "width": 690,
+   "height": 32,
+   "origin": [
+    0,
+    0
+   ],
+   "collision": "none",
+   "text": "",
+   "font": "sans-serif",
+   "fontSize": 19,
+   "color": "#40594c",
+   "bold": false,
+   "align": "left",
+   "valign": "center"
+  },
+  {
+   "name": "Counter",
+   "kind": "text",
+   "width": 210,
+   "height": 38,
+   "origin": [
+    0,
+    0
+   ],
+   "collision": "none",
+   "text": "",
+   "font": "sans-serif",
+   "fontSize": 20,
+   "color": "#294b42",
+   "bold": true,
+   "align": "right",
+   "valign": "center"
+  },
+  {
+   "name": "Target",
+   "kind": "sprite",
+   "width": 52,
+   "height": 52,
+   "origin": [
+    0.5,
+    0.5
+   ],
+   "collision": "box",
+   "animations": [
+    {
+     "name": "default",
+     "image": "target",
+     "frames": [
+      0
+     ]
+    }
+   ],
+   "behaviors": [
+    {
+     "type": "physics",
+     "density": 0.8,
+     "friction": 0.7,
+     "elasticity": 0.08
+    }
+   ],
+   "script": "scripts/Crate.js",
+   "tags": [
+    "Structure"
+   ]
+  },
+  {
+   "name": "Barrel",
+   "kind": "sprite",
+   "width": 48,
+   "height": 52,
+   "origin": [
+    0.5,
+    0.5
+   ],
+   "collision": "box",
+   "animations": [
+    {
+     "name": "default",
+     "image": "barrel",
+     "frames": [
+      0
+     ]
+    }
+   ],
+   "behaviors": [
+    {
+     "type": "physics",
+     "density": 0.8,
+     "friction": 0.7,
+     "elasticity": 0.08
+    }
+   ],
+   "script": "scripts/Crate.js",
+   "tags": [
+    "Structure"
+   ]
+  },
+  {
+   "name": "Beam",
+   "kind": "sprite",
+   "width": 152,
+   "height": 16,
+   "origin": [
+    0.5,
+    0.5
+   ],
+   "collision": "box",
+   "animations": [
+    {
+     "name": "default",
+     "image": "beam",
+     "frames": [
+      0
+     ]
+    }
+   ],
+   "behaviors": [
+    {
+     "type": "physics",
+     "density": 0.8,
+     "friction": 0.7,
+     "elasticity": 0.08
+    }
+   ],
+   "script": "scripts/Crate.js",
+   "tags": [
+    "Structure"
+   ]
+  },
+  {
+   "name": "Placard",
+   "kind": "sprite",
+   "animations": [
+    {
+     "name": "default",
+     "image": "placard",
+     "frames": [
+      0
+     ]
+    }
+   ],
+   "width": 550,
+   "height": 364,
+   "origin": [
+    0,
+    0
+   ],
+   "collision": "none"
+  },
+  {
+   "name": "SceneLink",
+   "kind": "text",
+   "width": 255,
+   "height": 48,
+   "origin": [
+    0,
+    0
+   ],
+   "collision": "box",
+   "font": "sans-serif",
+   "fontSize": 20,
+   "color": "#27594e",
+   "bold": true,
+   "align": "left",
+   "valign": "center",
+   "script": "scripts/SceneLink.js",
+   "vars": {
+    "destination": "Race",
+    "shortcut": "enter"
+   },
+   "behaviors": [
+    {
+     "type": "button"
+    }
+   ]
+  },
+  {
+   "name": "SoundSwitch",
+   "kind": "text",
+   "width": 160,
+   "height": 44,
+   "origin": [
+    0,
+    0
+   ],
+   "collision": "box",
+   "font": "sans-serif",
+   "fontSize": 16,
+   "color": "#4a6256",
+   "bold": true,
+   "align": "left",
+   "valign": "center",
+   "script": "scripts/SoundSwitch.js",
+   "vars": {},
+   "behaviors": [
+    {
+     "type": "button"
+    }
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "name": "Menu",
+   "width": 960,
+   "height": 540,
+   "background": "#f7ecd4",
+   "layers": [
+    {
+     "name": "Background"
+    },
+    {
+     "name": "Main"
+    },
+    {
+     "name": "UI",
+     "parallax": [
+      0,
+      0
+     ],
+     "zoomRate": 0
+    }
+   ],
+   "instances": [
+    {
+     "type": "Landscape",
+     "x": 480,
+     "y": 270,
+     "layer": "Main"
+    },
+    {
+     "type": "Fork",
+     "x": 174,
+     "y": 414,
+     "layer": "Main"
+    },
+    {
+     "type": "Ground",
+     "x": 480,
+     "y": 501,
+     "layer": "Main"
+    },
+    {
+     "type": "Placard",
+     "x": 205,
+     "y": 78,
+     "layer": "UI"
+    },
+    {
+     "type": "Status",
+     "x": 236,
+     "y": 103,
+     "layer": "UI",
+     "text": "На слом",
+     "width": 495,
+     "name": "title"
+    },
+    {
+     "type": "Hint",
+     "x": 236,
+     "y": 184,
+     "layer": "UI",
+     "text": "Три заказа в мастерской. Разбейте все мишени\nза отведённое число бросков.",
+     "width": 490,
+     "height": 80,
+     "name": "summary"
+    },
+    {
+     "type": "SceneLink",
+     "x": 236,
+     "y": 280,
+     "layer": "UI",
+     "text": "Начать   [Enter]",
+     "vars": {
+      "destination": "Yard",
+      "shortcut": "enter"
+     },
+     "name": "start"
+    },
+    {
+     "type": "SoundSwitch",
+     "x": 236,
+     "y": 352,
+     "layer": "UI",
+     "text": "Звук: вкл."
+    }
+   ]
+  },
+  {
+   "name": "Yard",
+   "width": 960,
+   "height": 540,
+   "background": "#f7ecd4",
+   "script": "scripts/Yard.js",
+   "layers": [
+    {
+     "name": "Background"
+    },
+    {
+     "name": "Main"
+    },
+    {
+     "name": "UI",
+     "parallax": [
+      0,
+      0
+     ],
+     "zoomRate": 0
+    }
+   ],
+   "instances": [
+    {
+     "type": "Landscape",
+     "x": 480,
+     "y": 270,
+     "layer": "Background"
+    },
+    {
+     "type": "Ground",
+     "x": 480,
+     "y": 501,
+     "layer": "Main",
+     "name": "ground"
+    },
+    {
+     "type": "Fork",
+     "x": 174,
+     "y": 414,
+     "layer": "Background"
+    },
+    {
+     "type": "Ball",
+     "x": 174,
+     "y": 373,
+     "layer": "Main",
+     "name": "ball"
+    },
+    {
+     "type": "Status",
+     "x": 36,
+     "y": 24,
+     "layer": "UI",
+     "name": "status",
+     "text": "Разбейте башню"
+    },
+    {
+     "type": "Hint",
+     "x": 37,
+     "y": 82,
+     "layer": "UI",
+     "name": "hint",
+     "text": "Оттяните шар назад и отпустите.",
+     "height": 64,
+     "width": 710
+    },
+    {
+     "type": "Counter",
+     "x": 714,
+     "y": 34,
+     "layer": "UI",
+     "name": "counter",
+     "text": "Броски: 0"
+    },
+    {
+     "type": "Hint",
+     "x": 38,
+     "y": 130,
+     "layer": "UI",
+     "text": "W/S или ↑↓: угол   ·   A/D или ←→: натяжение   ·   Пробел: бросок",
+     "props": {
+      "fontSize": 17
+     }
+    },
+    {
+     "type": "SceneLink",
+     "x": 733,
+     "y": 78,
+     "layer": "UI",
+     "text": "Меню",
+     "vars": {
+      "destination": "Menu",
+      "shortcut": "escape"
+     },
+     "width": 74,
+     "name": "menu",
+     "props": {
+      "fontSize": 16
+     }
+    },
+    {
+     "type": "SoundSwitch",
+     "x": 812,
+     "y": 78,
+     "layer": "UI",
+     "text": "Звук: вкл.",
+     "width": 126
+    },
+    {
+     "type": "Crate",
+     "x": 615,
+     "y": 436,
+     "layer": "Main"
+    },
+    {
+     "type": "Target",
+     "x": 615,
+     "y": 384,
+     "layer": "Main"
+    }
+   ]
+  },
+  {
+   "name": "Supports",
+   "width": 960,
+   "height": 540,
+   "background": "#f7ecd4",
+   "script": "scripts/Yard.js",
+   "layers": [
+    {
+     "name": "Background"
+    },
+    {
+     "name": "Main"
+    },
+    {
+     "name": "UI",
+     "parallax": [
+      0,
+      0
+     ],
+     "zoomRate": 0
+    }
+   ],
+   "instances": [
+    {
+     "type": "Landscape",
+     "x": 480,
+     "y": 270,
+     "layer": "Background"
+    },
+    {
+     "type": "Ground",
+     "x": 480,
+     "y": 501,
+     "layer": "Main",
+     "name": "ground"
+    },
+    {
+     "type": "Fork",
+     "x": 174,
+     "y": 414,
+     "layer": "Background"
+    },
+    {
+     "type": "Ball",
+     "x": 174,
+     "y": 373,
+     "layer": "Main",
+     "name": "ball"
+    },
+    {
+     "type": "Status",
+     "x": 36,
+     "y": 24,
+     "layer": "UI",
+     "name": "status",
+     "text": "Разбейте башню"
+    },
+    {
+     "type": "Hint",
+     "x": 37,
+     "y": 82,
+     "layer": "UI",
+     "name": "hint",
+     "text": "Оттяните шар назад и отпустите.",
+     "height": 64,
+     "width": 710
+    },
+    {
+     "type": "Counter",
+     "x": 714,
+     "y": 34,
+     "layer": "UI",
+     "name": "counter",
+     "text": "Броски: 0"
+    },
+    {
+     "type": "Hint",
+     "x": 38,
+     "y": 130,
+     "layer": "UI",
+     "text": "W/S или ↑↓: угол   ·   A/D или ←→: натяжение   ·   Пробел: бросок",
+     "props": {
+      "fontSize": 17
+     }
+    },
+    {
+     "type": "SceneLink",
+     "x": 733,
+     "y": 78,
+     "layer": "UI",
+     "text": "Меню",
+     "vars": {
+      "destination": "Menu",
+      "shortcut": "escape"
+     },
+     "width": 74,
+     "name": "menu",
+     "props": {
+      "fontSize": 16
+     }
+    },
+    {
+     "type": "SoundSwitch",
+     "x": 812,
+     "y": 78,
+     "layer": "UI",
+     "text": "Звук: вкл.",
+     "width": 126
+    },
+    {
+     "type": "Crate",
+     "x": 648,
+     "y": 436,
+     "layer": "Main"
+    },
+    {
+     "type": "Crate",
+     "x": 746,
+     "y": 436,
+     "layer": "Main"
+    },
+    {
+     "type": "Beam",
+     "x": 697,
+     "y": 402,
+     "layer": "Main"
+    },
+    {
+     "type": "Target",
+     "x": 648,
+     "y": 368,
+     "layer": "Main"
+    },
+    {
+     "type": "Target",
+     "x": 746,
+     "y": 368,
+     "layer": "Main"
+    }
+   ]
+  },
+  {
+   "name": "Foundry",
+   "width": 960,
+   "height": 540,
+   "background": "#f7ecd4",
+   "script": "scripts/Yard.js",
+   "layers": [
+    {
+     "name": "Background"
+    },
+    {
+     "name": "Main"
+    },
+    {
+     "name": "UI",
+     "parallax": [
+      0,
+      0
+     ],
+     "zoomRate": 0
+    }
+   ],
+   "instances": [
+    {
+     "type": "Landscape",
+     "x": 480,
+     "y": 270,
+     "layer": "Background"
+    },
+    {
+     "type": "Ground",
+     "x": 480,
+     "y": 501,
+     "layer": "Main",
+     "name": "ground"
+    },
+    {
+     "type": "Fork",
+     "x": 174,
+     "y": 414,
+     "layer": "Background"
+    },
+    {
+     "type": "Ball",
+     "x": 174,
+     "y": 373,
+     "layer": "Main",
+     "name": "ball"
+    },
+    {
+     "type": "Status",
+     "x": 36,
+     "y": 24,
+     "layer": "UI",
+     "name": "status",
+     "text": "Разбейте башню"
+    },
+    {
+     "type": "Hint",
+     "x": 37,
+     "y": 82,
+     "layer": "UI",
+     "name": "hint",
+     "text": "Оттяните шар назад и отпустите.",
+     "height": 64,
+     "width": 710
+    },
+    {
+     "type": "Counter",
+     "x": 714,
+     "y": 34,
+     "layer": "UI",
+     "name": "counter",
+     "text": "Броски: 0"
+    },
+    {
+     "type": "Hint",
+     "x": 38,
+     "y": 130,
+     "layer": "UI",
+     "text": "W/S или ↑↓: угол   ·   A/D или ←→: натяжение   ·   Пробел: бросок",
+     "props": {
+      "fontSize": 17
+     }
+    },
+    {
+     "type": "SceneLink",
+     "x": 733,
+     "y": 78,
+     "layer": "UI",
+     "text": "Меню",
+     "vars": {
+      "destination": "Menu",
+      "shortcut": "escape"
+     },
+     "width": 74,
+     "name": "menu",
+     "props": {
+      "fontSize": 16
+     }
+    },
+    {
+     "type": "SoundSwitch",
+     "x": 812,
+     "y": 78,
+     "layer": "UI",
+     "text": "Звук: вкл.",
+     "width": 126
+    },
+    {
+     "type": "Barrel",
+     "x": 584,
+     "y": 436,
+     "layer": "Main"
+    },
+    {
+     "type": "Barrel",
+     "x": 692,
+     "y": 436,
+     "layer": "Main"
+    },
+    {
+     "type": "Target",
+     "x": 768,
+     "y": 436,
+     "layer": "Main"
+    },
+    {
+     "type": "Target",
+     "x": 768,
+     "y": 384,
+     "layer": "Main"
+    }
+   ]
+  },
+  {
+   "name": "Result",
+   "width": 960,
+   "height": 540,
+   "background": "#f7ecd4",
+   "script": "scripts/Result.js",
+   "layers": [
+    {
+     "name": "Background"
+    },
+    {
+     "name": "Main"
+    },
+    {
+     "name": "UI",
+     "parallax": [
+      0,
+      0
+     ],
+     "zoomRate": 0
+    }
+   ],
+   "instances": [
+    {
+     "type": "Landscape",
+     "x": 480,
+     "y": 270,
+     "layer": "Main"
+    },
+    {
+     "type": "Fork",
+     "x": 174,
+     "y": 414,
+     "layer": "Main"
+    },
+    {
+     "type": "Ground",
+     "x": 480,
+     "y": 501,
+     "layer": "Main"
+    },
+    {
+     "type": "Placard",
+     "x": 205,
+     "y": 78,
+     "layer": "UI"
+    },
+    {
+     "type": "Status",
+     "x": 236,
+     "y": 103,
+     "layer": "UI",
+     "text": "Заказ завершён",
+     "width": 495,
+     "name": "title"
+    },
+    {
+     "type": "Hint",
+     "x": 236,
+     "y": 184,
+     "layer": "UI",
+     "text": "Результат броска",
+     "width": 490,
+     "height": 80,
+     "name": "summary"
+    },
+    {
+     "type": "SceneLink",
+     "x": 236,
+     "y": 259,
+     "layer": "UI",
+     "text": "Дальше   [Enter]",
+     "vars": {
+      "destination": "Supports",
+      "shortcut": "enter"
+     },
+     "name": "next"
+    },
+    {
+     "type": "SceneLink",
+     "x": 236,
+     "y": 313,
+     "layer": "UI",
+     "text": "Ещё раз   [R]",
+     "vars": {
+      "destination": "Yard",
+      "shortcut": "r"
+     },
+     "name": "retry"
+    },
+    {
+     "type": "SceneLink",
+     "x": 236,
+     "y": 370,
+     "layer": "UI",
+     "text": "В меню   [Esc]",
+     "vars": {
+      "destination": "Menu",
+      "shortcut": "escape"
+     },
+     "name": "menu"
+    },
+    {
+     "type": "SoundSwitch",
+     "x": 545,
+     "y": 370,
+     "layer": "UI",
+     "text": "Звук: вкл."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+[workspace]
+members = ["engine", "cli"]
+resolver = "2"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+# keep wasm custom sections for wasm-bindgen (names are removed by wasm-bindgen flags)
+[profile.release.package.iskra-engine]
+strip = "none"
+debug = false

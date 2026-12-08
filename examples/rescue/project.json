@@ -1,0 +1,846 @@
+{
+  "name": "Точно на борт",
+  "version": 1,
+  "settings": {
+    "title": "Точно на борт",
+    "width": 800,
+    "height": 480,
+    "startScene": "Menu",
+    "scaleMode": "letterbox",
+    "pixelArt": true,
+    "gravity": 780,
+    "background": "#122632"
+  },
+  "assets": {
+    "images": [
+      {
+        "name": "cover",
+        "file": "assets/cover.png"
+      },
+      {
+        "name": "crane",
+        "file": "assets/crane.png"
+      },
+      {
+        "name": "deck",
+        "file": "assets/deck.png"
+      },
+      {
+        "name": "harbour",
+        "file": "assets/harbour.png"
+      },
+      {
+        "name": "rail",
+        "file": "assets/rail.png"
+      }
+    ],
+    "sounds": [
+      {
+        "name": "release",
+        "file": "assets/release.wav"
+      },
+      {
+        "name": "signal",
+        "file": "assets/signal.wav"
+      }
+    ],
+    "fonts": []
+  },
+  "objects": [
+    {
+      "name": "Cover",
+      "kind": "sprite",
+      "width": 800,
+      "height": 480,
+      "origin": [
+        0.5,
+        0.5
+      ],
+      "collision": "none",
+      "animations": [
+        {
+          "name": "default",
+          "image": "cover",
+          "frames": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Title",
+      "kind": "text",
+      "width": 385,
+      "height": 72,
+      "origin": [
+        0,
+        0
+      ],
+      "collision": "none",
+      "font": "sans-serif",
+      "fontSize": 38,
+      "color": "#fff4db",
+      "bold": true
+    },
+    {
+      "name": "Brief",
+      "kind": "text",
+      "width": 364,
+      "height": 165,
+      "origin": [
+        0,
+        0
+      ],
+      "collision": "none",
+      "font": "sans-serif",
+      "fontSize": 18,
+      "color": "#d3e2de",
+      "lineHeight": 1.25
+    },
+    {
+      "name": "Readout",
+      "kind": "text",
+      "width": 560,
+      "height": 45,
+      "origin": [
+        0,
+        0
+      ],
+      "collision": "none",
+      "font": "sans-serif",
+      "fontSize": 22,
+      "color": "#ffcc90",
+      "bold": true
+    },
+    {
+      "name": "SceneLink",
+      "kind": "text",
+      "width": 210,
+      "height": 48,
+      "origin": [
+        0,
+        0
+      ],
+      "collision": "box",
+      "font": "sans-serif",
+      "fontSize": 18,
+      "color": "#ffcc90",
+      "bold": true,
+      "align": "left",
+      "valign": "center",
+      "script": "scripts/SceneLink.js",
+      "vars": {
+        "destination": "Harbour",
+        "shortcut": "enter"
+      },
+      "behaviors": [
+        {
+          "type": "button"
+        }
+      ]
+    },
+    {
+      "name": "SoundSwitch",
+      "kind": "text",
+      "width": 160,
+      "height": 44,
+      "origin": [
+        0,
+        0
+      ],
+      "collision": "box",
+      "font": "sans-serif",
+      "fontSize": 16,
+      "color": "#ffcc90",
+      "bold": true,
+      "align": "left",
+      "valign": "center",
+      "script": "scripts/SoundSwitch.js",
+      "vars": {},
+      "behaviors": [
+        {
+          "type": "button"
+        }
+      ]
+    },
+    {
+      "name": "Sky",
+      "kind": "sprite",
+      "width": 800,
+      "height": 480,
+      "origin": [
+        0.5,
+        0.5
+      ],
+      "collision": "none",
+      "animations": [
+        {
+          "name": "default",
+          "image": "harbour",
+          "frames": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Rail",
+      "kind": "tiled",
+      "width": 800,
+      "height": 12,
+      "image": "rail",
+      "origin": [
+        0,
+        0
+      ],
+      "collision": "none"
+    },
+    {
+      "name": "Crane",
+      "kind": "sprite",
+      "width": 48,
+      "height": 24,
+      "origin": [
+        0.5,
+        0.5
+      ],
+      "behaviors": [
+        {
+          "type": "physics",
+          "bodyType": 2
+        }
+      ],
+      "vars": {
+        "speed": 145
+      },
+      "collision": "box",
+      "animations": [
+        {
+          "name": "default",
+          "image": "crane",
+          "frames": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Deck",
+      "kind": "sprite",
+      "width": 166,
+      "height": 32,
+      "origin": [
+        0.5,
+        0.5
+      ],
+      "behaviors": [
+        {
+          "type": "physics",
+          "bodyType": 1,
+          "friction": 0.85
+        }
+      ],
+      "collision": "box",
+      "animations": [
+        {
+          "name": "default",
+          "image": "deck",
+          "frames": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "RagdollTorso",
+      "kind": "sprite",
+      "width": 24,
+      "height": 36,
+      "behaviors": [
+        {
+          "type": "physics"
+        }
+      ],
+      "vars": {},
+      "tags": [],
+      "origin": [
+        0.5,
+        0.5
+      ],
+      "collision": "box",
+      "animations": [
+        {
+          "name": "default",
+          "image": "",
+          "frameWidth": 0,
+          "frameHeight": 0,
+          "frames": [
+            0
+          ],
+          "speed": 8,
+          "loop": true
+        }
+      ],
+      "ragdollPart": "Torso",
+      "color": "#ffa95e",
+      "folder": "Ragdoll"
+    },
+    {
+      "name": "RagdollHead",
+      "kind": "sprite",
+      "width": 18,
+      "height": 18,
+      "behaviors": [
+        {
+          "type": "physics"
+        }
+      ],
+      "vars": {},
+      "tags": [],
+      "origin": [
+        0.5,
+        0.5
+      ],
+      "collision": "box",
+      "animations": [
+        {
+          "name": "default",
+          "image": "",
+          "frameWidth": 0,
+          "frameHeight": 0,
+          "frames": [
+            0
+          ],
+          "speed": 8,
+          "loop": true
+        }
+      ],
+      "ragdollPart": "Head",
+      "color": "#dba476",
+      "folder": "Ragdoll"
+    },
+    {
+      "name": "RagdollUpperArm",
+      "kind": "sprite",
+      "width": 9,
+      "height": 18,
+      "behaviors": [
+        {
+          "type": "physics"
+        }
+      ],
+      "vars": {},
+      "tags": [],
+      "origin": [
+        0.5,
+        0.5
+      ],
+      "collision": "box",
+      "animations": [
+        {
+          "name": "default",
+          "image": "",
+          "frameWidth": 0,
+          "frameHeight": 0,
+          "frames": [
+            0
+          ],
+          "speed": 8,
+          "loop": true
+        }
+      ],
+      "ragdollPart": "UpperArm",
+      "color": "#ffa95e",
+      "folder": "Ragdoll"
+    },
+    {
+      "name": "RagdollForearm",
+      "kind": "sprite",
+      "width": 8,
+      "height": 16,
+      "behaviors": [
+        {
+          "type": "physics"
+        }
+      ],
+      "vars": {},
+      "tags": [],
+      "origin": [
+        0.5,
+        0.5
+      ],
+      "collision": "box",
+      "animations": [
+        {
+          "name": "default",
+          "image": "",
+          "frameWidth": 0,
+          "frameHeight": 0,
+          "frames": [
+            0
+          ],
+          "speed": 8,
+          "loop": true
+        }
+      ],
+      "ragdollPart": "Forearm",
+      "color": "#dba476",
+      "folder": "Ragdoll"
+    },
+    {
+      "name": "RagdollThigh",
+      "kind": "sprite",
+      "width": 10,
+      "height": 20,
+      "behaviors": [
+        {
+          "type": "physics"
+        }
+      ],
+      "vars": {},
+      "tags": [],
+      "origin": [
+        0.5,
+        0.5
+      ],
+      "collision": "box",
+      "animations": [
+        {
+          "name": "default",
+          "image": "",
+          "frameWidth": 0,
+          "frameHeight": 0,
+          "frames": [
+            0
+          ],
+          "speed": 8,
+          "loop": true
+        }
+      ],
+      "ragdollPart": "Thigh",
+      "color": "#435677",
+      "folder": "Ragdoll"
+    },
+    {
+      "name": "RagdollShin",
+      "kind": "sprite",
+      "width": 9,
+      "height": 20,
+      "behaviors": [
+        {
+          "type": "physics"
+        }
+      ],
+      "vars": {},
+      "tags": [],
+      "origin": [
+        0.5,
+        0.5
+      ],
+      "collision": "box",
+      "animations": [
+        {
+          "name": "default",
+          "image": "",
+          "frameWidth": 0,
+          "frameHeight": 0,
+          "frames": [
+            0
+          ],
+          "speed": 8,
+          "loop": true
+        }
+      ],
+      "ragdollPart": "Shin",
+      "color": "#687c9a",
+      "folder": "Ragdoll"
+    }
+  ],
+  "scenes": [
+    {
+      "name": "Menu",
+      "width": 800,
+      "height": 480,
+      "layers": [
+        {
+          "name": "Background"
+        },
+        {
+          "name": "Rigging"
+        },
+        {
+          "name": "Main"
+        },
+        {
+          "name": "UI",
+          "parallax": [
+            0,
+            0
+          ],
+          "zoomRate": 0
+        }
+      ],
+      "instances": [
+        {
+          "type": "Cover",
+          "x": 400,
+          "y": 240,
+          "layer": "Background"
+        },
+        {
+          "type": "Title",
+          "x": 28,
+          "y": 67,
+          "layer": "UI",
+          "text": "Точно на борт"
+        },
+        {
+          "type": "Brief",
+          "x": 28,
+          "y": 146,
+          "layer": "UI",
+          "text": "Отцепите спасательный манекен над баржей. Чем ближе к центру палубы он останется, тем выше оценка.\n\nПробел или касание экрана — отцепить трос."
+        },
+        {
+          "type": "SceneLink",
+          "x": 28,
+          "y": 318,
+          "layer": "UI",
+          "text": "Начать   [Enter]",
+          "vars": {
+            "destination": "Harbour",
+            "shortcut": "enter"
+          }
+        },
+        {
+          "type": "SoundSwitch",
+          "x": 28,
+          "y": 384,
+          "layer": "UI"
+        }
+      ]
+    },
+    {
+      "name": "Harbour",
+      "width": 800,
+      "height": 480,
+      "layers": [
+        {
+          "name": "Background"
+        },
+        {
+          "name": "Rigging"
+        },
+        {
+          "name": "Main"
+        },
+        {
+          "name": "UI",
+          "parallax": [
+            0,
+            0
+          ],
+          "zoomRate": 0
+        }
+      ],
+      "instances": [
+        {
+          "type": "Sky",
+          "x": 400,
+          "y": 240,
+          "layer": "Background"
+        },
+        {
+          "type": "Rail",
+          "x": 0,
+          "y": 68,
+          "layer": "Background"
+        },
+        {
+          "type": "Crane",
+          "x": 100,
+          "y": 78,
+          "layer": "Main",
+          "name": "crane"
+        },
+        {
+          "type": "Deck",
+          "x": 526,
+          "y": 393,
+          "layer": "Main",
+          "name": "deck"
+        },
+        {
+          "type": "Readout",
+          "x": 20,
+          "y": 16,
+          "layer": "UI",
+          "name": "status",
+          "text": "Пробел или касание — отцепить трос"
+        },
+        {
+          "type": "RagdollTorso",
+          "layer": "Main",
+          "x": 100,
+          "y": 176,
+          "refId": "114d2afb-792f-4ee5-b330-24f6ca325dfa",
+          "name": "worker"
+        },
+        {
+          "type": "RagdollHead",
+          "layer": "Main",
+          "x": 100,
+          "y": 147,
+          "refId": "71ff360b-bb74-41ff-aec7-336e4d5b594e"
+        },
+        {
+          "type": "RagdollUpperArm",
+          "layer": "Main",
+          "x": 82,
+          "y": 168,
+          "refId": "663bc8a8-6a69-44d4-b261-3b98fae3e4ad"
+        },
+        {
+          "type": "RagdollForearm",
+          "layer": "Main",
+          "x": 82,
+          "y": 187,
+          "refId": "97e6de86-9a05-4b9a-a37c-7dae079ed1d0"
+        },
+        {
+          "type": "RagdollThigh",
+          "layer": "Main",
+          "x": 93,
+          "y": 206,
+          "refId": "00dba518-32b8-461f-839f-30c84a608dea"
+        },
+        {
+          "type": "RagdollShin",
+          "layer": "Main",
+          "x": 93,
+          "y": 228,
+          "refId": "35920a8f-414a-4004-806e-1edf9a20f891"
+        },
+        {
+          "type": "RagdollUpperArm",
+          "layer": "Main",
+          "x": 118,
+          "y": 168,
+          "refId": "29d4a3e9-95e9-438d-a55b-8d73443c58a9"
+        },
+        {
+          "type": "RagdollForearm",
+          "layer": "Main",
+          "x": 118,
+          "y": 187,
+          "refId": "d009222f-6d7c-4675-ab7a-c550b983229c"
+        },
+        {
+          "type": "RagdollThigh",
+          "layer": "Main",
+          "x": 107,
+          "y": 206,
+          "refId": "7e77dffb-a5ad-4628-8a8a-b0db2d4991e9"
+        },
+        {
+          "type": "RagdollShin",
+          "layer": "Main",
+          "x": 107,
+          "y": 228,
+          "refId": "7e5ce8cf-4f20-46a6-96ce-118df23c5749"
+        }
+      ],
+      "script": "scripts/Harbour.js",
+      "joints": [
+        {
+          "kind": "revolute",
+          "a": "114d2afb-792f-4ee5-b330-24f6ca325dfa",
+          "b": "71ff360b-bb74-41ff-aec7-336e4d5b594e",
+          "from": {
+            "x": 0,
+            "y": -19
+          },
+          "to": {
+            "x": 0,
+            "y": 10
+          }
+        },
+        {
+          "kind": "revolute",
+          "a": "114d2afb-792f-4ee5-b330-24f6ca325dfa",
+          "b": "663bc8a8-6a69-44d4-b261-3b98fae3e4ad",
+          "from": {
+            "x": -13,
+            "y": -15
+          },
+          "to": {
+            "x": 5,
+            "y": -7
+          }
+        },
+        {
+          "kind": "revolute",
+          "a": "663bc8a8-6a69-44d4-b261-3b98fae3e4ad",
+          "b": "97e6de86-9a05-4b9a-a37c-7dae079ed1d0",
+          "from": {
+            "x": 0,
+            "y": 10
+          },
+          "to": {
+            "x": 0,
+            "y": -9
+          }
+        },
+        {
+          "kind": "revolute",
+          "a": "114d2afb-792f-4ee5-b330-24f6ca325dfa",
+          "b": "00dba518-32b8-461f-839f-30c84a608dea",
+          "from": {
+            "x": -7,
+            "y": 19
+          },
+          "to": {
+            "x": 0,
+            "y": -11
+          }
+        },
+        {
+          "kind": "revolute",
+          "a": "00dba518-32b8-461f-839f-30c84a608dea",
+          "b": "35920a8f-414a-4004-806e-1edf9a20f891",
+          "from": {
+            "x": 0,
+            "y": 11
+          },
+          "to": {
+            "x": 0,
+            "y": -11
+          }
+        },
+        {
+          "kind": "revolute",
+          "a": "114d2afb-792f-4ee5-b330-24f6ca325dfa",
+          "b": "29d4a3e9-95e9-438d-a55b-8d73443c58a9",
+          "from": {
+            "x": 13,
+            "y": -15
+          },
+          "to": {
+            "x": -5,
+            "y": -7
+          }
+        },
+        {
+          "kind": "revolute",
+          "a": "29d4a3e9-95e9-438d-a55b-8d73443c58a9",
+          "b": "d009222f-6d7c-4675-ab7a-c550b983229c",
+          "from": {
+            "x": 0,
+            "y": 10
+          },
+          "to": {
+            "x": 0,
+            "y": -9
+          }
+        },
+        {
+          "kind": "revolute",
+          "a": "114d2afb-792f-4ee5-b330-24f6ca325dfa",
+          "b": "7e77dffb-a5ad-4628-8a8a-b0db2d4991e9",
+          "from": {
+            "x": 7,
+            "y": 19
+          },
+          "to": {
+            "x": 0,
+            "y": -11
+          }
+        },
+        {
+          "kind": "revolute",
+          "a": "7e77dffb-a5ad-4628-8a8a-b0db2d4991e9",
+          "b": "7e5ce8cf-4f20-46a6-96ce-118df23c5749",
+          "from": {
+            "x": 0,
+            "y": 11
+          },
+          "to": {
+            "x": 0,
+            "y": -11
+          }
+        }
+      ]
+    },
+    {
+      "name": "Result",
+      "width": 800,
+      "height": 480,
+      "layers": [
+        {
+          "name": "Background"
+        },
+        {
+          "name": "Rigging"
+        },
+        {
+          "name": "Main"
+        },
+        {
+          "name": "UI",
+          "parallax": [
+            0,
+            0
+          ],
+          "zoomRate": 0
+        }
+      ],
+      "instances": [
+        {
+          "type": "Cover",
+          "x": 400,
+          "y": 240,
+          "layer": "Background"
+        },
+        {
+          "type": "Title",
+          "x": 28,
+          "y": 68,
+          "layer": "UI",
+          "name": "title",
+          "text": "Итог смены"
+        },
+        {
+          "type": "Brief",
+          "x": 28,
+          "y": 153,
+          "layer": "UI",
+          "name": "summary",
+          "text": "Раунд завершён."
+        },
+        {
+          "type": "SceneLink",
+          "x": 28,
+          "y": 296,
+          "layer": "UI",
+          "text": "Ещё раз   [Enter]",
+          "vars": {
+            "destination": "Harbour",
+            "shortcut": "enter"
+          }
+        },
+        {
+          "type": "SceneLink",
+          "x": 28,
+          "y": 358,
+          "layer": "UI",
+          "text": "В меню   [Esc]",
+          "vars": {
+            "destination": "Menu",
+            "shortcut": "escape"
+          }
+        }
+      ],
+      "script": "scripts/Result.js"
+    }
+  ]
+}

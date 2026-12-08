@@ -1,0 +1,812 @@
+{
+ "name": "demo-racing",
+ "version": 1,
+ "settings": {
+  "title": "Ночная смена",
+  "width": 800,
+  "height": 480,
+  "scaleMode": "letterbox",
+  "pixelArt": true,
+  "background": "#111b2a",
+  "startScene": "Menu",
+  "inputActions": [
+   { "name": "laneLeft", "keys": ["left", "a"], "buttons": ["left"] },
+   { "name": "laneRight", "keys": ["right", "d"], "buttons": ["right"] },
+   { "name": "boost", "keys": ["space"], "buttons": ["a"] }
+  ]
+ },
+ "assets": {
+  "images": [
+   {
+    "name": "racer",
+    "file": "assets/racer.png"
+   },
+   {
+    "name": "traffic",
+    "file": "assets/traffic.png"
+   },
+   {
+    "name": "finish",
+    "file": "assets/finish.png"
+   },
+   {
+    "name": "console",
+    "file": "assets/console.png"
+   },
+   {
+    "name": "boulevard",
+    "file": "assets/boulevard.png"
+   },
+   {
+    "name": "lamps",
+    "file": "assets/lamps.png"
+   },
+   {
+    "name": "pad",
+    "file": "assets/pad.png"
+   },
+   {
+    "name": "turbo",
+    "file": "assets/turbo.png"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "pass",
+    "file": "assets/pass.wav"
+   },
+   {
+    "name": "impact",
+    "file": "assets/impact.wav"
+   },
+   {
+    "name": "boost",
+    "file": "assets/boost.wav"
+   }
+  ],
+  "fonts": []
+ },
+ "objects": [
+  {
+   "name": "Road",
+   "kind": "tiled",
+   "width": 560,
+   "height": 480,
+   "origin": [
+    0,
+    0
+   ],
+   "collision": "none",
+   "image": "boulevard"
+  },
+  {
+   "name": "Racer",
+   "kind": "sprite",
+   "width": 44,
+   "height": 72,
+   "origin": [
+    0.5,
+    0.5
+   ],
+   "collision": "box",
+   "animations": [
+    {
+     "name": "default",
+     "image": "racer",
+     "frames": [
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Traffic",
+   "kind": "sprite",
+   "width": 44,
+   "height": 72,
+   "origin": [
+    0.5,
+    0.5
+   ],
+   "collision": "box",
+   "animations": [
+    {
+     "name": "default",
+     "image": "traffic",
+     "frames": [
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "FinishLine",
+   "kind": "sprite",
+   "width": 432,
+   "height": 16,
+   "origin": [
+    0.5,
+    0.5
+   ],
+   "collision": "none",
+   "animations": [
+    {
+     "name": "default",
+     "image": "finish",
+     "frames": [
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Status",
+   "kind": "text",
+   "width": 210,
+   "height": 90,
+   "origin": [
+    0,
+    0
+   ],
+   "collision": "none",
+   "font": "sans-serif",
+   "fontSize": 30,
+   "color": "#fff3da",
+   "bold": true,
+   "align": "left",
+   "valign": "top"
+  },
+  {
+   "name": "Counter",
+   "kind": "text",
+   "width": 210,
+   "height": 84,
+   "origin": [
+    0,
+    0
+   ],
+   "collision": "none",
+   "font": "sans-serif",
+   "fontSize": 24,
+   "color": "#ffc264",
+   "bold": true,
+   "align": "left",
+   "valign": "top"
+  },
+  {
+   "name": "Hint",
+   "kind": "text",
+   "width": 210,
+   "height": 108,
+   "origin": [
+    0,
+    0
+   ],
+   "collision": "none",
+   "font": "sans-serif",
+   "fontSize": 16,
+   "color": "#e0e6dd",
+   "bold": false,
+   "align": "left",
+   "valign": "top"
+  },
+  {
+   "name": "SceneLink",
+   "kind": "text",
+   "width": 210,
+   "height": 48,
+   "origin": [
+    0,
+    0
+   ],
+   "collision": "box",
+   "font": "sans-serif",
+   "fontSize": 18,
+   "color": "#f8c681",
+   "bold": true,
+   "align": "left",
+   "valign": "center",
+   "script": "scripts/SceneLink.js",
+   "vars": {
+    "destination": "Race",
+    "shortcut": "enter"
+   },
+   "behaviors": [
+    {
+     "type": "button"
+    }
+   ]
+  },
+  {
+   "name": "Console",
+   "kind": "sprite",
+   "animations": [
+    {
+     "name": "default",
+     "image": "console",
+     "frames": [
+      0
+     ]
+    }
+   ],
+   "width": 240,
+   "height": 480,
+   "origin": [
+    0,
+    0
+   ],
+   "collision": "none"
+  },
+  {
+   "name": "SoundSwitch",
+   "kind": "text",
+   "width": 160,
+   "height": 44,
+   "origin": [
+    0,
+    0
+   ],
+   "collision": "box",
+   "font": "sans-serif",
+   "fontSize": 16,
+   "color": "#f8c681",
+   "bold": true,
+   "align": "left",
+   "valign": "center",
+   "script": "scripts/SoundSwitch.js",
+   "vars": {},
+   "behaviors": [
+    {
+     "type": "button"
+    }
+   ]
+  },
+  {
+   "name": "ControlPad",
+   "kind": "text",
+   "width": 202,
+   "height": 56,
+   "origin": [
+    0,
+    0
+   ],
+   "collision": "box",
+   "font": "sans-serif",
+   "fontSize": 20,
+   "color": "#f8c681",
+   "bold": true,
+   "align": "center",
+   "valign": "center",
+   "script": "",
+   "vars": {},
+   "behaviors": [
+    { "type": "button", "hoverScale": 1, "pressScale": 1 }
+   ]
+  },
+  {
+   "name": "Streetlights",
+   "kind": "tiled",
+   "width": 560,
+   "height": 480,
+   "origin": [
+    0,
+    0
+   ],
+   "collision": "none",
+   "image": "lamps"
+  },
+  {
+   "name": "Sector",
+   "kind": "text",
+   "width": 150,
+   "height": 32,
+   "origin": [
+    0,
+    0
+   ],
+   "collision": "none",
+   "font": "sans-serif",
+   "fontSize": 16,
+   "color": "#e0e6dd",
+   "bold": false,
+   "align": "left",
+   "valign": "top",
+   "vars": {
+    "order": 1,
+    "rows": "X.. ..X",
+    "hint": ""
+   }
+  },
+  {
+   "name": "Exhaust",
+   "kind": "particles",
+   "width": 8,
+   "height": 8,
+   "collision": "none",
+   "particles": {
+    "rate": 0,
+    "burst": 4,
+    "lifeMin": 0.1,
+    "lifeMax": 0.24,
+    "speedMin": 8,
+    "speedMax": 30,
+    "sizeStart": 6,
+    "sizeEnd": 1,
+    "colorStart": "#8dfff0",
+    "colorEnd": "#5996cc",
+    "alphaStart": 0.9,
+    "alphaEnd": 0,
+    "duration": 0.03,
+    "destroyWhenDone": true
+   }
+  },
+  {
+   "name": "PadFace",
+   "kind": "sprite",
+   "origin": [
+    0,
+    0
+   ],
+   "width": 202,
+   "height": 56,
+   "collision": "none",
+   "animations": [
+    {
+     "name": "default",
+     "image": "pad",
+     "frames": [
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ChargeLamp",
+   "kind": "sprite",
+   "width": 20,
+   "height": 20,
+   "origin": [
+    0.5,
+    0.5
+   ],
+   "collision": "none",
+   "animations": [
+    {
+     "name": "lit",
+     "image": "turbo",
+     "frameWidth": 16,
+     "frameHeight": 16,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "speed": 8
+    }
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "name": "Menu",
+   "width": 800,
+   "height": 480,
+   "background": "#273631",
+   "script": "scripts/Menu.js",
+   "layers": [
+    {
+     "name": "Background"
+    },
+    {
+     "name": "Main"
+    },
+    {
+     "name": "UI",
+     "parallax": [
+      0,
+      0
+     ],
+     "zoomRate": 0
+    }
+   ],
+   "instances": [
+    {
+     "type": "Console",
+     "x": 0,
+     "y": 0,
+     "layer": "Background"
+    },
+    {
+     "type": "Road",
+     "x": 240,
+     "y": 0,
+     "layer": "Background",
+     "name": "road"
+    },
+    {
+     "type": "Streetlights",
+     "x": 240,
+     "y": 0,
+     "layer": "Background",
+     "name": "lights"
+    },
+    {
+     "type": "Traffic",
+     "x": 656,
+     "y": 116,
+     "layer": "Main"
+    },
+    {
+     "type": "Racer",
+     "x": 512,
+     "y": 300,
+     "layer": "Main",
+     "name": "hero",
+     "width": 88,
+     "height": 144
+    },
+    {
+     "type": "Status",
+     "x": 20,
+     "y": 22,
+     "layer": "UI",
+     "name": "title",
+     "text": "Ночная\nсмена",
+     "props": {
+      "fontSize": 29
+     }
+    },
+    {
+     "type": "Hint",
+     "x": 20,
+     "y": 120,
+     "layer": "UI",
+     "name": "intro",
+     "text": "Три сектора до финиша.\nОбгоняйте вплотную,\nчтобы зарядить турбо.\n\nA/D или ← →: полоса\nПробел: турбо",
+     "height": 182,
+     "props": {
+      "fontSize": 16
+     }
+    },
+    {
+     "type": "SceneLink",
+     "x": 20,
+     "y": 321,
+     "layer": "UI",
+     "name": "start",
+     "text": "Начать  [Enter]",
+     "vars": {
+      "destination": "Race",
+      "shortcut": "enter"
+     }
+    },
+    {
+     "type": "SoundSwitch",
+     "x": 20,
+     "y": 385,
+     "layer": "UI",
+     "text": "Звук: вкл."
+    }
+   ]
+  },
+  {
+   "name": "Race",
+   "width": 800,
+   "height": 480,
+   "background": "#273631",
+   "script": "scripts/Race.js",
+   "layers": [
+    {
+     "name": "Background"
+    },
+    {
+     "name": "Main"
+    },
+    {
+     "name": "UI",
+     "parallax": [
+      0,
+      0
+     ],
+     "zoomRate": 0
+    }
+   ],
+   "instances": [
+    {
+     "type": "Console",
+     "x": 0,
+     "y": 0,
+     "layer": "Background"
+    },
+    {
+     "type": "Road",
+     "x": 240,
+     "y": 0,
+     "layer": "Background",
+     "name": "road"
+    },
+    {
+     "type": "Streetlights",
+     "x": 240,
+     "y": 0,
+     "layer": "Background",
+     "name": "lights"
+    },
+    {
+     "type": "Racer",
+     "x": 512,
+     "y": 404,
+     "layer": "Main",
+     "name": "player"
+    },
+    {
+     "type": "Status",
+     "x": 20,
+     "y": 23,
+     "layer": "UI",
+     "name": "status",
+     "text": "Ночная\nсмена",
+     "props": {
+      "fontSize": 26
+     }
+    },
+    {
+     "type": "Counter",
+     "x": 20,
+     "y": 111,
+     "layer": "UI",
+     "name": "counter",
+     "text": "1000 м",
+     "props": {
+      "fontSize": 22
+     }
+    },
+    {
+     "type": "Hint",
+     "x": 20,
+     "y": 246,
+     "layer": "UI",
+     "name": "hint",
+     "text": "Пройдите три сектора."
+    },
+    {
+     "type": "Hint",
+     "x": 20,
+     "y": 180,
+     "layer": "UI",
+     "name": "turbo",
+     "text": "Турбо пусто"
+    },
+    {
+     "type": "SceneLink",
+     "x": 17,
+     "y": 435,
+     "layer": "UI",
+     "text": "Меню",
+     "vars": {
+      "destination": "Menu",
+      "shortcut": "escape"
+     },
+     "width": 75,
+     "name": "menu",
+     "props": {
+      "fontSize": 16
+     }
+    },
+    {
+     "type": "SoundSwitch",
+     "x": 106,
+     "y": 435,
+     "layer": "UI",
+     "width": 117,
+     "text": "Звук: вкл."
+    },
+    {
+     "type": "PadFace",
+     "x": 18,
+     "y": 309,
+     "layer": "UI",
+     "width": 202
+    },
+    {
+     "type": "ControlPad",
+     "x": 18,
+     "y": 309,
+     "layer": "UI",
+     "text": "»  Турбо   0/2",
+     "name": "boostPad"
+    },
+    {
+     "type": "PadFace",
+     "x": 18,
+     "y": 374,
+     "layer": "UI",
+     "width": 96
+    },
+    {
+     "type": "ControlPad",
+     "x": 18,
+     "y": 374,
+     "layer": "UI",
+     "text": "◀  A",
+     "width": 96,
+     "name": "leftPad"
+    },
+    {
+     "type": "PadFace",
+     "x": 123,
+     "y": 374,
+     "layer": "UI",
+     "width": 96
+    },
+    {
+     "type": "ControlPad",
+     "x": 123,
+     "y": 374,
+     "layer": "UI",
+     "text": "D  ▶",
+     "width": 96,
+     "name": "rightPad"
+    },
+    {
+     "type": "Sector",
+     "x": 260,
+     "y": 16,
+     "layer": "UI",
+     "text": "01   Депо",
+     "vars": {
+      "order": 1,
+      "rows": "X.. .X. ..X X.. .X.",
+      "hint": "A/D или ← →: полоса.\nОбойдите трафик."
+     }
+    },
+    {
+     "type": "Sector",
+     "x": 433,
+     "y": 16,
+     "layer": "UI",
+     "text": "02   Порт",
+     "vars": {
+      "order": 2,
+      "rows": "X.. ..X XX. .XX X.X",
+      "hint": "Езжайте по стрелке\nвплотную к машине."
+     }
+    },
+    {
+     "type": "Sector",
+     "x": 606,
+     "y": 16,
+     "layer": "UI",
+     "text": "03   Мост",
+     "vars": {
+      "order": 3,
+      "rows": ".XX X.X XX. X.X .XX",
+      "hint": "Две полосы заняты.\nПробел: включить турбо."
+     }
+    },
+    {
+     "name": "chargeLamp",
+     "type": "ChargeLamp",
+     "layer": "UI",
+     "x": 205,
+     "y": 196
+    }
+   ]
+  },
+  {
+   "name": "Result",
+   "width": 800,
+   "height": 480,
+   "background": "#273631",
+   "script": "scripts/Result.js",
+   "layers": [
+    {
+     "name": "Background"
+    },
+    {
+     "name": "Main"
+    },
+    {
+     "name": "UI",
+     "parallax": [
+      0,
+      0
+     ],
+     "zoomRate": 0
+    }
+   ],
+   "instances": [
+    {
+     "type": "Console",
+     "x": 0,
+     "y": 0,
+     "layer": "Background"
+    },
+    {
+     "type": "Road",
+     "x": 240,
+     "y": 0,
+     "layer": "Background",
+     "name": "road"
+    },
+    {
+     "type": "Streetlights",
+     "x": 240,
+     "y": 0,
+     "layer": "Background",
+     "name": "lights"
+    },
+    {
+     "type": "FinishLine",
+     "x": 512,
+     "y": 216,
+     "layer": "Background"
+    },
+    {
+     "type": "Racer",
+     "x": 512,
+     "y": 300,
+     "layer": "Main",
+     "name": "hero",
+     "width": 88,
+     "height": 144
+    },
+    {
+     "type": "Status",
+     "x": 20,
+     "y": 26,
+     "layer": "UI",
+     "name": "title",
+     "text": "Итог заезда",
+     "props": {
+      "fontSize": 27
+     }
+    },
+    {
+     "type": "Counter",
+     "x": 20,
+     "y": 125,
+     "layer": "UI",
+     "name": "summary",
+     "text": "0 / 1000 м\n0.0 с",
+     "height": 145,
+     "props": {
+      "fontSize": 20
+     }
+    },
+    {
+     "type": "SceneLink",
+     "x": 20,
+     "y": 322,
+     "layer": "UI",
+     "name": "retry",
+     "text": "Ещё раз  [R]",
+     "vars": {
+      "destination": "Race",
+      "shortcut": "r"
+     }
+    },
+    {
+     "type": "SceneLink",
+     "x": 20,
+     "y": 376,
+     "layer": "UI",
+     "name": "menu",
+     "text": "В меню  [Esc]",
+     "vars": {
+      "destination": "Menu",
+      "shortcut": "escape"
+     }
+    },
+    {
+     "type": "SoundSwitch",
+     "x": 20,
+     "y": 426,
+     "layer": "UI",
+     "text": "Звук: вкл."
+    }
+   ]
+  }
+ ]
+}

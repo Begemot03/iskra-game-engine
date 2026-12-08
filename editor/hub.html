@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Искра — проекты</title>
+<link rel="icon" href="/favicon.svg">
+<script defer src="/editor/window-session.js"></script>
+<link rel="stylesheet" href="/editor/style.css">
+<style>
+  #hub { display: grid; grid-template-rows: 34px 1fr; height: 100%; }
+  .hub-main { overflow: auto; }
+  .hub-in { max-width: 820px; margin: 0 auto; padding: 36px 28px 60px; }
+  .hub-head { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+  .hub-head h1 { font-size: 20px; margin: 0; font-weight: 600; flex: 1; }
+  .hub-list { border: 1px solid var(--line); background: var(--bg-2); }
+  .proj { display: flex; align-items: center; gap: 12px; height: 54px; padding: 0 8px 0 12px; cursor: pointer; border-bottom: 1px solid var(--line); }
+  .proj:last-child { border-bottom: none; }
+  .proj:hover, .proj.on { background: var(--sel); }
+  .proj .badge2 { width: 32px; height: 32px; display: grid; place-items: center; font-weight: 700; font-size: 13px; color: #111; flex: none; }
+  .proj .t { flex: 1; min-width: 0; }
+  .proj .t b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .proj .t small { color: var(--muted); font: 11.5px var(--monof); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; }
+  .proj .when { color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .proj .acts { display: none; }
+  .proj:hover .acts { display: flex; }
+  .proj.missing { opacity: .5; }
+  .hub-empty { border: 1px dashed var(--line-2); padding: 34px; text-align: center; color: var(--muted); }
+  .tpl-groups { display: grid; gap: 12px; margin: 12px 0; }
+  .tpl-groups h3 { margin: 0 0 4px; color: var(--text-2); font-size: 12px; font-weight: 600; }
+  .tpl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+  .tpl label { display: flex; position: relative; cursor: pointer; }
+  .tpl input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .tpl-card { flex: 1; display: grid; align-content: start; gap: 4px; padding: 8px 12px; background: var(--bg-1); border: 1px solid var(--line-2); }
+  .tpl-card b { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+  .tpl-card b svg { visibility: hidden; }
+  .tpl-card small { color: var(--text-2); font-size: 12px; }
+  .tpl label:hover .tpl-card { background: var(--bg-3); }
+  .tpl input:checked + .tpl-card { background: var(--sel); border-color: var(--accent); }
+  .tpl input:checked + .tpl-card svg { visibility: visible; color: var(--accent); }
+  .tpl input:focus-visible + .tpl-card { outline: 2px solid var(--text); outline-offset: -2px; }
+  @media (max-width: 520px) { .tpl { grid-template-columns: 1fr; } }
+  .overlay .modal { top: 50%; transform: translate(-50%, -50%); max-height: 94vh; overflow: auto; }
+  .final { font: 11.5px var(--monof); color: var(--muted); margin-top: 6px; word-break: break-all; }
+  .hub-foot { color: var(--muted); font-size: 12px; margin-top: 18px; display: flex; gap: 18px; }
+</style>
+</head>
+<body>
+<div id="hub">
+  <header id="titlebar"><span class="brand">✦</span><span id="project-name">Искра</span><span class="crumb" id="ver"></span><span class="grow"></span></header>
+  <main class="hub-main"><div class="hub-in" id="root"></div></main>
+</div>
+<div id="toasts"></div>
+<script type="module" src="/editor/hub.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "iskra-network-build",
+  "private": true,
+  "scripts": { "build": "node bundle.mjs" },
+  "dependencies": {
+    "@colyseus/core": "0.16.26",
+    "@colyseus/schema": "3.0.76",
+    "@colyseus/ws-transport": "0.16.5",
+    "colyseus.js": "0.16.22"
+  },
+  "devDependencies": { "esbuild": "0.25.12" }
+}

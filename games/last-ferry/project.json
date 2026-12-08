@@ -1,0 +1,4696 @@
+{
+  "name": "Последний рейс",
+  "version": 1,
+  "settings": {
+    "title": "Последний рейс",
+    "width": 960,
+    "height": 540,
+    "startScene": "Menu",
+    "mainScript": "scripts/main.js",
+    "scaleMode": "letterbox",
+    "pixelArt": true,
+    "background": "#172c2d"
+  },
+  "assets": {
+    "images": [
+      {
+        "name": "barrels",
+        "file": "assets/barrels.png"
+      },
+      {
+        "name": "beacon",
+        "file": "assets/beacon.png"
+      },
+      {
+        "name": "bed",
+        "file": "assets/bed.png"
+      },
+      {
+        "name": "bell",
+        "file": "assets/bell.png"
+      },
+      {
+        "name": "bench",
+        "file": "assets/bench.png"
+      },
+      {
+        "name": "boat",
+        "file": "assets/boat.png"
+      },
+      {
+        "name": "bollard",
+        "file": "assets/bollard.png"
+      },
+      {
+        "name": "cache",
+        "file": "assets/cache.png"
+      },
+      {
+        "name": "car",
+        "file": "assets/car.png"
+      },
+      {
+        "name": "cargo",
+        "file": "assets/cargo.png"
+      },
+      {
+        "name": "cross",
+        "file": "assets/cross.png"
+      },
+      {
+        "name": "fuse",
+        "file": "assets/fuse.png"
+      },
+      {
+        "name": "gate",
+        "file": "assets/gate.png"
+      },
+      {
+        "name": "ground",
+        "file": "assets/ground.png"
+      },
+      {
+        "name": "infected",
+        "file": "assets/infected.png"
+      },
+      {
+        "name": "lamp",
+        "file": "assets/lamp.png"
+      },
+      {
+        "name": "letter",
+        "file": "assets/letter.png"
+      },
+      {
+        "name": "manifest",
+        "file": "assets/manifest.png"
+      },
+      {
+        "name": "masonry",
+        "file": "assets/masonry.png"
+      },
+      {
+        "name": "passage",
+        "file": "assets/passage.png"
+      },
+      {
+        "name": "pine",
+        "file": "assets/pine.png"
+      },
+      {
+        "name": "power",
+        "file": "assets/power.png"
+      },
+      {
+        "name": "radio",
+        "file": "assets/radio.png"
+      },
+      {
+        "name": "survivor",
+        "file": "assets/survivor.png"
+      },
+      {
+        "name": "title",
+        "file": "assets/title.png"
+      },
+      {
+        "name": "tool",
+        "file": "assets/tool.png"
+      }
+    ],
+    "sounds": [
+      {
+        "name": "bag",
+        "file": "assets/bag.wav"
+      },
+      {
+        "name": "breath",
+        "file": "assets/breath.wav"
+      },
+      {
+        "name": "clang",
+        "file": "assets/clang.wav"
+      },
+      {
+        "name": "horn",
+        "file": "assets/horn.wav"
+      },
+      {
+        "name": "hurt",
+        "file": "assets/hurt.wav"
+      },
+      {
+        "name": "room",
+        "file": "assets/room.wav"
+      },
+      {
+        "name": "static",
+        "file": "assets/static.wav"
+      },
+      {
+        "name": "step",
+        "file": "assets/step.wav"
+      },
+      {
+        "name": "tuned",
+        "file": "assets/tuned.wav"
+      },
+      {
+        "name": "water",
+        "file": "assets/water.wav"
+      }
+    ],
+    "fonts": []
+  },
+  "objects": [
+    {
+      "name": "Ground",
+      "kind": "tilemap",
+      "width": 96,
+      "height": 48,
+      "origin": [
+        0,
+        0
+      ],
+      "tileWidth": 96,
+      "tileHeight": 48,
+      "tileImageHeight": 48,
+      "isometric": true,
+      "image": "ground",
+      "collision": "none",
+      "behaviors": [],
+      "occluder": false
+    },
+    {
+      "name": "Masonry",
+      "kind": "tilemap",
+      "width": 96,
+      "height": 48,
+      "origin": [
+        0,
+        0
+      ],
+      "tileWidth": 96,
+      "tileHeight": 48,
+      "tileImageHeight": 96,
+      "isometric": true,
+      "image": "masonry",
+      "collision": "box",
+      "behaviors": [
+        {
+          "type": "solid"
+        }
+      ],
+      "occluder": true
+    },
+    {
+      "name": "Survivor",
+      "kind": "sprite",
+      "width": 42,
+      "height": 61,
+      "origin": [
+        0.5,
+        0.87
+      ],
+      "hitbox": [
+        0.35,
+        0.8,
+        0.65,
+        0.92
+      ],
+      "collision": "box",
+      "xray": true,
+      "script": "scripts/objects/Survivor.js",
+      "animations": [
+        {
+          "name": "idle",
+          "image": "survivor",
+          "speed": 7,
+          "frameWidth": 36,
+          "frameHeight": 52,
+          "frames": [
+            0
+          ]
+        },
+        {
+          "name": "walk",
+          "image": "survivor",
+          "speed": 7,
+          "frameWidth": 36,
+          "frameHeight": 52,
+          "frames": [
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "name": "away",
+          "image": "survivor",
+          "speed": 7,
+          "frameWidth": 36,
+          "frameHeight": 52,
+          "frames": [
+            8,
+            9,
+            10,
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Infected",
+      "kind": "sprite",
+      "width": 42,
+      "height": 61,
+      "origin": [
+        0.5,
+        0.87
+      ],
+      "hitbox": [
+        0.35,
+        0.8,
+        0.65,
+        0.92
+      ],
+      "collision": "box",
+      "xray": false,
+      "script": "scripts/objects/Infected.js",
+      "animations": [
+        {
+          "name": "idle",
+          "image": "infected",
+          "speed": 7,
+          "frameWidth": 36,
+          "frameHeight": 52,
+          "frames": [
+            0
+          ]
+        },
+        {
+          "name": "walk",
+          "image": "infected",
+          "speed": 7,
+          "frameWidth": 36,
+          "frameHeight": 52,
+          "frames": [
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "name": "away",
+          "image": "infected",
+          "speed": 7,
+          "frameWidth": 36,
+          "frameHeight": 52,
+          "frames": [
+            8,
+            9,
+            10,
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Passage",
+      "kind": "sprite",
+      "width": 112,
+      "height": 108,
+      "origin": [
+        0.5,
+        0.8888888888888888
+      ],
+      "collision": "none",
+      "animations": [
+        {
+          "name": "default",
+          "image": "passage",
+          "frames": [
+            0
+          ]
+        }
+      ],
+      "script": "scripts/objects/Passage.js",
+      "tags": [
+        "usable"
+      ]
+    },
+    {
+      "name": "Gate",
+      "kind": "sprite",
+      "width": 112,
+      "height": 108,
+      "origin": [
+        0.5,
+        0.8888888888888888
+      ],
+      "collision": "none",
+      "animations": [
+        {
+          "name": "default",
+          "image": "gate",
+          "frames": [
+            0
+          ]
+        }
+      ],
+      "script": "scripts/objects/Gate.js",
+      "tags": [
+        "usable"
+      ]
+    },
+    {
+      "name": "Cache",
+      "kind": "sprite",
+      "width": 112,
+      "height": 108,
+      "origin": [
+        0.5,
+        0.8888888888888888
+      ],
+      "collision": "none",
+      "animations": [
+        {
+          "name": "default",
+          "image": "cache",
+          "frames": [
+            0
+          ]
+        }
+      ],
+      "script": "scripts/objects/Cache.js",
+      "tags": [
+        "usable"
+      ]
+    },
+    {
+      "name": "Receiver",
+      "kind": "sprite",
+      "width": 112,
+      "height": 108,
+      "origin": [
+        0.5,
+        0.8888888888888888
+      ],
+      "collision": "none",
+      "animations": [
+        {
+          "name": "default",
+          "image": "radio",
+          "frames": [
+            0
+          ]
+        }
+      ],
+      "script": "scripts/objects/Station.js",
+      "tags": [
+        "usable",
+        "station"
+      ]
+    },
+    {
+      "name": "Bunk",
+      "kind": "sprite",
+      "width": 112,
+      "height": 108,
+      "origin": [
+        0.5,
+        0.8888888888888888
+      ],
+      "collision": "none",
+      "animations": [
+        {
+          "name": "default",
+          "image": "bed",
+          "frames": [
+            0
+          ]
+        }
+      ],
+      "script": "scripts/objects/Station.js",
+      "tags": [
+        "usable",
+        "station"
+      ]
+    },
+    {
+      "name": "Workbench",
+      "kind": "sprite",
+      "width": 112,
+      "height": 108,
+      "origin": [
+        0.5,
+        0.8888888888888888
+      ],
+      "collision": "none",
+      "animations": [
+        {
+          "name": "default",
+          "image": "bench",
+          "frames": [
+            0
+          ]
+        }
+      ],
+      "script": "scripts/objects/Station.js",
+      "tags": [
+        "usable",
+        "station"
+      ]
+    },
+    {
+      "name": "FuseBox",
+      "kind": "sprite",
+      "width": 112,
+      "height": 108,
+      "origin": [
+        0.5,
+        0.8888888888888888
+      ],
+      "collision": "none",
+      "animations": [
+        {
+          "name": "default",
+          "image": "fuse",
+          "frames": [
+            0
+          ]
+        }
+      ],
+      "script": "scripts/objects/Station.js",
+      "tags": [
+        "usable",
+        "station"
+      ]
+    },
+    {
+      "name": "Logbook",
+      "kind": "sprite",
+      "width": 112,
+      "height": 108,
+      "origin": [
+        0.5,
+        0.8888888888888888
+      ],
+      "collision": "none",
+      "animations": [
+        {
+          "name": "default",
+          "image": "manifest",
+          "frames": [
+            0
+          ]
+        }
+      ],
+      "script": "scripts/objects/Station.js",
+      "tags": [
+        "usable",
+        "station"
+      ]
+    },
+    {
+      "name": "Crate",
+      "kind": "sprite",
+      "width": 112,
+      "height": 108,
+      "origin": [
+        0.5,
+        0.8888888888888888
+      ],
+      "collision": "none",
+      "animations": [
+        {
+          "name": "default",
+          "image": "cargo",
+          "frames": [
+            0
+          ]
+        }
+      ],
+      "script": "scripts/objects/Station.js",
+      "tags": [
+        "usable",
+        "station"
+      ]
+    },
+    {
+      "name": "Keys",
+      "kind": "sprite",
+      "width": 112,
+      "height": 108,
+      "origin": [
+        0.5,
+        0.8888888888888888
+      ],
+      "collision": "none",
+      "animations": [
+        {
+          "name": "default",
+          "image": "tool",
+          "frames": [
+            0
+          ]
+        }
+      ],
+      "script": "scripts/objects/Station.js",
+      "tags": [
+        "usable",
+        "station"
+      ]
+    },
+    {
+      "name": "Breaker",
+      "kind": "sprite",
+      "width": 112,
+      "height": 108,
+      "origin": [
+        0.5,
+        0.8888888888888888
+      ],
+      "collision": "none",
+      "animations": [
+        {
+          "name": "default",
+          "image": "power",
+          "frames": [
+            0
+          ]
+        }
+      ],
+      "script": "scripts/objects/Station.js",
+      "tags": [
+        "usable",
+        "station"
+      ]
+    },
+    {
+      "name": "Beacon",
+      "kind": "sprite",
+      "width": 112,
+      "height": 108,
+      "origin": [
+        0.5,
+        0.8888888888888888
+      ],
+      "collision": "none",
+      "animations": [
+        {
+          "name": "default",
+          "image": "beacon",
+          "frames": [
+            0
+          ]
+        }
+      ],
+      "script": "scripts/objects/Station.js",
+      "tags": [
+        "usable",
+        "station"
+      ]
+    },
+    {
+      "name": "Ferry",
+      "kind": "sprite",
+      "width": 246,
+      "height": 150,
+      "origin": [
+        0.5,
+        0.8266666666666667
+      ],
+      "collision": "none",
+      "animations": [
+        {
+          "name": "default",
+          "image": "boat",
+          "frames": [
+            0
+          ]
+        }
+      ],
+      "script": "scripts/objects/Ferry.js",
+      "tags": [
+        "usable",
+        "station"
+      ]
+    },
+    {
+      "name": "Bell",
+      "kind": "sprite",
+      "width": 112,
+      "height": 108,
+      "origin": [
+        0.5,
+        0.8888888888888888
+      ],
+      "collision": "none",
+      "animations": [
+        {
+          "name": "default",
+          "image": "bell",
+          "frames": [
+            0
+          ]
+        }
+      ],
+      "script": "scripts/objects/Station.js",
+      "tags": [
+        "usable",
+        "station"
+      ]
+    },
+    {
+      "name": "Letter",
+      "kind": "sprite",
+      "width": 112,
+      "height": 108,
+      "origin": [
+        0.5,
+        0.8888888888888888
+      ],
+      "collision": "none",
+      "animations": [
+        {
+          "name": "default",
+          "image": "letter",
+          "frames": [
+            0
+          ]
+        }
+      ],
+      "script": "scripts/objects/Station.js",
+      "tags": [
+        "usable",
+        "station"
+      ]
+    },
+    {
+      "name": "Lamp",
+      "kind": "sprite",
+      "width": 112,
+      "height": 108,
+      "origin": [
+        0.5,
+        0.8888888888888888
+      ],
+      "collision": "none",
+      "animations": [
+        {
+          "name": "default",
+          "image": "lamp",
+          "frames": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Pine",
+      "kind": "sprite",
+      "width": 112,
+      "height": 108,
+      "origin": [
+        0.5,
+        0.8888888888888888
+      ],
+      "collision": "box",
+      "animations": [
+        {
+          "name": "default",
+          "image": "pine",
+          "frames": [
+            0
+          ]
+        }
+      ],
+      "hitbox": [
+        0.46,
+        0.82,
+        0.54,
+        0.9
+      ],
+      "behaviors": [
+        {
+          "type": "solid"
+        }
+      ],
+      "occluder": true
+    },
+    {
+      "name": "Car",
+      "kind": "sprite",
+      "width": 112,
+      "height": 108,
+      "origin": [
+        0.5,
+        0.8888888888888888
+      ],
+      "collision": "box",
+      "animations": [
+        {
+          "name": "default",
+          "image": "car",
+          "frames": [
+            0
+          ]
+        }
+      ],
+      "hitbox": [
+        0.28,
+        0.77,
+        0.71,
+        0.89
+      ],
+      "behaviors": [
+        {
+          "type": "solid"
+        }
+      ],
+      "occluder": true
+    },
+    {
+      "name": "Drums",
+      "kind": "sprite",
+      "width": 112,
+      "height": 108,
+      "origin": [
+        0.5,
+        0.8888888888888888
+      ],
+      "collision": "box",
+      "animations": [
+        {
+          "name": "default",
+          "image": "barrels",
+          "frames": [
+            0
+          ]
+        }
+      ],
+      "hitbox": [
+        0.46,
+        0.82,
+        0.54,
+        0.9
+      ],
+      "behaviors": [
+        {
+          "type": "solid"
+        }
+      ],
+      "occluder": true
+    },
+    {
+      "name": "PharmacyCross",
+      "kind": "sprite",
+      "width": 112,
+      "height": 108,
+      "origin": [
+        0.5,
+        0.8888888888888888
+      ],
+      "collision": "none",
+      "animations": [
+        {
+          "name": "default",
+          "image": "cross",
+          "frames": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Mooring",
+      "kind": "sprite",
+      "width": 112,
+      "height": 108,
+      "origin": [
+        0.5,
+        0.8888888888888888
+      ],
+      "collision": "none",
+      "animations": [
+        {
+          "name": "default",
+          "image": "bollard",
+          "frames": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Cover",
+      "kind": "sprite",
+      "width": 960,
+      "height": 540,
+      "origin": [
+        0,
+        0
+      ],
+      "collision": "none",
+      "animations": [
+        {
+          "name": "default",
+          "image": "title",
+          "frames": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Panel",
+      "kind": "sprite",
+      "width": 960,
+      "height": 64,
+      "color": "#102629",
+      "origin": [
+        0,
+        0
+      ],
+      "collision": "none"
+    },
+    {
+      "name": "Display",
+      "kind": "text",
+      "width": 600,
+      "height": 80,
+      "fontSize": 46,
+      "font": "Georgia",
+      "color": "#f8e5be",
+      "origin": [
+        0,
+        0
+      ],
+      "collision": "none",
+      "bold": true
+    },
+    {
+      "name": "Body",
+      "kind": "text",
+      "width": 476,
+      "height": 195,
+      "fontSize": 19,
+      "font": "sans-serif",
+      "color": "#e4e6d6",
+      "origin": [
+        0,
+        0
+      ],
+      "collision": "none",
+      "lineHeight": 1.28
+    },
+    {
+      "name": "MenuItem",
+      "kind": "text",
+      "width": 450,
+      "height": 36,
+      "fontSize": 19,
+      "font": "sans-serif",
+      "color": "#f1cb8d",
+      "origin": [
+        0,
+        0
+      ],
+      "collision": "box",
+      "script": "scripts/objects/MenuItem.js",
+      "bold": true
+    },
+    {
+      "name": "Readout",
+      "kind": "text",
+      "width": 920,
+      "height": 27,
+      "fontSize": 16,
+      "font": "sans-serif",
+      "color": "#ebdbb7",
+      "origin": [
+        0,
+        0
+      ],
+      "collision": "none",
+      "script": "scripts/objects/Fieldbook.js",
+      "bold": true
+    },
+    {
+      "name": "Caption",
+      "kind": "text",
+      "width": 930,
+      "height": 24,
+      "fontSize": 16,
+      "font": "sans-serif",
+      "color": "#b4cec6",
+      "origin": [
+        0,
+        0
+      ],
+      "collision": "none"
+    },
+    {
+      "name": "Objective",
+      "kind": "text",
+      "width": 930,
+      "height": 28,
+      "fontSize": 19,
+      "font": "sans-serif",
+      "color": "#ffe1a9",
+      "origin": [
+        0,
+        0
+      ],
+      "collision": "none",
+      "bold": true
+    },
+    {
+      "name": "Sign",
+      "kind": "text",
+      "width": 190,
+      "height": 28,
+      "fontSize": 14,
+      "font": "sans-serif",
+      "color": "#ede1bc",
+      "origin": [
+        0,
+        0
+      ],
+      "collision": "none",
+      "bold": true,
+      "align": "center",
+      "outline": 3,
+      "outlineColor": "#273938"
+    }
+  ],
+  "scenes": [
+    {
+      "name": "Menu",
+      "width": 960,
+      "height": 540,
+      "background": "#192e32",
+      "script": "scripts/scenes/Front.js",
+      "layers": [
+        {
+          "name": "Main"
+        },
+        {
+          "name": "UI",
+          "parallax": [
+            0,
+            0
+          ],
+          "zoomRate": 0,
+          "visible": true
+        }
+      ],
+      "instances": [
+        {
+          "type": "Cover",
+          "x": 0,
+          "y": 0,
+          "layer": "Main"
+        },
+        {
+          "type": "Panel",
+          "x": 0,
+          "y": 0,
+          "layer": "UI",
+          "width": 565,
+          "height": 540,
+          "color": "#102528",
+          "opacity": 0.76
+        },
+        {
+          "type": "Caption",
+          "x": 42,
+          "y": 82,
+          "layer": "UI",
+          "text": "РЕЧНОЙ ДИСПЕТЧЕРСКИЙ УЗЕЛ   /   016",
+          "width": 490
+        },
+        {
+          "type": "Display",
+          "x": 40,
+          "y": 128,
+          "layer": "UI",
+          "name": "title",
+          "text": "Последний рейс"
+        },
+        {
+          "type": "Body",
+          "x": 44,
+          "y": 204,
+          "layer": "UI",
+          "name": "copy",
+          "text": "В эфире говорят, что через три дня уйдёт последний катер. Ваш приёмник замолчал на середине фразы."
+        },
+        {
+          "type": "MenuItem",
+          "x": 46,
+          "y": 367,
+          "layer": "UI",
+          "name": "primary"
+        },
+        {
+          "type": "MenuItem",
+          "x": 46,
+          "y": 411,
+          "layer": "UI",
+          "name": "secondary"
+        },
+        {
+          "type": "MenuItem",
+          "x": 46,
+          "y": 470,
+          "layer": "UI",
+          "name": "volume"
+        }
+      ]
+    },
+    {
+      "name": "Shelter",
+      "width": 1632,
+      "height": 816,
+      "background": "#192e32",
+      "script": "scripts/scenes/District.js",
+      "layers": [
+        {
+          "name": "Ground"
+        },
+        {
+          "name": "Main",
+          "ySort": true
+        },
+        {
+          "name": "Signs"
+        },
+        {
+          "name": "Dusk",
+          "parallax": [
+            0,
+            0
+          ],
+          "zoomRate": 0,
+          "visible": true
+        },
+        {
+          "name": "UI",
+          "parallax": [
+            0,
+            0
+          ],
+          "zoomRate": 0,
+          "visible": true
+        },
+        {
+          "name": "Paper",
+          "parallax": [
+            0,
+            0
+          ],
+          "zoomRate": 0,
+          "visible": false
+        },
+        {
+          "name": "Chart",
+          "parallax": [
+            0,
+            0
+          ],
+          "zoomRate": 0,
+          "visible": false
+        },
+        {
+          "name": "Ink",
+          "parallax": [
+            0,
+            0
+          ],
+          "zoomRate": 0,
+          "visible": false
+        }
+      ],
+      "instances": [
+        {
+          "type": "Sign",
+          "x": 913,
+          "y": 250,
+          "layer": "Signs",
+          "text": "ДИСПЕТЧЕРСКАЯ"
+        },
+        {
+          "type": "Ground",
+          "x": 0,
+          "y": 0,
+          "layer": "Ground",
+          "name": "ground",
+          "tiles": {
+            "cols": 17,
+            "rows": 17,
+            "data": [
+              6, 12, 9, 3, 12, 6, 12, 3, 12, 3, 9, 6, 3, 12, 6, 12, 3,
+              6, 6, 6, 6, 6, 12, 6, 9, 3, 12, 9, 3, 12, 12, 6, 9, 6,
+              9, 12, 9, 12, 6, 9, 3, 3, 6, 6, 6, 12, 6, 9, 12, 6, 3,
+              6, 3, 3, 6, 6, 9, 3, 6, 3, 9, 12, 3, 6, 3, 9, 6, 12,
+              12, 3, 6, 9, 7, 7, 7, 7, 7, 7, 7, 7, 7, 9, 6, 9, 12,
+              6, 3, 9, 9, 7, 7, 7, 7, 7, 7, 7, 7, 7, 12, 12, 9, 3,
+              6, 9, 9, 3, 7, 7, 7, 7, 7, 7, 7, 7, 7, 9, 9, 6, 9,
+              12, 9, 9, 9, 7, 7, 7, 7, 7, 7, 7, 7, 7, 9, 3, 9, 12,
+              9, 9, 3, 3, 7, 7, 7, 7, 7, 7, 7, 7, 7, 6, 12, 6, 12,
+              9, 9, 12, 12, 7, 7, 7, 7, 7, 7, 7, 7, 7, 12, 6, 12, 3,
+              6, 9, 12, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7, 6, 9, 6, 6,
+              0, 0, 0, 0, 7, 7, 7, 7, 7, 7, 7, 7, 7, 0, 0, 0, 0,
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+              1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+              6, 12, 12, 6, 3, 3, 12, 6, 3, 12, 3, 3, 3, 12, 3, 3, 6
+            ]
+          }
+        },
+        {
+          "type": "Masonry",
+          "x": 0,
+          "y": 0,
+          "layer": "Main",
+          "name": "masonry",
+          "tiles": {
+            "cols": 17,
+            "rows": 17,
+            "data": [
+              5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, 1, 1, 1, 1, 1, 1, 1, 1, 1, -1, -1, -1, 5,
+              5, -1, -1, -1, 1, -1, -1, -1, -1, -1, -1, -1, 1, -1, -1, -1, 5,
+              5, -1, -1, -1, 1, -1, -1, -1, -1, -1, -1, -1, 1, -1, -1, -1, 5,
+              5, -1, -1, -1, 1, -1, -1, -1, -1, -1, -1, -1, 1, -1, -1, -1, 5,
+              5, -1, -1, -1, 1, -1, -1, -1, -1, -1, -1, -1, 1, -1, -1, -1, 5,
+              5, -1, -1, -1, 1, -1, -1, -1, -1, -1, -1, -1, 1, -1, -1, -1, 5,
+              5, -1, -1, -1, 1, -1, -1, -1, -1, -1, -1, -1, 1, -1, -1, -1, 5,
+              5, -1, -1, -1, 1, 1, 1, 1, -1, -1, 1, 1, 1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5
+            ]
+          }
+        },
+        {
+          "type": "Survivor",
+          "x": 768,
+          "y": 384,
+          "layer": "Main",
+          "name": "survivor"
+        },
+        {
+          "type": "Receiver",
+          "x": 816,
+          "y": 312,
+          "layer": "Main",
+          "name": "radio",
+          "vars": {
+            "task": "radio",
+            "caption": "Включить приёмник"
+          }
+        },
+        {
+          "type": "Bunk",
+          "x": 1008,
+          "y": 408,
+          "layer": "Main",
+          "name": "bed",
+          "vars": {
+            "task": "bed",
+            "caption": "Ночлег до утра"
+          }
+        },
+        {
+          "type": "Passage",
+          "x": 864,
+          "y": 672,
+          "layer": "Main",
+          "name": "toYards",
+          "vars": {
+            "destination": "Yards",
+            "needsTool": false
+          }
+        },
+        {
+          "type": "Sign",
+          "x": 769,
+          "y": 600,
+          "layer": "Signs",
+          "text": "Жилые дворы"
+        },
+        {
+          "type": "Cache",
+          "x": 624,
+          "y": 408,
+          "layer": "Main",
+          "name": "locker",
+          "vars": {
+            "stock": "wrap"
+          }
+        },
+        {
+          "type": "Lamp",
+          "x": 912,
+          "y": 600,
+          "layer": "Main",
+          "name": "yardLamp"
+        },
+        {
+          "type": "Pine",
+          "x": 432,
+          "y": 312,
+          "layer": "Main",
+          "name": "spruce"
+        },
+        {
+          "type": "Panel",
+          "x": 0,
+          "y": 0,
+          "layer": "Dusk",
+          "name": "night",
+          "height": 540,
+          "color": "#101b45",
+          "opacity": 0
+        },
+        {
+          "type": "Panel",
+          "x": 0,
+          "y": 0,
+          "layer": "UI",
+          "height": 70,
+          "opacity": 0.94
+        },
+        {
+          "type": "Panel",
+          "x": 0,
+          "y": 449,
+          "layer": "UI",
+          "height": 91,
+          "opacity": 0.95
+        },
+        {
+          "type": "Readout",
+          "x": 20,
+          "y": 10,
+          "layer": "UI",
+          "name": "district"
+        },
+        {
+          "type": "Objective",
+          "x": 20,
+          "y": 35,
+          "layer": "UI",
+          "name": "objective"
+        },
+        {
+          "type": "Caption",
+          "x": 20,
+          "y": 455,
+          "layer": "UI",
+          "name": "vitals"
+        },
+        {
+          "type": "Objective",
+          "x": 20,
+          "y": 480,
+          "layer": "UI",
+          "name": "action"
+        },
+        {
+          "type": "Caption",
+          "x": 20,
+          "y": 510,
+          "layer": "UI",
+          "name": "message",
+          "width": 925
+        },
+        {
+          "type": "Panel",
+          "x": 0,
+          "y": 0,
+          "layer": "Paper",
+          "height": 540,
+          "color": "#162c2e",
+          "opacity": 0.97
+        },
+        {
+          "type": "Display",
+          "x": 38,
+          "y": 32,
+          "layer": "Ink",
+          "name": "pageTitle",
+          "height": 65
+        },
+        {
+          "type": "Body",
+          "x": 42,
+          "y": 107,
+          "layer": "Ink",
+          "name": "pageBody",
+          "width": 500,
+          "height": 355
+        },
+        {
+          "type": "Caption",
+          "x": 575,
+          "y": 432,
+          "layer": "Ink",
+          "name": "legend",
+          "text": "Вы — жёлтый · цель — оранжевая\nВыходы — зелёные · тайники — серые",
+          "width": 377,
+          "height": 50
+        },
+        {
+          "type": "Caption",
+          "x": 42,
+          "y": 486,
+          "layer": "Ink",
+          "text": "[Esc]   Закрыть"
+        }
+      ]
+    },
+    {
+      "name": "Yards",
+      "width": 3552,
+      "height": 1776,
+      "background": "#192e32",
+      "script": "scripts/scenes/District.js",
+      "layers": [
+        {
+          "name": "Ground"
+        },
+        {
+          "name": "Main",
+          "ySort": true
+        },
+        {
+          "name": "Signs"
+        },
+        {
+          "name": "Dusk",
+          "parallax": [
+            0,
+            0
+          ],
+          "zoomRate": 0,
+          "visible": true
+        },
+        {
+          "name": "UI",
+          "parallax": [
+            0,
+            0
+          ],
+          "zoomRate": 0,
+          "visible": true
+        },
+        {
+          "name": "Paper",
+          "parallax": [
+            0,
+            0
+          ],
+          "zoomRate": 0,
+          "visible": false
+        },
+        {
+          "name": "Chart",
+          "parallax": [
+            0,
+            0
+          ],
+          "zoomRate": 0,
+          "visible": false
+        },
+        {
+          "name": "Ink",
+          "parallax": [
+            0,
+            0
+          ],
+          "zoomRate": 0,
+          "visible": false
+        }
+      ],
+      "instances": [
+        {
+          "type": "Sign",
+          "x": 1873,
+          "y": 298,
+          "layer": "Signs",
+          "text": "ОБЩЕЖИТИЕ"
+        },
+        {
+          "type": "Sign",
+          "x": 2689,
+          "y": 658,
+          "layer": "Signs",
+          "text": "ПРАЧЕЧНАЯ"
+        },
+        {
+          "type": "Sign",
+          "x": 1057,
+          "y": 706,
+          "layer": "Signs",
+          "text": "КОТЕЛЬНАЯ"
+        },
+        {
+          "type": "Sign",
+          "x": 1873,
+          "y": 1162,
+          "layer": "Signs",
+          "text": "ПОЧТА"
+        },
+        {
+          "type": "Ground",
+          "x": 0,
+          "y": 0,
+          "layer": "Ground",
+          "name": "ground",
+          "tiles": {
+            "cols": 37,
+            "rows": 37,
+            "data": [
+              12, 9, 12, 12, 3, 6, 6, 6, 6, 6, 9, 6, 12, 12, 6, 0, 0, 2, 0, 0, 9, 9, 12, 9, 3, 9, 6, 6, 12, 3, 3, 6, 3, 9, 9, 9, 9,
+              12, 6, 12, 3, 6, 12, 9, 6, 6, 9, 12, 12, 6, 12, 9, 0, 0, 2, 0, 0, 9, 3, 12, 6, 6, 3, 3, 12, 12, 6, 9, 12, 12, 12, 3, 9, 9,
+              9, 12, 3, 3, 6, 3, 3, 3, 9, 12, 6, 12, 9, 3, 9, 0, 0, 2, 0, 0, 12, 6, 6, 9, 9, 6, 9, 12, 9, 9, 3, 9, 12, 9, 12, 3, 12,
+              9, 6, 3, 12, 9, 12, 12, 6, 12, 6, 6, 6, 3, 3, 3, 0, 0, 2, 0, 0, 6, 6, 9, 3, 9, 9, 12, 9, 6, 3, 12, 3, 3, 3, 3, 12, 12,
+              9, 12, 12, 6, 9, 12, 6, 6, 3, 9, 3, 12, 12, 9, 6, 0, 0, 2, 0, 0, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 6, 6, 12, 9, 6, 9,
+              3, 12, 9, 12, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 6, 0, 0, 2, 0, 0, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 9, 6, 6, 3, 9, 9,
+              9, 12, 12, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 12, 0, 0, 2, 0, 0, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 9, 9, 6, 6, 3, 3,
+              6, 3, 3, 3, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 6, 0, 0, 2, 0, 0, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 3, 9, 3, 6, 3, 9,
+              6, 12, 3, 9, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 12, 0, 0, 2, 0, 0, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 12, 3, 3, 12, 12, 3,
+              3, 9, 12, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 3, 0, 0, 2, 0, 0, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 12, 6, 9, 3, 9, 12,
+              9, 3, 9, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 12, 0, 0, 2, 0, 0, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 12, 12, 3, 3, 12, 9,
+              6, 6, 6, 9, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 9, 0, 0, 2, 0, 0, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 3, 9, 3, 3, 6, 12,
+              12, 12, 12, 12, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 6, 0, 0, 2, 0, 0, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 3, 3, 6, 9, 6, 12,
+              6, 9, 6, 3, 3, 9, 12, 12, 3, 6, 9, 6, 3, 6, 12, 0, 0, 2, 0, 0, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 9, 3, 3, 6, 9, 6,
+              9, 12, 9, 6, 12, 6, 6, 9, 6, 6, 9, 9, 12, 9, 12, 0, 0, 2, 0, 0, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 9, 3, 12, 6, 9, 12,
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+              1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+              12, 6, 12, 3, 9, 6, 6, 6, 6, 3, 12, 3, 3, 12, 3, 0, 0, 2, 0, 0, 12, 3, 6, 3, 12, 9, 9, 3, 9, 12, 9, 12, 3, 9, 3, 3, 6,
+              12, 6, 3, 3, 9, 9, 9, 6, 12, 9, 3, 6, 12, 9, 6, 0, 0, 2, 0, 0, 12, 3, 6, 6, 12, 9, 6, 6, 12, 9, 6, 6, 9, 3, 3, 6, 12,
+              3, 3, 6, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 6, 0, 0, 2, 0, 0, 6, 3, 9, 6, 9, 9, 3, 6, 12, 3, 3, 12, 3, 6, 6, 12, 3,
+              6, 6, 9, 3, 12, 4, 4, 4, 4, 4, 4, 4, 4, 4, 3, 0, 0, 2, 0, 0, 3, 3, 9, 7, 7, 7, 7, 7, 7, 7, 7, 7, 3, 3, 12, 3, 6,
+              3, 6, 9, 12, 9, 4, 4, 4, 4, 4, 4, 4, 4, 4, 9, 0, 0, 2, 0, 0, 12, 12, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7, 3, 6, 3, 3, 6,
+              3, 6, 12, 9, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 3, 0, 0, 2, 0, 0, 3, 12, 9, 7, 7, 7, 7, 7, 7, 7, 7, 7, 3, 9, 3, 12, 6,
+              12, 12, 3, 3, 12, 4, 4, 4, 4, 4, 4, 4, 4, 4, 12, 0, 0, 2, 0, 0, 9, 6, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7, 9, 3, 6, 12, 12,
+              12, 6, 6, 9, 9, 4, 4, 4, 4, 4, 4, 4, 4, 4, 12, 0, 0, 2, 0, 0, 3, 9, 3, 7, 7, 7, 7, 7, 7, 7, 7, 7, 3, 12, 6, 9, 9,
+              12, 9, 6, 9, 12, 4, 4, 4, 4, 4, 4, 4, 4, 4, 9, 0, 0, 2, 0, 0, 9, 9, 12, 7, 7, 7, 7, 7, 7, 7, 7, 7, 6, 9, 9, 6, 3,
+              3, 3, 9, 6, 9, 4, 4, 4, 4, 4, 4, 4, 4, 4, 3, 0, 0, 2, 0, 0, 9, 9, 12, 7, 7, 7, 7, 7, 7, 7, 7, 7, 12, 9, 9, 6, 12,
+              9, 6, 9, 9, 12, 4, 4, 4, 4, 4, 4, 4, 4, 4, 6, 0, 0, 2, 0, 0, 3, 6, 12, 7, 7, 7, 7, 7, 7, 7, 7, 7, 6, 9, 3, 6, 9,
+              12, 9, 6, 12, 6, 9, 3, 3, 12, 3, 6, 3, 9, 12, 6, 0, 0, 2, 0, 0, 9, 6, 12, 9, 12, 12, 6, 6, 3, 9, 12, 9, 12, 3, 6, 3, 3,
+              9, 12, 3, 12, 9, 6, 6, 6, 9, 9, 3, 12, 9, 3, 9, 0, 0, 2, 0, 0, 3, 6, 9, 6, 9, 9, 9, 6, 3, 3, 3, 3, 3, 12, 6, 3, 9,
+              9, 9, 6, 6, 6, 3, 3, 12, 6, 9, 6, 6, 6, 9, 12, 0, 0, 2, 0, 0, 3, 3, 9, 9, 12, 6, 12, 3, 12, 3, 12, 9, 9, 6, 12, 3, 3,
+              9, 12, 9, 12, 3, 12, 12, 6, 12, 6, 6, 9, 3, 9, 3, 0, 0, 2, 0, 0, 6, 12, 6, 3, 3, 9, 12, 9, 6, 6, 6, 3, 12, 6, 12, 6, 12,
+              6, 9, 9, 12, 12, 6, 9, 6, 9, 6, 12, 6, 9, 6, 9, 0, 0, 2, 0, 0, 3, 3, 3, 6, 6, 12, 9, 12, 3, 6, 3, 6, 12, 6, 9, 12, 9,
+              6, 6, 3, 6, 6, 12, 3, 3, 3, 9, 6, 3, 6, 12, 12, 0, 0, 2, 0, 0, 3, 6, 6, 6, 9, 12, 9, 9, 6, 9, 3, 6, 6, 9, 3, 12, 9
+            ]
+          }
+        },
+        {
+          "type": "Masonry",
+          "x": 0,
+          "y": 0,
+          "layer": "Main",
+          "name": "masonry",
+          "tiles": {
+            "cols": 37,
+            "rows": 37,
+            "data": [
+              5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, -1, -1, -1, -1, -1, -1, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, 0, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, 1, -1, -1, -1, -1, -1, -1, -1, -1, 1, -1, -1, -1, -1, -1, -1, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, 0, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, 1, -1, -1, -1, -1, -1, -1, -1, -1, 1, -1, -1, -1, -1, -1, -1, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, 0, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, 1, -1, -1, -1, -1, -1, -1, -1, -1, 1, -1, -1, -1, -1, -1, -1, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, 0, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, 1, -1, -1, -1, -1, -1, -1, -1, -1, 1, -1, -1, -1, -1, -1, -1, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, 0, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, 1, -1, -1, -1, -1, -1, -1, -1, -1, 1, -1, -1, -1, -1, -1, -1, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, 0, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, 1, -1, -1, -1, -1, -1, -1, -1, -1, 1, -1, -1, -1, -1, -1, -1, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, 0, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, 1, 1, 1, 1, 1, -1, -1, 1, 1, 1, -1, -1, -1, -1, -1, -1, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, 0, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, 0, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 0, 0, 0, 0, 0, -1, -1, 0, 0, 0, 0, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, 7, 7, 7, 7, -1, -1, 7, 7, 7, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, 7, -1, -1, -1, -1, -1, -1, -1, 7, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, 1, 1, -1, -1, 1, 1, 1, 1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, 7, -1, -1, -1, -1, -1, -1, -1, 7, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, -1, -1, -1, -1, -1, -1, -1, 1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, 7, -1, -1, -1, -1, -1, -1, -1, 7, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, -1, -1, -1, -1, -1, -1, -1, 1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, 7, -1, -1, -1, -1, -1, -1, -1, 7, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, -1, -1, -1, -1, -1, -1, -1, 1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, 7, -1, -1, -1, -1, -1, -1, -1, 7, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, -1, -1, -1, -1, -1, -1, -1, 1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, 7, -1, -1, -1, -1, -1, -1, -1, 7, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, -1, -1, -1, -1, -1, -1, -1, 1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, 7, -1, -1, -1, -1, -1, -1, -1, 7, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, -1, -1, -1, -1, -1, -1, -1, 1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, 7, 7, 7, 7, 7, 7, 7, 7, 7, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, 1, 1, 1, 1, 1, 1, 1, 1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5
+            ]
+          }
+        },
+        {
+          "type": "Survivor",
+          "x": 1104,
+          "y": 504,
+          "layer": "Main",
+          "name": "survivor"
+        },
+        {
+          "type": "Passage",
+          "x": 1104,
+          "y": 504,
+          "layer": "Main",
+          "name": "toShelter",
+          "vars": {
+            "destination": "Shelter",
+            "needsTool": false
+          }
+        },
+        {
+          "type": "Sign",
+          "x": 1009,
+          "y": 432,
+          "layer": "Signs",
+          "text": "Диспетчерская"
+        },
+        {
+          "type": "Passage",
+          "x": 3072,
+          "y": 960,
+          "layer": "Main",
+          "name": "toWorks",
+          "vars": {
+            "destination": "Works",
+            "needsTool": false
+          }
+        },
+        {
+          "type": "Sign",
+          "x": 2977,
+          "y": 888,
+          "layer": "Signs",
+          "text": "Депо"
+        },
+        {
+          "type": "Passage",
+          "x": 1680,
+          "y": 1560,
+          "layer": "Main",
+          "name": "toClinic",
+          "vars": {
+            "destination": "Clinic",
+            "needsTool": false
+          }
+        },
+        {
+          "type": "Sign",
+          "x": 1585,
+          "y": 1488,
+          "layer": "Signs",
+          "text": "Аптека"
+        },
+        {
+          "type": "Gate",
+          "x": 2112,
+          "y": 1008,
+          "layer": "Main",
+          "name": "streetGate"
+        },
+        {
+          "type": "Bell",
+          "x": 1536,
+          "y": 720,
+          "layer": "Main",
+          "name": "bell",
+          "vars": {
+            "task": "bell",
+            "caption": "Ударить в сигнальный колокол"
+          }
+        },
+        {
+          "type": "Cache",
+          "x": 1776,
+          "y": 408,
+          "layer": "Main",
+          "name": "closet",
+          "vars": {
+            "stock": ""
+          }
+        },
+        {
+          "type": "Cache",
+          "x": 2544,
+          "y": 792,
+          "layer": "Main",
+          "name": "larder",
+          "vars": {
+            "stock": "meal"
+          }
+        },
+        {
+          "type": "Cache",
+          "x": 1008,
+          "y": 840,
+          "layer": "Main",
+          "name": "boiler",
+          "vars": {
+            "stock": ""
+          }
+        },
+        {
+          "type": "Cache",
+          "x": 1728,
+          "y": 1248,
+          "layer": "Main",
+          "name": "mail",
+          "vars": {
+            "stock": ""
+          }
+        },
+        {
+          "type": "Letter",
+          "x": 1872,
+          "y": 1320,
+          "layer": "Main",
+          "name": "irina",
+          "vars": {
+            "task": "letter",
+            "caption": "Письмо Ирины",
+            "story": "Коля, если вернёшься первым, не жди меня у подъезда. Я взяла мамину жёлтую куртку. С воды такую видно далеко. Ключ оставила в нашем тайнике.\n\nИра"
+          }
+        },
+        {
+          "type": "Infected",
+          "x": 2208,
+          "y": 1200,
+          "layer": "Main",
+          "name": "walker0"
+        },
+        {
+          "type": "Infected",
+          "x": 432,
+          "y": 984,
+          "layer": "Main",
+          "name": "walker1"
+        },
+        {
+          "type": "Infected",
+          "x": 1152,
+          "y": 1008,
+          "layer": "Main",
+          "name": "walker2"
+        },
+        {
+          "type": "Infected",
+          "x": 1392,
+          "y": 1320,
+          "layer": "Main",
+          "name": "walker3"
+        },
+        {
+          "type": "Infected",
+          "x": 2496,
+          "y": 1152,
+          "layer": "Main",
+          "name": "walker4"
+        },
+        {
+          "type": "Infected",
+          "x": 2064,
+          "y": 648,
+          "layer": "Main",
+          "name": "walker5"
+        },
+        {
+          "type": "Infected",
+          "x": 2304,
+          "y": 624,
+          "layer": "Main",
+          "name": "walker6"
+        },
+        {
+          "type": "Infected",
+          "x": 1200,
+          "y": 600,
+          "layer": "Main",
+          "name": "walker7"
+        },
+        {
+          "type": "Infected",
+          "x": 1728,
+          "y": 624,
+          "layer": "Main",
+          "name": "walker8"
+        },
+        {
+          "type": "Infected",
+          "x": 2400,
+          "y": 480,
+          "layer": "Main",
+          "name": "walker9"
+        },
+        {
+          "type": "Infected",
+          "x": 1632,
+          "y": 1344,
+          "layer": "Main",
+          "name": "walker10"
+        },
+        {
+          "type": "Infected",
+          "x": 720,
+          "y": 1128,
+          "layer": "Main",
+          "name": "walker11"
+        },
+        {
+          "type": "Car",
+          "x": 1728,
+          "y": 528,
+          "layer": "Main"
+        },
+        {
+          "type": "Lamp",
+          "x": 1872,
+          "y": 1560,
+          "layer": "Main"
+        },
+        {
+          "type": "Drums",
+          "x": 1920,
+          "y": 816,
+          "layer": "Main"
+        },
+        {
+          "type": "Lamp",
+          "x": 1248,
+          "y": 1200,
+          "layer": "Main"
+        },
+        {
+          "type": "Pine",
+          "x": 2928,
+          "y": 744,
+          "layer": "Main"
+        },
+        {
+          "type": "Lamp",
+          "x": 1824,
+          "y": 864,
+          "layer": "Main"
+        },
+        {
+          "type": "Pine",
+          "x": 576,
+          "y": 816,
+          "layer": "Main"
+        },
+        {
+          "type": "Pine",
+          "x": 624,
+          "y": 936,
+          "layer": "Main"
+        },
+        {
+          "type": "Pine",
+          "x": 3024,
+          "y": 1032,
+          "layer": "Main"
+        },
+        {
+          "type": "Car",
+          "x": 2496,
+          "y": 1296,
+          "layer": "Main"
+        },
+        {
+          "type": "Lamp",
+          "x": 672,
+          "y": 768,
+          "layer": "Main"
+        },
+        {
+          "type": "Lamp",
+          "x": 1632,
+          "y": 1104,
+          "layer": "Main"
+        },
+        {
+          "type": "Pine",
+          "x": 1296,
+          "y": 1272,
+          "layer": "Main"
+        },
+        {
+          "type": "Drums",
+          "x": 2544,
+          "y": 1224,
+          "layer": "Main"
+        },
+        {
+          "type": "Drums",
+          "x": 1824,
+          "y": 1392,
+          "layer": "Main"
+        },
+        {
+          "type": "Lamp",
+          "x": 3168,
+          "y": 864,
+          "layer": "Main"
+        },
+        {
+          "type": "Pine",
+          "x": 1632,
+          "y": 1440,
+          "layer": "Main"
+        },
+        {
+          "type": "Pine",
+          "x": 2592,
+          "y": 1104,
+          "layer": "Main"
+        },
+        {
+          "type": "Drums",
+          "x": 1344,
+          "y": 624,
+          "layer": "Main"
+        },
+        {
+          "type": "Panel",
+          "x": 0,
+          "y": 0,
+          "layer": "Dusk",
+          "name": "night",
+          "height": 540,
+          "color": "#101b45",
+          "opacity": 0
+        },
+        {
+          "type": "Panel",
+          "x": 0,
+          "y": 0,
+          "layer": "UI",
+          "height": 70,
+          "opacity": 0.94
+        },
+        {
+          "type": "Panel",
+          "x": 0,
+          "y": 449,
+          "layer": "UI",
+          "height": 91,
+          "opacity": 0.95
+        },
+        {
+          "type": "Readout",
+          "x": 20,
+          "y": 10,
+          "layer": "UI",
+          "name": "district"
+        },
+        {
+          "type": "Objective",
+          "x": 20,
+          "y": 35,
+          "layer": "UI",
+          "name": "objective"
+        },
+        {
+          "type": "Caption",
+          "x": 20,
+          "y": 455,
+          "layer": "UI",
+          "name": "vitals"
+        },
+        {
+          "type": "Objective",
+          "x": 20,
+          "y": 480,
+          "layer": "UI",
+          "name": "action"
+        },
+        {
+          "type": "Caption",
+          "x": 20,
+          "y": 510,
+          "layer": "UI",
+          "name": "message",
+          "width": 925
+        },
+        {
+          "type": "Panel",
+          "x": 0,
+          "y": 0,
+          "layer": "Paper",
+          "height": 540,
+          "color": "#162c2e",
+          "opacity": 0.97
+        },
+        {
+          "type": "Display",
+          "x": 38,
+          "y": 32,
+          "layer": "Ink",
+          "name": "pageTitle",
+          "height": 65
+        },
+        {
+          "type": "Body",
+          "x": 42,
+          "y": 107,
+          "layer": "Ink",
+          "name": "pageBody",
+          "width": 500,
+          "height": 355
+        },
+        {
+          "type": "Caption",
+          "x": 575,
+          "y": 432,
+          "layer": "Ink",
+          "name": "legend",
+          "text": "Вы — жёлтый · цель — оранжевая\nВыходы — зелёные · тайники — серые",
+          "width": 377,
+          "height": 50
+        },
+        {
+          "type": "Caption",
+          "x": 42,
+          "y": 486,
+          "layer": "Ink",
+          "text": "[Esc]   Закрыть"
+        }
+      ]
+    },
+    {
+      "name": "Works",
+      "width": 3840,
+      "height": 1920,
+      "background": "#192e32",
+      "script": "scripts/scenes/District.js",
+      "layers": [
+        {
+          "name": "Ground"
+        },
+        {
+          "name": "Main",
+          "ySort": true
+        },
+        {
+          "name": "Signs"
+        },
+        {
+          "name": "Dusk",
+          "parallax": [
+            0,
+            0
+          ],
+          "zoomRate": 0,
+          "visible": true
+        },
+        {
+          "name": "UI",
+          "parallax": [
+            0,
+            0
+          ],
+          "zoomRate": 0,
+          "visible": true
+        },
+        {
+          "name": "Paper",
+          "parallax": [
+            0,
+            0
+          ],
+          "zoomRate": 0,
+          "visible": false
+        },
+        {
+          "name": "Chart",
+          "parallax": [
+            0,
+            0
+          ],
+          "zoomRate": 0,
+          "visible": false
+        },
+        {
+          "name": "Ink",
+          "parallax": [
+            0,
+            0
+          ],
+          "zoomRate": 0,
+          "visible": false
+        }
+      ],
+      "instances": [
+        {
+          "type": "Sign",
+          "x": 2017,
+          "y": 298,
+          "layer": "Signs",
+          "text": "ЭЛЕКТРОЩИТОВАЯ"
+        },
+        {
+          "type": "Sign",
+          "x": 2353,
+          "y": 1090,
+          "layer": "Signs",
+          "text": "МАСТЕРСКАЯ № 2"
+        },
+        {
+          "type": "Sign",
+          "x": 1105,
+          "y": 802,
+          "layer": "Signs",
+          "text": "ГАРАЖ"
+        },
+        {
+          "type": "Ground",
+          "x": 0,
+          "y": 0,
+          "layer": "Ground",
+          "name": "ground",
+          "tiles": {
+            "cols": 40,
+            "rows": 40,
+            "data": [
+              3, 12, 9, 3, 9, 3, 3, 6, 12, 9, 12, 3, 9, 9, 12, 12, 0, 0, 2, 0, 0, 9, 12, 6, 6, 9, 6, 12, 3, 6, 9, 3, 12, 3, 12, 12, 9, 12, 9, 6,
+              9, 12, 3, 9, 12, 3, 3, 6, 6, 9, 12, 12, 3, 3, 12, 6, 0, 0, 2, 0, 0, 3, 3, 9, 12, 9, 12, 12, 12, 9, 12, 3, 6, 9, 9, 6, 9, 3, 12, 12,
+              9, 3, 12, 3, 6, 9, 9, 3, 12, 3, 9, 12, 9, 9, 6, 3, 0, 0, 2, 0, 0, 12, 6, 3, 9, 12, 12, 12, 6, 9, 12, 9, 6, 12, 12, 3, 3, 12, 9, 12,
+              9, 3, 6, 12, 9, 3, 6, 9, 6, 12, 6, 9, 3, 9, 12, 3, 0, 0, 2, 0, 0, 3, 6, 6, 9, 9, 12, 12, 9, 12, 12, 12, 9, 9, 12, 9, 3, 9, 12, 12,
+              3, 9, 3, 6, 12, 12, 6, 6, 3, 12, 6, 12, 6, 9, 9, 6, 0, 0, 2, 0, 0, 9, 9, 3, 3, 3, 3, 6, 6, 9, 9, 9, 6, 9, 9, 9, 6, 12, 3, 3,
+              3, 3, 3, 6, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 12, 0, 0, 2, 0, 0, 12, 3, 12, 3, 12, 12, 6, 3, 3, 6, 12, 3, 12, 6, 12, 3, 3, 6, 6,
+              9, 12, 9, 3, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 12, 0, 0, 2, 0, 0, 6, 6, 12, 9, 12, 3, 6, 9, 3, 9, 9, 6, 6, 12, 12, 3, 3, 9, 6,
+              12, 9, 9, 9, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 6, 0, 0, 2, 0, 0, 3, 3, 9, 3, 6, 6, 9, 6, 12, 3, 12, 6, 12, 3, 12, 12, 6, 9, 12,
+              3, 12, 6, 12, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 12, 0, 0, 2, 0, 0, 12, 3, 9, 3, 9, 9, 6, 6, 9, 12, 9, 3, 9, 9, 6, 9, 3, 12, 3,
+              12, 12, 3, 9, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 6, 0, 0, 2, 0, 0, 3, 6, 6, 6, 12, 3, 6, 12, 9, 3, 9, 6, 12, 9, 3, 12, 6, 12, 9,
+              12, 6, 3, 6, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 12, 0, 0, 2, 0, 0, 12, 9, 12, 3, 3, 12, 9, 6, 9, 6, 9, 3, 3, 9, 3, 12, 12, 9, 9,
+              12, 3, 6, 6, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 9, 0, 0, 2, 0, 0, 3, 3, 12, 9, 12, 9, 12, 9, 9, 6, 6, 6, 12, 6, 3, 9, 3, 3, 9,
+              9, 3, 12, 12, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 9, 0, 0, 2, 0, 0, 6, 3, 9, 6, 12, 3, 12, 9, 3, 6, 9, 12, 12, 3, 3, 3, 12, 6, 12,
+              12, 9, 9, 12, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 6, 0, 0, 2, 0, 0, 12, 9, 9, 9, 6, 12, 3, 9, 12, 9, 12, 3, 6, 12, 3, 3, 6, 3, 12,
+              9, 3, 3, 9, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 3, 0, 0, 2, 0, 0, 9, 6, 3, 9, 12, 12, 6, 12, 12, 9, 12, 3, 9, 6, 6, 12, 3, 12, 9,
+              12, 3, 3, 3, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 3, 0, 0, 2, 0, 0, 6, 12, 6, 3, 3, 9, 9, 12, 9, 6, 6, 9, 6, 3, 9, 9, 12, 6, 3,
+              9, 9, 12, 3, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 3, 0, 0, 2, 0, 0, 3, 12, 9, 9, 12, 12, 6, 3, 9, 6, 12, 6, 3, 12, 12, 6, 3, 9, 9,
+              3, 3, 12, 6, 12, 6, 6, 12, 3, 6, 6, 12, 3, 12, 3, 6, 0, 0, 2, 0, 0, 3, 3, 6, 6, 9, 6, 12, 9, 6, 3, 9, 6, 3, 12, 9, 12, 9, 9, 6,
+              10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 0, 0, 2, 0, 0, 10, 10, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 10, 10, 10, 10, 10,
+              10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 0, 0, 2, 0, 0, 10, 10, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 10, 10, 10, 10, 10,
+              10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 0, 0, 2, 0, 0, 10, 10, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 10, 10, 10, 10, 10,
+              10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 0, 0, 2, 0, 0, 10, 10, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 10, 10, 10, 10, 10,
+              10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 0, 0, 2, 0, 0, 10, 10, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 10, 10, 10, 10, 10,
+              9, 3, 9, 9, 6, 12, 3, 6, 12, 6, 3, 6, 6, 6, 3, 6, 0, 0, 2, 0, 0, 3, 9, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 12, 12, 12, 6, 3,
+              9, 3, 12, 3, 3, 3, 3, 6, 12, 6, 12, 9, 9, 9, 12, 9, 0, 0, 2, 0, 0, 9, 12, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 9, 3, 9, 3, 3,
+              6, 6, 6, 12, 6, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 12, 0, 0, 2, 0, 0, 3, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 3, 9, 6, 3, 3,
+              12, 3, 9, 3, 9, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 9, 0, 0, 2, 0, 0, 12, 12, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 9, 12, 9, 3, 3,
+              9, 9, 12, 3, 6, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 9, 0, 0, 2, 0, 0, 3, 9, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 3, 3, 6, 3, 3,
+              3, 6, 6, 12, 3, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 3, 0, 0, 2, 0, 0, 9, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 3, 9, 3, 6, 12,
+              12, 6, 9, 9, 9, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 12, 0, 0, 2, 0, 0, 3, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 3, 12, 12, 12, 6,
+              9, 12, 12, 6, 9, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 6, 0, 0, 2, 0, 0, 3, 3, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 3, 6, 12, 3, 9,
+              3, 3, 3, 9, 12, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 12, 0, 0, 2, 0, 0, 9, 6, 3, 3, 3, 12, 9, 6, 3, 6, 6, 9, 6, 9, 12, 3, 6, 12, 12,
+              9, 6, 9, 3, 9, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 12, 0, 0, 2, 0, 0, 12, 3, 12, 6, 12, 6, 3, 6, 3, 3, 3, 9, 12, 6, 3, 12, 9, 9, 12,
+              6, 3, 9, 6, 12, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 9, 0, 0, 2, 0, 0, 12, 12, 9, 3, 12, 6, 6, 3, 3, 3, 12, 12, 9, 3, 6, 9, 12, 12, 6,
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+              1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+              9, 6, 9, 3, 12, 9, 12, 3, 12, 12, 9, 3, 9, 9, 9, 3, 0, 0, 2, 0, 0, 9, 3, 3, 6, 9, 12, 9, 12, 12, 12, 9, 3, 12, 6, 12, 3, 6, 6, 6
+            ]
+          }
+        },
+        {
+          "type": "Masonry",
+          "x": 0,
+          "y": 0,
+          "layer": "Main",
+          "name": "masonry",
+          "tiles": {
+            "cols": 40,
+            "rows": 40,
+            "data": [
+              5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, 3, -1, -1, -1, -1, -1, -1, -1, -1, -1, 3, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, 3, -1, -1, -1, -1, -1, -1, -1, -1, -1, 3, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, 3, -1, -1, -1, -1, -1, -1, -1, -1, -1, 3, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, 3, -1, -1, -1, -1, -1, -1, -1, -1, -1, 3, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, 3, -1, -1, -1, -1, -1, -1, -1, -1, -1, 3, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, 3, -1, -1, -1, -1, -1, -1, -1, -1, -1, 3, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, 3, -1, -1, -1, -1, -1, -1, -1, -1, -1, 3, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, 3, -1, -1, -1, -1, -1, -1, -1, -1, -1, 3, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, 3, -1, -1, -1, -1, -1, -1, -1, -1, -1, 3, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, 3, -1, -1, -1, -1, -1, -1, -1, -1, -1, 3, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, 3, 3, 3, 3, 3, 3, -1, -1, 3, 3, 3, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, 6, 6, 6, 6, 6, -1, -1, 6, 6, 6, -1, -1, -1, -1, -1, -1, -1, -1, 1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, 6, -1, -1, -1, -1, -1, -1, -1, -1, 6, -1, -1, -1, -1, -1, -1, -1, -1, 1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, 6, -1, -1, -1, -1, -1, -1, -1, -1, 6, -1, -1, -1, -1, -1, -1, -1, -1, 1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, 6, -1, -1, -1, -1, -1, -1, -1, -1, 6, -1, -1, -1, -1, -1, -1, -1, -1, 1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, 6, -1, -1, -1, -1, -1, -1, -1, -1, 6, -1, -1, -1, -1, -1, -1, -1, -1, 1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, 6, -1, -1, -1, -1, -1, -1, -1, -1, 6, -1, -1, -1, -1, -1, -1, -1, -1, 1, 1, 1, 1, 1, 1, -1, -1, 1, 1, 1, 1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, 6, -1, -1, -1, -1, -1, -1, -1, -1, 6, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, 6, -1, -1, -1, -1, -1, -1, -1, -1, 6, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5
+            ]
+          }
+        },
+        {
+          "type": "Survivor",
+          "x": 1104,
+          "y": 528,
+          "layer": "Main",
+          "name": "survivor"
+        },
+        {
+          "type": "Passage",
+          "x": 1104,
+          "y": 528,
+          "layer": "Main",
+          "name": "toYards",
+          "vars": {
+            "destination": "Yards",
+            "needsTool": false
+          }
+        },
+        {
+          "type": "Sign",
+          "x": 1009,
+          "y": 456,
+          "layer": "Signs",
+          "text": "Жилые дворы"
+        },
+        {
+          "type": "Passage",
+          "x": 1968,
+          "y": 1728,
+          "layer": "Main",
+          "name": "toStores",
+          "vars": {
+            "destination": "Stores",
+            "needsTool": false
+          }
+        },
+        {
+          "type": "Sign",
+          "x": 1873,
+          "y": 1656,
+          "layer": "Signs",
+          "text": "Товарная станция"
+        },
+        {
+          "type": "FuseBox",
+          "x": 1872,
+          "y": 384,
+          "layer": "Main",
+          "name": "fuse",
+          "vars": {
+            "task": "fuse",
+            "caption": "Снять предохранитель • охранный контур"
+          }
+        },
+        {
+          "type": "Breaker",
+          "x": 960,
+          "y": 888,
+          "layer": "Main",
+          "name": "isolate",
+          "vars": {
+            "task": "isolate",
+            "caption": "Отключить охранный контур депо"
+          }
+        },
+        {
+          "type": "Workbench",
+          "x": 2400,
+          "y": 1272,
+          "layer": "Main",
+          "name": "coil",
+          "vars": {
+            "task": "coil",
+            "caption": "Забрать катушку"
+          }
+        },
+        {
+          "type": "Gate",
+          "x": 2016,
+          "y": 1080,
+          "layer": "Main",
+          "name": "shopGate"
+        },
+        {
+          "type": "Bell",
+          "x": 2256,
+          "y": 768,
+          "layer": "Main",
+          "name": "bell",
+          "vars": {
+            "task": "bell",
+            "caption": "Ударить в сигнальный колокол"
+          }
+        },
+        {
+          "type": "Cache",
+          "x": 1824,
+          "y": 552,
+          "layer": "Main",
+          "name": "apron",
+          "vars": {
+            "stock": "tin"
+          }
+        },
+        {
+          "type": "Cache",
+          "x": 1056,
+          "y": 1032,
+          "layer": "Main",
+          "name": "kit",
+          "vars": {
+            "stock": ""
+          }
+        },
+        {
+          "type": "Cache",
+          "x": 2016,
+          "y": 1272,
+          "layer": "Main",
+          "name": "cabinet",
+          "vars": {
+            "stock": ""
+          }
+        },
+        {
+          "type": "Cache",
+          "x": 1872,
+          "y": 1632,
+          "layer": "Main",
+          "name": "case",
+          "vars": {
+            "stock": ""
+          }
+        },
+        {
+          "type": "Letter",
+          "x": 768,
+          "y": 936,
+          "layer": "Main",
+          "name": "master",
+          "vars": {
+            "task": "letter",
+            "caption": "Запись мастера",
+            "story": "Рейс закрыли, а мы всё равно отремонтировали звонок у путей. Теперь, когда они собираются у проходной, достаточно одного удара. Впервые за сорок лет мне пригодился такой громкий колокол."
+          }
+        },
+        {
+          "type": "Infected",
+          "x": 960,
+          "y": 1320,
+          "layer": "Main",
+          "name": "walker0"
+        },
+        {
+          "type": "Infected",
+          "x": 1296,
+          "y": 1056,
+          "layer": "Main",
+          "name": "walker1"
+        },
+        {
+          "type": "Infected",
+          "x": 2160,
+          "y": 864,
+          "layer": "Main",
+          "name": "walker2"
+        },
+        {
+          "type": "Infected",
+          "x": 2832,
+          "y": 816,
+          "layer": "Main",
+          "name": "walker3"
+        },
+        {
+          "type": "Infected",
+          "x": 1872,
+          "y": 144,
+          "layer": "Main",
+          "name": "walker4"
+        },
+        {
+          "type": "Infected",
+          "x": 1776,
+          "y": 1296,
+          "layer": "Main",
+          "name": "walker5"
+        },
+        {
+          "type": "Infected",
+          "x": 2592,
+          "y": 1128,
+          "layer": "Main",
+          "name": "walker6"
+        },
+        {
+          "type": "Infected",
+          "x": 2832,
+          "y": 1104,
+          "layer": "Main",
+          "name": "walker7"
+        },
+        {
+          "type": "Infected",
+          "x": 1488,
+          "y": 720,
+          "layer": "Main",
+          "name": "walker8"
+        },
+        {
+          "type": "Infected",
+          "x": 1344,
+          "y": 792,
+          "layer": "Main",
+          "name": "walker9"
+        },
+        {
+          "type": "Infected",
+          "x": 1344,
+          "y": 888,
+          "layer": "Main",
+          "name": "walker10"
+        },
+        {
+          "type": "Infected",
+          "x": 1680,
+          "y": 1632,
+          "layer": "Main",
+          "name": "walker11"
+        },
+        {
+          "type": "Lamp",
+          "x": 1824,
+          "y": 840,
+          "layer": "Main"
+        },
+        {
+          "type": "Pine",
+          "x": 2736,
+          "y": 912,
+          "layer": "Main"
+        },
+        {
+          "type": "Pine",
+          "x": 1920,
+          "y": 216,
+          "layer": "Main"
+        },
+        {
+          "type": "Lamp",
+          "x": 1968,
+          "y": 480,
+          "layer": "Main"
+        },
+        {
+          "type": "Lamp",
+          "x": 2208,
+          "y": 1416,
+          "layer": "Main"
+        },
+        {
+          "type": "Drums",
+          "x": 1776,
+          "y": 1008,
+          "layer": "Main"
+        },
+        {
+          "type": "Lamp",
+          "x": 1056,
+          "y": 600,
+          "layer": "Main"
+        },
+        {
+          "type": "Car",
+          "x": 1920,
+          "y": 1176,
+          "layer": "Main"
+        },
+        {
+          "type": "Lamp",
+          "x": 2928,
+          "y": 960,
+          "layer": "Main"
+        },
+        {
+          "type": "Car",
+          "x": 1584,
+          "y": 864,
+          "layer": "Main"
+        },
+        {
+          "type": "Lamp",
+          "x": 384,
+          "y": 984,
+          "layer": "Main"
+        },
+        {
+          "type": "Car",
+          "x": 1440,
+          "y": 504,
+          "layer": "Main"
+        },
+        {
+          "type": "Pine",
+          "x": 2832,
+          "y": 1296,
+          "layer": "Main"
+        },
+        {
+          "type": "Drums",
+          "x": 1440,
+          "y": 1176,
+          "layer": "Main"
+        },
+        {
+          "type": "Pine",
+          "x": 1536,
+          "y": 360,
+          "layer": "Main"
+        },
+        {
+          "type": "Pine",
+          "x": 2304,
+          "y": 312,
+          "layer": "Main"
+        },
+        {
+          "type": "Pine",
+          "x": 2592,
+          "y": 888,
+          "layer": "Main"
+        },
+        {
+          "type": "Panel",
+          "x": 0,
+          "y": 0,
+          "layer": "Dusk",
+          "name": "night",
+          "height": 540,
+          "color": "#101b45",
+          "opacity": 0
+        },
+        {
+          "type": "Panel",
+          "x": 0,
+          "y": 0,
+          "layer": "UI",
+          "height": 70,
+          "opacity": 0.94
+        },
+        {
+          "type": "Panel",
+          "x": 0,
+          "y": 449,
+          "layer": "UI",
+          "height": 91,
+          "opacity": 0.95
+        },
+        {
+          "type": "Readout",
+          "x": 20,
+          "y": 10,
+          "layer": "UI",
+          "name": "district"
+        },
+        {
+          "type": "Objective",
+          "x": 20,
+          "y": 35,
+          "layer": "UI",
+          "name": "objective"
+        },
+        {
+          "type": "Caption",
+          "x": 20,
+          "y": 455,
+          "layer": "UI",
+          "name": "vitals"
+        },
+        {
+          "type": "Objective",
+          "x": 20,
+          "y": 480,
+          "layer": "UI",
+          "name": "action"
+        },
+        {
+          "type": "Caption",
+          "x": 20,
+          "y": 510,
+          "layer": "UI",
+          "name": "message",
+          "width": 925
+        },
+        {
+          "type": "Panel",
+          "x": 0,
+          "y": 0,
+          "layer": "Paper",
+          "height": 540,
+          "color": "#162c2e",
+          "opacity": 0.97
+        },
+        {
+          "type": "Display",
+          "x": 38,
+          "y": 32,
+          "layer": "Ink",
+          "name": "pageTitle",
+          "height": 65
+        },
+        {
+          "type": "Body",
+          "x": 42,
+          "y": 107,
+          "layer": "Ink",
+          "name": "pageBody",
+          "width": 500,
+          "height": 355
+        },
+        {
+          "type": "Caption",
+          "x": 575,
+          "y": 432,
+          "layer": "Ink",
+          "name": "legend",
+          "text": "Вы — жёлтый · цель — оранжевая\nВыходы — зелёные · тайники — серые",
+          "width": 377,
+          "height": 50
+        },
+        {
+          "type": "Caption",
+          "x": 42,
+          "y": 486,
+          "layer": "Ink",
+          "text": "[Esc]   Закрыть"
+        }
+      ]
+    },
+    {
+      "name": "Clinic",
+      "width": 3744,
+      "height": 1872,
+      "background": "#192e32",
+      "script": "scripts/scenes/District.js",
+      "layers": [
+        {
+          "name": "Ground"
+        },
+        {
+          "name": "Main",
+          "ySort": true
+        },
+        {
+          "name": "Signs"
+        },
+        {
+          "name": "Dusk",
+          "parallax": [
+            0,
+            0
+          ],
+          "zoomRate": 0,
+          "visible": true
+        },
+        {
+          "name": "UI",
+          "parallax": [
+            0,
+            0
+          ],
+          "zoomRate": 0,
+          "visible": true
+        },
+        {
+          "name": "Paper",
+          "parallax": [
+            0,
+            0
+          ],
+          "zoomRate": 0,
+          "visible": false
+        },
+        {
+          "name": "Chart",
+          "parallax": [
+            0,
+            0
+          ],
+          "zoomRate": 0,
+          "visible": false
+        },
+        {
+          "name": "Ink",
+          "parallax": [
+            0,
+            0
+          ],
+          "zoomRate": 0,
+          "visible": false
+        }
+      ],
+      "instances": [
+        {
+          "type": "Sign",
+          "x": 2161,
+          "y": 394,
+          "layer": "Signs",
+          "text": "АПТЕКА № 4"
+        },
+        {
+          "type": "Sign",
+          "x": 2065,
+          "y": 1162,
+          "layer": "Signs",
+          "text": "ХОЛОДНЫЙ КОРПУС"
+        },
+        {
+          "type": "Sign",
+          "x": 1057,
+          "y": 754,
+          "layer": "Signs",
+          "text": "ПРИЁМНЫЙ ПОКОЙ"
+        },
+        {
+          "type": "Ground",
+          "x": 0,
+          "y": 0,
+          "layer": "Ground",
+          "name": "ground",
+          "tiles": {
+            "cols": 39,
+            "rows": 39,
+            "data": [
+              6, 3, 6, 3, 3, 12, 6, 6, 6, 12, 6, 9, 3, 6, 6, 3, 9, 3, 3, 0, 0, 2, 0, 0, 3, 3, 12, 9, 3, 6, 12, 6, 6, 3, 9, 9, 3, 3, 9,
+              6, 12, 6, 3, 9, 12, 3, 6, 3, 12, 3, 12, 6, 12, 12, 3, 12, 9, 6, 0, 0, 2, 0, 0, 6, 6, 3, 12, 9, 9, 12, 9, 6, 9, 9, 12, 6, 3, 9,
+              6, 9, 6, 9, 9, 3, 9, 12, 3, 9, 6, 12, 6, 9, 9, 6, 3, 12, 6, 0, 0, 2, 0, 0, 3, 12, 3, 6, 9, 6, 6, 3, 12, 12, 6, 3, 9, 9, 6,
+              6, 12, 3, 6, 3, 9, 3, 12, 9, 3, 6, 6, 12, 3, 9, 6, 3, 9, 9, 0, 0, 2, 0, 0, 9, 9, 3, 6, 3, 12, 6, 6, 6, 6, 12, 12, 9, 6, 12,
+              6, 6, 12, 6, 12, 6, 9, 12, 6, 12, 6, 3, 3, 12, 3, 12, 6, 6, 6, 0, 0, 2, 0, 0, 6, 6, 3, 12, 3, 9, 3, 3, 6, 9, 9, 9, 12, 9, 3,
+              9, 6, 12, 6, 9, 9, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 0, 2, 0, 0, 6, 9, 3, 12, 9, 6, 6, 9, 9, 9, 12, 12, 6, 12, 12,
+              9, 12, 9, 3, 12, 3, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 0, 2, 0, 0, 9, 12, 9, 3, 6, 12, 9, 3, 12, 9, 3, 3, 9, 3, 12,
+              3, 3, 3, 6, 12, 3, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 0, 2, 0, 0, 6, 6, 3, 6, 6, 9, 3, 3, 3, 6, 9, 9, 3, 12, 9,
+              12, 3, 12, 6, 9, 12, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 0, 2, 0, 0, 3, 12, 12, 12, 12, 6, 9, 12, 12, 12, 9, 3, 6, 6, 6,
+              6, 6, 9, 12, 12, 12, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 0, 2, 0, 0, 6, 3, 12, 6, 3, 3, 6, 12, 9, 12, 9, 9, 9, 9, 12,
+              12, 3, 9, 6, 6, 9, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 0, 2, 0, 0, 6, 3, 6, 9, 9, 12, 3, 9, 6, 6, 3, 9, 12, 12, 3,
+              3, 6, 3, 9, 9, 12, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 0, 2, 0, 0, 9, 12, 9, 3, 9, 12, 12, 9, 6, 3, 12, 12, 6, 6, 6,
+              3, 12, 6, 9, 6, 12, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 0, 2, 0, 0, 3, 9, 12, 6, 6, 3, 6, 12, 12, 6, 3, 9, 6, 6, 12,
+              3, 12, 6, 12, 3, 3, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 0, 2, 0, 0, 3, 3, 3, 3, 3, 3, 12, 9, 12, 6, 3, 12, 6, 6, 9,
+              6, 6, 12, 9, 6, 9, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 0, 2, 0, 0, 9, 6, 3, 6, 6, 9, 6, 12, 3, 6, 6, 9, 12, 3, 12,
+              12, 12, 12, 3, 6, 9, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 0, 2, 0, 0, 6, 12, 6, 6, 12, 9, 12, 12, 6, 6, 12, 3, 6, 12, 12,
+              3, 3, 6, 9, 9, 6, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 0, 2, 0, 0, 6, 12, 9, 12, 12, 6, 6, 3, 3, 9, 3, 12, 12, 9, 3,
+              3, 12, 6, 9, 12, 6, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 0, 2, 0, 0, 9, 9, 9, 9, 12, 6, 12, 6, 6, 3, 3, 6, 3, 9, 12,
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+              1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 2, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 0, 0, 0, 0, 0,
+              12, 6, 3, 6, 6, 3, 12, 6, 12, 12, 9, 6, 3, 6, 9, 3, 6, 3, 3, 0, 0, 2, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 9, 12, 12, 6, 9,
+              12, 6, 3, 9, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 3, 9, 12, 3, 3, 0, 0, 2, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 6, 6, 6, 3, 3,
+              9, 9, 3, 12, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 9, 12, 9, 12, 3, 0, 0, 2, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 12, 12, 12, 9, 3,
+              6, 12, 12, 12, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 9, 9, 6, 3, 3, 0, 0, 2, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 12, 9, 12, 6, 6,
+              6, 9, 9, 12, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 6, 12, 6, 6, 3, 0, 0, 2, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 9, 9, 3, 3, 9,
+              9, 6, 9, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 3, 3, 6, 9, 9, 0, 0, 2, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 9, 12, 12, 9, 3,
+              12, 3, 12, 12, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 9, 6, 9, 3, 6, 0, 0, 2, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 12, 9, 6, 3, 12,
+              3, 6, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 6, 3, 6, 3, 12, 0, 0, 2, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 12, 3, 12, 6, 6,
+              3, 6, 9, 6, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 9, 3, 9, 6, 9, 0, 0, 2, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 9, 6, 6, 12, 3,
+              9, 12, 3, 12, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 3, 9, 9, 3, 12, 0, 0, 2, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 6, 6, 12, 3, 9,
+              6, 3, 9, 3, 3, 12, 6, 12, 6, 12, 6, 6, 9, 6, 6, 12, 9, 9, 12, 0, 0, 2, 0, 0, 9, 9, 3, 9, 12, 3, 6, 3, 6, 12, 3, 3, 6, 12, 3,
+              9, 9, 6, 12, 3, 12, 6, 6, 3, 3, 6, 6, 9, 9, 3, 9, 9, 12, 3, 0, 0, 2, 0, 0, 3, 3, 12, 12, 6, 6, 3, 6, 12, 9, 12, 6, 3, 3, 12,
+              3, 9, 3, 6, 3, 12, 9, 6, 6, 3, 3, 12, 3, 6, 6, 9, 6, 3, 12, 0, 0, 2, 0, 0, 9, 6, 12, 9, 6, 3, 12, 3, 6, 12, 12, 12, 9, 9, 3,
+              6, 3, 6, 6, 6, 6, 9, 9, 9, 9, 9, 6, 9, 12, 3, 9, 6, 3, 12, 0, 0, 2, 0, 0, 12, 12, 6, 12, 3, 12, 3, 6, 3, 6, 6, 3, 3, 3, 3,
+              3, 6, 9, 9, 12, 6, 12, 6, 9, 9, 9, 6, 3, 3, 6, 12, 12, 9, 9, 0, 0, 2, 0, 0, 12, 9, 9, 6, 3, 9, 9, 9, 12, 12, 9, 6, 6, 3, 12,
+              6, 12, 6, 3, 9, 12, 6, 12, 9, 12, 6, 6, 12, 12, 12, 12, 9, 3, 12, 0, 0, 2, 0, 0, 12, 6, 12, 3, 6, 6, 12, 9, 9, 12, 9, 9, 12, 9, 9
+            ]
+          }
+        },
+        {
+          "type": "Masonry",
+          "x": 0,
+          "y": 0,
+          "layer": "Main",
+          "name": "masonry",
+          "tiles": {
+            "cols": 39,
+            "rows": 39,
+            "data": [
+              5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, 2, 2, 2, 2, 2, 2, 2, -1, -1, 2, 2, 2, 2, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 2, 2, 2, 2, 2, 2, -1, -1, 2, 2, 2, 2, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 2, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, 0, 0, 0, 0, -1, -1, 0, 0, 0, 0, -1, -1, -1, -1, -1, -1, -1, -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 2, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, 0, -1, -1, -1, -1, -1, -1, -1, -1, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 2, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, 0, -1, -1, -1, -1, -1, -1, -1, -1, 0, -1, -1, -1, -1, -1, -1, -1, -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 2, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, 0, -1, -1, -1, -1, -1, -1, -1, -1, 0, -1, -1, -1, -1, -1, -1, -1, -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 2, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, 0, -1, -1, -1, -1, -1, -1, -1, -1, 0, -1, -1, -1, -1, -1, -1, -1, -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 2, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, 0, -1, -1, -1, -1, -1, -1, -1, -1, 0, -1, -1, -1, -1, -1, -1, -1, -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 2, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, 0, -1, -1, -1, -1, -1, -1, -1, -1, 0, -1, -1, -1, -1, -1, -1, -1, -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 2, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, 0, -1, -1, -1, -1, -1, -1, -1, -1, 0, -1, -1, -1, -1, -1, -1, -1, -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 2, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, -1, -1, -1, -1, -1, -1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5
+            ]
+          }
+        },
+        {
+          "type": "Survivor",
+          "x": 1824,
+          "y": 192,
+          "layer": "Main",
+          "name": "survivor"
+        },
+        {
+          "type": "Passage",
+          "x": 1824,
+          "y": 192,
+          "layer": "Main",
+          "name": "toYards",
+          "vars": {
+            "destination": "Yards",
+            "needsTool": false
+          }
+        },
+        {
+          "type": "Sign",
+          "x": 1729,
+          "y": 120,
+          "layer": "Signs",
+          "text": "Жилые дворы"
+        },
+        {
+          "type": "Passage",
+          "x": 3072,
+          "y": 1104,
+          "layer": "Main",
+          "name": "toStores",
+          "vars": {
+            "destination": "Stores",
+            "needsTool": false
+          }
+        },
+        {
+          "type": "Sign",
+          "x": 2977,
+          "y": 1032,
+          "layer": "Signs",
+          "text": "Товарная станция"
+        },
+        {
+          "type": "Passage",
+          "x": 1728,
+          "y": 1632,
+          "layer": "Main",
+          "name": "toDocks",
+          "vars": {
+            "destination": "Docks",
+            "needsTool": false
+          }
+        },
+        {
+          "type": "Sign",
+          "x": 1633,
+          "y": 1560,
+          "layer": "Signs",
+          "text": "Речной вокзал"
+        },
+        {
+          "type": "Logbook",
+          "x": 1968,
+          "y": 456,
+          "layer": "Main",
+          "name": "manifest",
+          "vars": {
+            "task": "manifest",
+            "caption": "Прочитать журнал эвакуации"
+          }
+        },
+        {
+          "type": "Crate",
+          "x": 1920,
+          "y": 1440,
+          "layer": "Main",
+          "name": "cargo",
+          "vars": {
+            "task": "cargo",
+            "caption": "Вскрыть холодильник • сработает сигнализация",
+            "freight": "лекарства"
+          }
+        },
+        {
+          "type": "PharmacyCross",
+          "x": 1632,
+          "y": 816,
+          "layer": "Main",
+          "name": "cross"
+        },
+        {
+          "type": "Gate",
+          "x": 1728,
+          "y": 1152,
+          "layer": "Main",
+          "name": "clinicGate"
+        },
+        {
+          "type": "Cache",
+          "x": 1728,
+          "y": 528,
+          "layer": "Main",
+          "name": "cab",
+          "vars": {
+            "stock": "wrap"
+          }
+        },
+        {
+          "type": "Cache",
+          "x": 1056,
+          "y": 912,
+          "layer": "Main",
+          "name": "surgical",
+          "vars": {
+            "stock": "wrap"
+          }
+        },
+        {
+          "type": "Cache",
+          "x": 1872,
+          "y": 1224,
+          "layer": "Main",
+          "name": "canteen",
+          "vars": {
+            "stock": ""
+          }
+        },
+        {
+          "type": "Bell",
+          "x": 2496,
+          "y": 1200,
+          "layer": "Main",
+          "name": "bell",
+          "vars": {
+            "task": "bell",
+            "caption": "Ударить в сигнальный колокол"
+          }
+        },
+        {
+          "type": "Letter",
+          "x": 768,
+          "y": 912,
+          "layer": "Main",
+          "name": "nurse",
+          "vars": {
+            "task": "letter",
+            "caption": "Записка дежурной",
+            "story": "В красной сумке лекарства на шесть человек. На складе — еда на всех. Если можешь нести только что-то одно, решай сам. На том берегу поймут.\n\nВалентина"
+          }
+        },
+        {
+          "type": "Infected",
+          "x": 1776,
+          "y": 648,
+          "layer": "Main",
+          "name": "walker0"
+        },
+        {
+          "type": "Infected",
+          "x": 2016,
+          "y": 192,
+          "layer": "Main",
+          "name": "walker1"
+        },
+        {
+          "type": "Infected",
+          "x": 2688,
+          "y": 816,
+          "layer": "Main",
+          "name": "walker2"
+        },
+        {
+          "type": "Infected",
+          "x": 1296,
+          "y": 696,
+          "layer": "Main",
+          "name": "walker3"
+        },
+        {
+          "type": "Infected",
+          "x": 1344,
+          "y": 528,
+          "layer": "Main",
+          "name": "walker4"
+        },
+        {
+          "type": "Infected",
+          "x": 2736,
+          "y": 600,
+          "layer": "Main",
+          "name": "walker5"
+        },
+        {
+          "type": "Infected",
+          "x": 2256,
+          "y": 1176,
+          "layer": "Main",
+          "name": "walker6"
+        },
+        {
+          "type": "Infected",
+          "x": 1632,
+          "y": 1536,
+          "layer": "Main",
+          "name": "walker7"
+        },
+        {
+          "type": "Infected",
+          "x": 720,
+          "y": 1128,
+          "layer": "Main",
+          "name": "walker8"
+        },
+        {
+          "type": "Infected",
+          "x": 2400,
+          "y": 960,
+          "layer": "Main",
+          "name": "walker9"
+        },
+        {
+          "type": "Infected",
+          "x": 624,
+          "y": 1032,
+          "layer": "Main",
+          "name": "walker10"
+        },
+        {
+          "type": "Infected",
+          "x": 2112,
+          "y": 1296,
+          "layer": "Main",
+          "name": "walker11"
+        },
+        {
+          "type": "Lamp",
+          "x": 1776,
+          "y": 1272,
+          "layer": "Main"
+        },
+        {
+          "type": "Pine",
+          "x": 528,
+          "y": 840,
+          "layer": "Main"
+        },
+        {
+          "type": "Lamp",
+          "x": 768,
+          "y": 1200,
+          "layer": "Main"
+        },
+        {
+          "type": "Lamp",
+          "x": 1728,
+          "y": 432,
+          "layer": "Main"
+        },
+        {
+          "type": "Car",
+          "x": 2256,
+          "y": 840,
+          "layer": "Main"
+        },
+        {
+          "type": "Drums",
+          "x": 1776,
+          "y": 888,
+          "layer": "Main"
+        },
+        {
+          "type": "Pine",
+          "x": 528,
+          "y": 984,
+          "layer": "Main"
+        },
+        {
+          "type": "Lamp",
+          "x": 912,
+          "y": 600,
+          "layer": "Main"
+        },
+        {
+          "type": "Car",
+          "x": 2160,
+          "y": 504,
+          "layer": "Main"
+        },
+        {
+          "type": "Drums",
+          "x": 912,
+          "y": 888,
+          "layer": "Main"
+        },
+        {
+          "type": "Pine",
+          "x": 1392,
+          "y": 1032,
+          "layer": "Main"
+        },
+        {
+          "type": "Lamp",
+          "x": 2016,
+          "y": 576,
+          "layer": "Main"
+        },
+        {
+          "type": "Pine",
+          "x": 2880,
+          "y": 1008,
+          "layer": "Main"
+        },
+        {
+          "type": "Pine",
+          "x": 2832,
+          "y": 792,
+          "layer": "Main"
+        },
+        {
+          "type": "Lamp",
+          "x": 1968,
+          "y": 696,
+          "layer": "Main"
+        },
+        {
+          "type": "Car",
+          "x": 1488,
+          "y": 1176,
+          "layer": "Main"
+        },
+        {
+          "type": "Lamp",
+          "x": 2736,
+          "y": 744,
+          "layer": "Main"
+        },
+        {
+          "type": "Panel",
+          "x": 0,
+          "y": 0,
+          "layer": "Dusk",
+          "name": "night",
+          "height": 540,
+          "color": "#101b45",
+          "opacity": 0
+        },
+        {
+          "type": "Panel",
+          "x": 0,
+          "y": 0,
+          "layer": "UI",
+          "height": 70,
+          "opacity": 0.94
+        },
+        {
+          "type": "Panel",
+          "x": 0,
+          "y": 449,
+          "layer": "UI",
+          "height": 91,
+          "opacity": 0.95
+        },
+        {
+          "type": "Readout",
+          "x": 20,
+          "y": 10,
+          "layer": "UI",
+          "name": "district"
+        },
+        {
+          "type": "Objective",
+          "x": 20,
+          "y": 35,
+          "layer": "UI",
+          "name": "objective"
+        },
+        {
+          "type": "Caption",
+          "x": 20,
+          "y": 455,
+          "layer": "UI",
+          "name": "vitals"
+        },
+        {
+          "type": "Objective",
+          "x": 20,
+          "y": 480,
+          "layer": "UI",
+          "name": "action"
+        },
+        {
+          "type": "Caption",
+          "x": 20,
+          "y": 510,
+          "layer": "UI",
+          "name": "message",
+          "width": 925
+        },
+        {
+          "type": "Panel",
+          "x": 0,
+          "y": 0,
+          "layer": "Paper",
+          "height": 540,
+          "color": "#162c2e",
+          "opacity": 0.97
+        },
+        {
+          "type": "Display",
+          "x": 38,
+          "y": 32,
+          "layer": "Ink",
+          "name": "pageTitle",
+          "height": 65
+        },
+        {
+          "type": "Body",
+          "x": 42,
+          "y": 107,
+          "layer": "Ink",
+          "name": "pageBody",
+          "width": 500,
+          "height": 355
+        },
+        {
+          "type": "Caption",
+          "x": 575,
+          "y": 432,
+          "layer": "Ink",
+          "name": "legend",
+          "text": "Вы — жёлтый · цель — оранжевая\nВыходы — зелёные · тайники — серые",
+          "width": 377,
+          "height": 50
+        },
+        {
+          "type": "Caption",
+          "x": 42,
+          "y": 486,
+          "layer": "Ink",
+          "text": "[Esc]   Закрыть"
+        }
+      ]
+    },
+    {
+      "name": "Stores",
+      "width": 3936,
+      "height": 1968,
+      "background": "#192e32",
+      "script": "scripts/scenes/District.js",
+      "layers": [
+        {
+          "name": "Ground"
+        },
+        {
+          "name": "Main",
+          "ySort": true
+        },
+        {
+          "name": "Signs"
+        },
+        {
+          "name": "Dusk",
+          "parallax": [
+            0,
+            0
+          ],
+          "zoomRate": 0,
+          "visible": true
+        },
+        {
+          "name": "UI",
+          "parallax": [
+            0,
+            0
+          ],
+          "zoomRate": 0,
+          "visible": true
+        },
+        {
+          "name": "Paper",
+          "parallax": [
+            0,
+            0
+          ],
+          "zoomRate": 0,
+          "visible": false
+        },
+        {
+          "name": "Chart",
+          "parallax": [
+            0,
+            0
+          ],
+          "zoomRate": 0,
+          "visible": false
+        },
+        {
+          "name": "Ink",
+          "parallax": [
+            0,
+            0
+          ],
+          "zoomRate": 0,
+          "visible": false
+        }
+      ],
+      "instances": [
+        {
+          "type": "Sign",
+          "x": 2065,
+          "y": 346,
+          "layer": "Signs",
+          "text": "ИНСТРУМЕНТАЛЬНАЯ"
+        },
+        {
+          "type": "Sign",
+          "x": 2161,
+          "y": 1210,
+          "layer": "Signs",
+          "text": "ПРОДОВОЛЬСТВИЕ"
+        },
+        {
+          "type": "Sign",
+          "x": 3025,
+          "y": 730,
+          "layer": "Signs",
+          "text": "ВЕСОВАЯ"
+        },
+        {
+          "type": "Ground",
+          "x": 0,
+          "y": 0,
+          "layer": "Ground",
+          "name": "ground",
+          "tiles": {
+            "cols": 41,
+            "rows": 41,
+            "data": [
+              12, 6, 9, 12, 3, 9, 9, 12, 3, 12, 9, 3, 6, 3, 9, 9, 10, 10, 10, 10, 10, 12, 3, 3, 9, 12, 9, 9, 12, 12, 3, 9, 6, 9, 6, 9, 6, 12, 6, 6, 3,
+              6, 3, 3, 6, 3, 6, 6, 9, 12, 6, 6, 9, 6, 3, 3, 9, 10, 10, 10, 10, 10, 12, 3, 3, 6, 6, 6, 12, 9, 3, 12, 9, 3, 9, 6, 12, 3, 12, 3, 9, 6,
+              3, 6, 6, 6, 6, 9, 3, 12, 3, 6, 9, 6, 12, 9, 3, 3, 10, 10, 10, 10, 10, 6, 9, 9, 3, 6, 6, 9, 6, 12, 3, 3, 9, 9, 12, 6, 3, 12, 12, 6, 12,
+              9, 9, 9, 3, 12, 3, 12, 12, 9, 3, 12, 12, 6, 12, 6, 9, 10, 10, 10, 10, 10, 9, 6, 6, 9, 12, 6, 12, 12, 6, 12, 6, 3, 9, 3, 6, 12, 6, 3, 9, 12,
+              9, 9, 6, 12, 6, 9, 3, 9, 6, 3, 3, 3, 3, 12, 3, 6, 10, 10, 10, 10, 10, 6, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 9, 3, 3, 3, 9, 6, 9,
+              3, 3, 6, 12, 9, 9, 3, 12, 12, 6, 12, 12, 6, 3, 6, 9, 10, 10, 10, 10, 10, 9, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 9, 12, 12, 9, 12, 6, 9,
+              6, 12, 6, 6, 9, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 6, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 9, 6, 12, 9, 9, 9, 6,
+              9, 6, 3, 12, 6, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 12, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 3, 12, 12, 9, 12, 12, 9,
+              9, 9, 9, 6, 3, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 3, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 6, 12, 6, 12, 6, 6, 9,
+              3, 12, 3, 3, 9, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 12, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 9, 3, 6, 3, 3, 9, 9,
+              3, 12, 6, 9, 9, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 12, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 9, 12, 6, 6, 12, 9, 12,
+              3, 3, 6, 3, 3, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 6, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 12, 12, 12, 9, 9, 3, 12,
+              12, 12, 12, 12, 12, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 12, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 12, 6, 6, 9, 9, 12, 3,
+              3, 6, 3, 3, 3, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 6, 12, 3, 12, 6, 9, 9, 6, 9, 12, 3, 3, 9, 12, 12, 3, 12, 12, 9, 6,
+              3, 9, 6, 3, 3, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 9, 12, 6, 3, 3, 6, 3, 12, 6, 12, 9, 3, 9, 3, 12, 6, 6, 12, 9, 12,
+              6, 3, 12, 9, 9, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 6, 12, 3, 3, 9, 3, 9, 9, 6, 12, 3, 9, 3, 12, 12, 3, 9, 6, 9, 3,
+              12, 9, 6, 9, 3, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 6, 6, 3, 12, 9, 12, 3, 6, 3, 9, 6, 12, 9, 3, 3, 12, 6, 9, 3, 6,
+              6, 9, 3, 12, 3, 9, 12, 3, 3, 12, 12, 9, 12, 9, 6, 12, 10, 10, 10, 10, 10, 9, 3, 9, 9, 6, 3, 3, 9, 12, 6, 9, 6, 3, 12, 6, 9, 9, 3, 9, 9,
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+              1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+              6, 6, 6, 3, 12, 9, 3, 12, 6, 3, 6, 6, 3, 3, 9, 3, 10, 10, 10, 10, 10, 9, 9, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 9, 6, 3, 6, 3, 6,
+              12, 6, 9, 6, 12, 12, 6, 12, 9, 9, 3, 3, 9, 9, 12, 12, 10, 10, 10, 10, 10, 6, 9, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 9, 9, 3, 9, 6, 9,
+              6, 3, 6, 12, 12, 3, 3, 3, 12, 12, 9, 6, 12, 6, 6, 9, 10, 10, 10, 10, 10, 12, 12, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 6, 12, 3, 9, 3, 12,
+              3, 9, 12, 6, 6, 12, 12, 3, 9, 6, 9, 9, 9, 6, 12, 6, 10, 10, 10, 10, 10, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 3, 9, 6, 9, 9, 9,
+              3, 3, 6, 12, 9, 3, 9, 12, 9, 9, 12, 3, 6, 3, 12, 12, 10, 10, 10, 10, 10, 3, 6, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 3, 12, 12, 6, 9, 6,
+              3, 6, 9, 3, 3, 6, 3, 3, 6, 6, 12, 3, 3, 6, 6, 3, 10, 10, 10, 10, 10, 3, 9, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 12, 6, 9, 6, 9, 12,
+              3, 12, 9, 9, 3, 12, 9, 12, 9, 9, 3, 6, 12, 3, 6, 9, 10, 10, 10, 10, 10, 9, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 9, 9, 6, 6, 12, 6,
+              6, 6, 9, 12, 12, 9, 12, 6, 12, 6, 6, 9, 9, 12, 3, 9, 10, 10, 10, 10, 10, 12, 12, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 3, 3, 9, 12, 9, 3,
+              6, 9, 3, 3, 6, 3, 3, 6, 6, 3, 9, 6, 3, 3, 12, 6, 10, 10, 10, 10, 10, 12, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 12, 3, 6, 12, 6, 9,
+              12, 12, 3, 3, 3, 9, 12, 9, 6, 12, 3, 6, 6, 6, 12, 9, 10, 10, 10, 10, 10, 12, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 3, 6, 9, 12, 9, 12,
+              12, 6, 6, 3, 6, 3, 12, 3, 12, 6, 12, 9, 9, 9, 3, 12, 10, 10, 10, 10, 10, 6, 9, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 12, 6, 9, 3, 6, 12,
+              10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 10, 10, 10, 10, 10, 10,
+              10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10,
+              10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10,
+              10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10,
+              10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10,
+              3, 3, 6, 12, 9, 6, 9, 3, 9, 12, 3, 6, 12, 3, 6, 3, 10, 10, 10, 10, 10, 9, 3, 3, 3, 12, 3, 12, 6, 3, 9, 3, 12, 6, 12, 9, 6, 3, 6, 12, 9,
+              12, 12, 12, 3, 6, 9, 6, 9, 3, 3, 3, 3, 3, 12, 3, 6, 10, 10, 10, 10, 10, 3, 6, 9, 9, 12, 6, 3, 9, 3, 3, 9, 9, 9, 12, 6, 3, 12, 6, 9, 6
+            ]
+          }
+        },
+        {
+          "type": "Masonry",
+          "x": 0,
+          "y": 0,
+          "layer": "Main",
+          "name": "masonry",
+          "tiles": {
+            "cols": 41,
+            "rows": 41,
+            "data": [
+              5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 3, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 3, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, -1, -1, -1, -1, -1, -1, 3, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 3, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, 6, -1, -1, -1, -1, -1, -1, -1, -1, -1, 6, -1, -1, -1, -1, -1, -1, 3, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 3, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, 6, -1, -1, -1, -1, -1, -1, -1, -1, -1, 6, -1, -1, -1, -1, -1, -1, 3, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 3, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, 6, -1, -1, -1, -1, -1, -1, -1, -1, -1, 6, -1, -1, -1, -1, -1, -1, 3, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 3, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, 6, -1, -1, -1, -1, -1, -1, -1, -1, -1, 6, -1, -1, -1, -1, -1, -1, 3, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 3, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, 6, -1, -1, -1, -1, -1, -1, -1, -1, -1, 6, -1, -1, -1, -1, -1, -1, 3, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 3, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, 6, -1, -1, -1, -1, -1, -1, -1, -1, -1, 6, -1, -1, -1, -1, -1, -1, 3, 3, 3, 3, 3, -1, -1, 3, 3, 3, 3, 3, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, 6, -1, -1, -1, -1, -1, -1, -1, -1, -1, 6, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, 6, -1, -1, -1, -1, -1, -1, -1, -1, -1, 6, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, 6, -1, -1, -1, -1, -1, -1, -1, -1, -1, 6, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, 6, 6, 6, 6, 6, 6, -1, -1, 6, 6, 6, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 7, 7, 7, -1, 7, 7, 7, 7, 7, 7, 7, 7, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 7, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 7, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 7, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 7, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 7, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 7, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 7, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 7, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 7, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 7, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 7, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 7, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 7, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 7, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 7, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 7, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 7, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 7, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5
+            ]
+          }
+        },
+        {
+          "type": "Survivor",
+          "x": 1920,
+          "y": 192,
+          "layer": "Main",
+          "name": "survivor"
+        },
+        {
+          "type": "Passage",
+          "x": 1920,
+          "y": 192,
+          "layer": "Main",
+          "name": "toWorks",
+          "vars": {
+            "destination": "Works",
+            "needsTool": false
+          }
+        },
+        {
+          "type": "Sign",
+          "x": 1825,
+          "y": 120,
+          "layer": "Signs",
+          "text": "Депо"
+        },
+        {
+          "type": "Passage",
+          "x": 432,
+          "y": 936,
+          "layer": "Main",
+          "name": "toClinic",
+          "vars": {
+            "destination": "Clinic",
+            "needsTool": false
+          }
+        },
+        {
+          "type": "Sign",
+          "x": 337,
+          "y": 864,
+          "layer": "Signs",
+          "text": "Аптека"
+        },
+        {
+          "type": "Passage",
+          "x": 2064,
+          "y": 1752,
+          "layer": "Main",
+          "name": "toDocks",
+          "vars": {
+            "destination": "Docks",
+            "needsTool": true
+          }
+        },
+        {
+          "type": "Sign",
+          "x": 1969,
+          "y": 1680,
+          "layer": "Signs",
+          "text": "Речной вокзал"
+        },
+        {
+          "type": "Keys",
+          "x": 1968,
+          "y": 408,
+          "layer": "Main",
+          "name": "tool",
+          "vars": {
+            "task": "tool",
+            "caption": "Снять связку служебных ключей"
+          }
+        },
+        {
+          "type": "Crate",
+          "x": 1968,
+          "y": 1512,
+          "layer": "Main",
+          "name": "cargo",
+          "vars": {
+            "task": "cargo",
+            "caption": "Взять провизию • тяжёлый груз",
+            "freight": "провизия"
+          }
+        },
+        {
+          "type": "Gate",
+          "x": 2112,
+          "y": 1200,
+          "layer": "Main",
+          "name": "goodsGate"
+        },
+        {
+          "type": "Bell",
+          "x": 1536,
+          "y": 1104,
+          "layer": "Main",
+          "name": "bell",
+          "vars": {
+            "task": "bell",
+            "caption": "Ударить в сигнальный колокол"
+          }
+        },
+        {
+          "type": "Cache",
+          "x": 1824,
+          "y": 576,
+          "layer": "Main",
+          "name": "coat",
+          "vars": {
+            "stock": ""
+          }
+        },
+        {
+          "type": "Cache",
+          "x": 2736,
+          "y": 840,
+          "layer": "Main",
+          "name": "drawer",
+          "vars": {
+            "stock": ""
+          }
+        },
+        {
+          "type": "Cache",
+          "x": 1824,
+          "y": 1392,
+          "layer": "Main",
+          "name": "bread",
+          "vars": {
+            "stock": "meal"
+          }
+        },
+        {
+          "type": "Cache",
+          "x": 2640,
+          "y": 1416,
+          "layer": "Main",
+          "name": "tin",
+          "vars": {
+            "stock": "tin"
+          }
+        },
+        {
+          "type": "Infected",
+          "x": 1440,
+          "y": 432,
+          "layer": "Main",
+          "name": "walker0"
+        },
+        {
+          "type": "Infected",
+          "x": 1536,
+          "y": 528,
+          "layer": "Main",
+          "name": "walker1"
+        },
+        {
+          "type": "Infected",
+          "x": 2304,
+          "y": 1680,
+          "layer": "Main",
+          "name": "walker2"
+        },
+        {
+          "type": "Infected",
+          "x": 2160,
+          "y": 1464,
+          "layer": "Main",
+          "name": "walker3"
+        },
+        {
+          "type": "Infected",
+          "x": 1728,
+          "y": 1680,
+          "layer": "Main",
+          "name": "walker4"
+        },
+        {
+          "type": "Infected",
+          "x": 2736,
+          "y": 648,
+          "layer": "Main",
+          "name": "walker5"
+        },
+        {
+          "type": "Infected",
+          "x": 2256,
+          "y": 792,
+          "layer": "Main",
+          "name": "walker6"
+        },
+        {
+          "type": "Infected",
+          "x": 3216,
+          "y": 1128,
+          "layer": "Main",
+          "name": "walker7"
+        },
+        {
+          "type": "Infected",
+          "x": 2448,
+          "y": 648,
+          "layer": "Main",
+          "name": "walker8"
+        },
+        {
+          "type": "Infected",
+          "x": 1680,
+          "y": 1176,
+          "layer": "Main",
+          "name": "walker9"
+        },
+        {
+          "type": "Infected",
+          "x": 2256,
+          "y": 408,
+          "layer": "Main",
+          "name": "walker10"
+        },
+        {
+          "type": "Infected",
+          "x": 1536,
+          "y": 672,
+          "layer": "Main",
+          "name": "walker11"
+        },
+        {
+          "type": "Pine",
+          "x": 1056,
+          "y": 912,
+          "layer": "Main"
+        },
+        {
+          "type": "Lamp",
+          "x": 1824,
+          "y": 1536,
+          "layer": "Main"
+        },
+        {
+          "type": "Drums",
+          "x": 1680,
+          "y": 1320,
+          "layer": "Main"
+        },
+        {
+          "type": "Car",
+          "x": 768,
+          "y": 1152,
+          "layer": "Main"
+        },
+        {
+          "type": "Pine",
+          "x": 3120,
+          "y": 1272,
+          "layer": "Main"
+        },
+        {
+          "type": "Drums",
+          "x": 1488,
+          "y": 1464,
+          "layer": "Main"
+        },
+        {
+          "type": "Car",
+          "x": 1392,
+          "y": 792,
+          "layer": "Main"
+        },
+        {
+          "type": "Drums",
+          "x": 2976,
+          "y": 1008,
+          "layer": "Main"
+        },
+        {
+          "type": "Lamp",
+          "x": 1680,
+          "y": 1560,
+          "layer": "Main"
+        },
+        {
+          "type": "Drums",
+          "x": 1296,
+          "y": 1176,
+          "layer": "Main"
+        },
+        {
+          "type": "Lamp",
+          "x": 2592,
+          "y": 1248,
+          "layer": "Main"
+        },
+        {
+          "type": "Pine",
+          "x": 1344,
+          "y": 528,
+          "layer": "Main"
+        },
+        {
+          "type": "Lamp",
+          "x": 1488,
+          "y": 1272,
+          "layer": "Main"
+        },
+        {
+          "type": "Lamp",
+          "x": 1392,
+          "y": 1320,
+          "layer": "Main"
+        },
+        {
+          "type": "Lamp",
+          "x": 1776,
+          "y": 984,
+          "layer": "Main"
+        },
+        {
+          "type": "Lamp",
+          "x": 1824,
+          "y": 1296,
+          "layer": "Main"
+        },
+        {
+          "type": "Drums",
+          "x": 2352,
+          "y": 1176,
+          "layer": "Main"
+        },
+        {
+          "type": "Panel",
+          "x": 0,
+          "y": 0,
+          "layer": "Dusk",
+          "name": "night",
+          "height": 540,
+          "color": "#101b45",
+          "opacity": 0
+        },
+        {
+          "type": "Panel",
+          "x": 0,
+          "y": 0,
+          "layer": "UI",
+          "height": 70,
+          "opacity": 0.94
+        },
+        {
+          "type": "Panel",
+          "x": 0,
+          "y": 449,
+          "layer": "UI",
+          "height": 91,
+          "opacity": 0.95
+        },
+        {
+          "type": "Readout",
+          "x": 20,
+          "y": 10,
+          "layer": "UI",
+          "name": "district"
+        },
+        {
+          "type": "Objective",
+          "x": 20,
+          "y": 35,
+          "layer": "UI",
+          "name": "objective"
+        },
+        {
+          "type": "Caption",
+          "x": 20,
+          "y": 455,
+          "layer": "UI",
+          "name": "vitals"
+        },
+        {
+          "type": "Objective",
+          "x": 20,
+          "y": 480,
+          "layer": "UI",
+          "name": "action"
+        },
+        {
+          "type": "Caption",
+          "x": 20,
+          "y": 510,
+          "layer": "UI",
+          "name": "message",
+          "width": 925
+        },
+        {
+          "type": "Panel",
+          "x": 0,
+          "y": 0,
+          "layer": "Paper",
+          "height": 540,
+          "color": "#162c2e",
+          "opacity": 0.97
+        },
+        {
+          "type": "Display",
+          "x": 38,
+          "y": 32,
+          "layer": "Ink",
+          "name": "pageTitle",
+          "height": 65
+        },
+        {
+          "type": "Body",
+          "x": 42,
+          "y": 107,
+          "layer": "Ink",
+          "name": "pageBody",
+          "width": 500,
+          "height": 355
+        },
+        {
+          "type": "Caption",
+          "x": 575,
+          "y": 432,
+          "layer": "Ink",
+          "name": "legend",
+          "text": "Вы — жёлтый · цель — оранжевая\nВыходы — зелёные · тайники — серые",
+          "width": 377,
+          "height": 50
+        },
+        {
+          "type": "Caption",
+          "x": 42,
+          "y": 486,
+          "layer": "Ink",
+          "text": "[Esc]   Закрыть"
+        }
+      ]
+    },
+    {
+      "name": "Docks",
+      "width": 4032,
+      "height": 2016,
+      "background": "#192e32",
+      "script": "scripts/scenes/District.js",
+      "layers": [
+        {
+          "name": "Ground"
+        },
+        {
+          "name": "Main",
+          "ySort": true
+        },
+        {
+          "name": "Signs"
+        },
+        {
+          "name": "Dusk",
+          "parallax": [
+            0,
+            0
+          ],
+          "zoomRate": 0,
+          "visible": true
+        },
+        {
+          "name": "UI",
+          "parallax": [
+            0,
+            0
+          ],
+          "zoomRate": 0,
+          "visible": true
+        },
+        {
+          "name": "Paper",
+          "parallax": [
+            0,
+            0
+          ],
+          "zoomRate": 0,
+          "visible": false
+        },
+        {
+          "name": "Chart",
+          "parallax": [
+            0,
+            0
+          ],
+          "zoomRate": 0,
+          "visible": false
+        },
+        {
+          "name": "Ink",
+          "parallax": [
+            0,
+            0
+          ],
+          "zoomRate": 0,
+          "visible": false
+        }
+      ],
+      "instances": [
+        {
+          "type": "Sign",
+          "x": 2113,
+          "y": 346,
+          "layer": "Signs",
+          "text": "ПОДСТАНЦИЯ"
+        },
+        {
+          "type": "Sign",
+          "x": 2833,
+          "y": 898,
+          "layer": "Signs",
+          "text": "КАССОВЫЙ ЗАЛ"
+        },
+        {
+          "type": "Sign",
+          "x": 1345,
+          "y": 778,
+          "layer": "Signs",
+          "text": "ТАМОЖНЯ"
+        },
+        {
+          "type": "Ground",
+          "x": 0,
+          "y": 0,
+          "layer": "Ground",
+          "name": "ground",
+          "tiles": {
+            "cols": 42,
+            "rows": 42,
+            "data": [
+              6, 3, 6, 12, 12, 12, 6, 3, 3, 12, 12, 12, 9, 3, 9, 6, 12, 0, 0, 2, 0, 0, 6, 3, 3, 12, 6, 12, 6, 9, 6, 3, 3, 12, 3, 9, 3, 9, 9, 6, 9, 3,
+              12, 3, 6, 3, 6, 9, 9, 3, 9, 6, 3, 6, 12, 6, 6, 6, 6, 0, 0, 2, 0, 0, 9, 9, 9, 9, 9, 12, 9, 3, 9, 9, 3, 9, 9, 6, 3, 9, 6, 12, 3, 9,
+              12, 6, 3, 9, 9, 12, 3, 3, 3, 6, 9, 6, 6, 6, 12, 3, 12, 0, 0, 2, 0, 0, 12, 12, 12, 12, 6, 6, 3, 9, 3, 6, 3, 6, 6, 12, 12, 9, 6, 3, 12, 9,
+              6, 12, 6, 12, 3, 3, 12, 3, 9, 6, 3, 6, 3, 6, 3, 3, 3, 0, 0, 2, 0, 0, 9, 3, 3, 3, 3, 12, 12, 12, 12, 12, 9, 12, 6, 12, 12, 6, 12, 9, 6, 12,
+              9, 9, 9, 9, 3, 6, 9, 3, 12, 6, 12, 12, 3, 9, 6, 9, 6, 0, 0, 2, 0, 0, 9, 9, 3, 6, 12, 3, 12, 6, 12, 9, 9, 9, 3, 6, 12, 6, 6, 3, 9, 9,
+              9, 3, 9, 3, 12, 12, 6, 3, 6, 12, 12, 6, 9, 6, 6, 12, 12, 0, 0, 2, 0, 0, 6, 6, 3, 6, 12, 3, 3, 3, 6, 3, 6, 12, 3, 6, 9, 3, 6, 6, 12, 9,
+              6, 3, 12, 6, 3, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 9, 0, 0, 2, 0, 0, 3, 6, 9, 3, 3, 3, 12, 9, 3, 3, 6, 9, 12, 12, 6, 9, 12, 6, 3, 6,
+              9, 9, 9, 3, 3, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 6, 0, 0, 2, 0, 0, 3, 12, 12, 9, 6, 12, 9, 9, 6, 12, 9, 3, 12, 6, 12, 9, 3, 3, 9, 3,
+              12, 9, 9, 9, 9, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 6, 0, 0, 2, 0, 0, 3, 12, 3, 12, 12, 9, 6, 9, 9, 9, 9, 12, 6, 9, 9, 9, 3, 3, 3, 6,
+              3, 6, 12, 12, 3, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 12, 0, 0, 2, 0, 0, 12, 6, 3, 6, 3, 12, 6, 9, 12, 12, 3, 6, 6, 12, 12, 3, 12, 3, 6, 6,
+              12, 12, 9, 9, 9, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 3, 0, 0, 2, 0, 0, 9, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 9, 12, 3, 6, 9, 12, 9,
+              12, 3, 9, 9, 3, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 9, 0, 0, 2, 0, 0, 12, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 12, 3, 9, 3, 9, 12, 3,
+              12, 3, 12, 9, 12, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 12, 0, 0, 2, 0, 0, 9, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 6, 9, 12, 6, 3, 9, 12,
+              9, 3, 9, 12, 3, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 3, 0, 0, 2, 0, 0, 9, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 3, 9, 6, 3, 9, 3, 9,
+              12, 3, 3, 9, 3, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 9, 0, 0, 2, 0, 0, 6, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 6, 12, 12, 3, 6, 12, 6,
+              9, 12, 6, 12, 6, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 9, 0, 0, 2, 0, 0, 6, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 6, 12, 12, 9, 3, 9, 3,
+              12, 6, 9, 3, 12, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 12, 0, 0, 2, 0, 0, 6, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 3, 9, 9, 9, 6, 9, 3,
+              12, 6, 3, 9, 12, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 3, 0, 0, 2, 0, 0, 12, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 6, 12, 9, 3, 9, 6, 3,
+              12, 12, 12, 3, 9, 12, 6, 12, 9, 9, 12, 12, 12, 12, 6, 9, 9, 0, 0, 2, 0, 0, 9, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 9, 6, 6, 12, 6, 3, 9,
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 0, 0, 0, 0, 0, 0, 0,
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+              1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+              0, 0, 0, 0, 0, 0, 0, 7, 7, 7, 7, 7, 7, 7, 7, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+              3, 12, 3, 3, 12, 12, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7, 12, 0, 0, 2, 0, 0, 6, 9, 6, 6, 9, 12, 6, 12, 9, 12, 9, 12, 6, 6, 6, 3, 6, 6, 9, 9,
+              6, 6, 6, 3, 9, 3, 12, 7, 7, 7, 7, 7, 7, 7, 7, 7, 6, 0, 0, 2, 0, 0, 12, 12, 12, 6, 12, 9, 9, 6, 9, 12, 6, 3, 9, 3, 6, 3, 12, 6, 9, 9,
+              12, 3, 3, 9, 9, 3, 9, 7, 7, 7, 7, 7, 7, 7, 7, 7, 12, 0, 0, 2, 0, 0, 3, 12, 12, 9, 9, 3, 6, 9, 9, 3, 12, 6, 3, 9, 6, 3, 9, 12, 12, 6,
+              9, 3, 12, 9, 12, 9, 3, 7, 7, 7, 7, 7, 7, 7, 7, 7, 9, 0, 0, 2, 0, 0, 3, 6, 6, 3, 9, 6, 6, 9, 6, 6, 6, 3, 6, 12, 12, 12, 3, 9, 3, 6,
+              3, 9, 3, 3, 9, 6, 9, 7, 7, 7, 7, 7, 7, 7, 7, 7, 12, 0, 0, 2, 0, 0, 12, 3, 3, 3, 3, 12, 6, 6, 9, 6, 12, 9, 9, 6, 9, 6, 12, 12, 9, 12,
+              6, 3, 9, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7, 6, 0, 0, 2, 0, 0, 6, 12, 6, 3, 6, 6, 9, 6, 12, 9, 9, 6, 12, 6, 12, 3, 9, 3, 9, 12,
+              6, 6, 9, 6, 9, 3, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7, 3, 0, 0, 2, 0, 0, 12, 3, 12, 12, 9, 12, 6, 12, 6, 12, 6, 9, 12, 3, 6, 9, 12, 3, 6, 12,
+              3, 9, 3, 12, 9, 3, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7, 3, 0, 0, 2, 0, 0, 12, 12, 12, 6, 3, 3, 6, 6, 3, 3, 3, 9, 6, 3, 6, 12, 3, 12, 12, 9,
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+              13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13,
+              13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13,
+              5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5,
+              5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5,
+              5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5,
+              5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5,
+              5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5,
+              5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5
+            ]
+          }
+        },
+        {
+          "type": "Masonry",
+          "x": 0,
+          "y": 0,
+          "layer": "Main",
+          "name": "masonry",
+          "tiles": {
+            "cols": 42,
+            "rows": 42,
+            "data": [
+              5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, 3, -1, -1, -1, -1, -1, -1, -1, -1, -1, 3, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, 3, -1, -1, -1, -1, -1, -1, -1, -1, -1, 3, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, 3, -1, -1, -1, -1, -1, -1, -1, -1, -1, 3, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, 3, -1, -1, -1, -1, -1, -1, -1, -1, -1, 3, -1, -1, -1, -1, -1, -1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, 3, -1, -1, -1, -1, -1, -1, -1, -1, -1, 3, -1, -1, -1, -1, -1, -1, -1, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 0, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, 3, -1, -1, -1, -1, -1, -1, -1, -1, -1, 3, -1, -1, -1, -1, -1, -1, -1, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 0, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, 3, -1, -1, -1, -1, -1, -1, -1, -1, -1, 3, -1, -1, -1, -1, -1, -1, -1, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 0, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, 3, -1, -1, -1, -1, -1, -1, -1, -1, -1, 3, -1, -1, -1, -1, -1, -1, -1, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 0, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, 3, -1, -1, -1, -1, -1, -1, -1, -1, -1, 3, -1, -1, -1, -1, -1, -1, -1, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 0, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, 3, -1, -1, -1, -1, -1, -1, -1, -1, -1, 3, -1, -1, -1, -1, -1, -1, -1, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 0, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, 3, 3, 3, 3, 3, 3, -1, -1, 3, 3, 3, -1, -1, -1, -1, -1, -1, -1, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 0, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 0, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 0, 0, 0, 0, -1, -1, 0, 0, 0, 0, 0, 0, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, 1, 1, 1, 1, -1, -1, 1, 1, 1, -1, -1, -1, -1, -1, -1, -1, 5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, 1, -1, -1, -1, -1, -1, -1, -1, 1, -1, -1, -1, -1, -1, -1, -1, 5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, 1, -1, -1, -1, -1, -1, -1, -1, 1, -1, -1, -1, -1, -1, -1, -1, 5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, 1, -1, -1, -1, -1, -1, -1, -1, 1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, 1, -1, -1, -1, -1, -1, -1, -1, 1, -1, -1, -1, -1, -1, -1, -1, 5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, 1, -1, -1, -1, -1, -1, -1, -1, 1, -1, -1, -1, -1, -1, -1, -1, 5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, 1, -1, -1, -1, -1, -1, -1, -1, 1, -1, -1, -1, -1, -1, -1, -1, 5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, 1, -1, -1, -1, -1, -1, -1, -1, 1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, 1, 1, 1, 1, 1, 1, 1, 1, 1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5,
+              5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5,
+              -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+              -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+              -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+              -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+              -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+            ]
+          }
+        },
+        {
+          "type": "Survivor",
+          "x": 1968,
+          "y": 192,
+          "layer": "Main",
+          "name": "survivor"
+        },
+        {
+          "type": "Passage",
+          "x": 1968,
+          "y": 192,
+          "layer": "Main",
+          "name": "toClinic",
+          "vars": {
+            "destination": "Clinic",
+            "needsTool": false
+          }
+        },
+        {
+          "type": "Sign",
+          "x": 1873,
+          "y": 120,
+          "layer": "Signs",
+          "text": "Аптека"
+        },
+        {
+          "type": "Passage",
+          "x": 3456,
+          "y": 1032,
+          "layer": "Main",
+          "name": "toStores",
+          "vars": {
+            "destination": "Stores",
+            "needsTool": true
+          }
+        },
+        {
+          "type": "Sign",
+          "x": 3361,
+          "y": 960,
+          "layer": "Signs",
+          "text": "Товарная станция"
+        },
+        {
+          "type": "Breaker",
+          "x": 1968,
+          "y": 480,
+          "layer": "Main",
+          "name": "power",
+          "vars": {
+            "task": "power",
+            "caption": "Восстановить питание"
+          }
+        },
+        {
+          "type": "Beacon",
+          "x": 2016,
+          "y": 1560,
+          "layer": "Main",
+          "name": "beacon",
+          "vars": {
+            "task": "beacon",
+            "caption": "Зажечь створный огонь"
+          }
+        },
+        {
+          "type": "Ferry",
+          "x": 912,
+          "y": 1152,
+          "layer": "Main",
+          "name": "boat",
+          "vars": {
+            "task": "boat",
+            "caption": "Подняться на борт"
+          }
+        },
+        {
+          "type": "Gate",
+          "x": 2112,
+          "y": 1080,
+          "layer": "Main",
+          "name": "dockGate"
+        },
+        {
+          "type": "Bell",
+          "x": 2688,
+          "y": 1128,
+          "layer": "Main",
+          "name": "bell",
+          "vars": {
+            "task": "bell",
+            "caption": "Ударить в сигнальный колокол"
+          }
+        },
+        {
+          "type": "Mooring",
+          "x": 2400,
+          "y": 1512,
+          "layer": "Main",
+          "name": "east"
+        },
+        {
+          "type": "Mooring",
+          "x": 1248,
+          "y": 648,
+          "layer": "Main",
+          "name": "west"
+        },
+        {
+          "type": "Mooring",
+          "x": 2544,
+          "y": 720,
+          "layer": "Main",
+          "name": "north"
+        },
+        {
+          "type": "Cache",
+          "x": 1200,
+          "y": 912,
+          "layer": "Main",
+          "name": "sailor",
+          "vars": {
+            "stock": "wrap"
+          }
+        },
+        {
+          "type": "Cache",
+          "x": 2496,
+          "y": 1032,
+          "layer": "Main",
+          "name": "coins",
+          "vars": {
+            "stock": "tin"
+          }
+        },
+        {
+          "type": "Cache",
+          "x": 1920,
+          "y": 648,
+          "layer": "Main",
+          "name": "worker",
+          "vars": {
+            "stock": "meal"
+          }
+        },
+        {
+          "type": "Infected",
+          "x": 1056,
+          "y": 984,
+          "layer": "Main",
+          "name": "walker0"
+        },
+        {
+          "type": "Infected",
+          "x": 2352,
+          "y": 912,
+          "layer": "Main",
+          "name": "walker1"
+        },
+        {
+          "type": "Infected",
+          "x": 2256,
+          "y": 1344,
+          "layer": "Main",
+          "name": "walker2"
+        },
+        {
+          "type": "Infected",
+          "x": 3408,
+          "y": 912,
+          "layer": "Main",
+          "name": "walker3"
+        },
+        {
+          "type": "Infected",
+          "x": 1776,
+          "y": 1152,
+          "layer": "Main",
+          "name": "walker4"
+        },
+        {
+          "type": "Infected",
+          "x": 2400,
+          "y": 408,
+          "layer": "Main",
+          "name": "walker5"
+        },
+        {
+          "type": "Infected",
+          "x": 864,
+          "y": 696,
+          "layer": "Main",
+          "name": "walker6"
+        },
+        {
+          "type": "Infected",
+          "x": 1776,
+          "y": 720,
+          "layer": "Main",
+          "name": "walker7"
+        },
+        {
+          "type": "Infected",
+          "x": 1680,
+          "y": 1392,
+          "layer": "Main",
+          "name": "walker8"
+        },
+        {
+          "type": "Car",
+          "x": 2208,
+          "y": 456,
+          "layer": "Main"
+        },
+        {
+          "type": "Lamp",
+          "x": 2160,
+          "y": 864,
+          "layer": "Main"
+        },
+        {
+          "type": "Drums",
+          "x": 1824,
+          "y": 1032,
+          "layer": "Main"
+        },
+        {
+          "type": "Car",
+          "x": 2832,
+          "y": 1392,
+          "layer": "Main"
+        },
+        {
+          "type": "Lamp",
+          "x": 2208,
+          "y": 264,
+          "layer": "Main"
+        },
+        {
+          "type": "Lamp",
+          "x": 2400,
+          "y": 1320,
+          "layer": "Main"
+        },
+        {
+          "type": "Lamp",
+          "x": 2688,
+          "y": 456,
+          "layer": "Main"
+        },
+        {
+          "type": "Lamp",
+          "x": 1488,
+          "y": 1392,
+          "layer": "Main"
+        },
+        {
+          "type": "Drums",
+          "x": 1776,
+          "y": 816,
+          "layer": "Main"
+        },
+        {
+          "type": "Lamp",
+          "x": 1536,
+          "y": 1272,
+          "layer": "Main"
+        },
+        {
+          "type": "Drums",
+          "x": 2112,
+          "y": 504,
+          "layer": "Main"
+        },
+        {
+          "type": "Car",
+          "x": 1584,
+          "y": 528,
+          "layer": "Main"
+        },
+        {
+          "type": "Car",
+          "x": 2640,
+          "y": 1440,
+          "layer": "Main"
+        },
+        {
+          "type": "Drums",
+          "x": 2688,
+          "y": 600,
+          "layer": "Main"
+        },
+        {
+          "type": "Car",
+          "x": 2448,
+          "y": 624,
+          "layer": "Main"
+        },
+        {
+          "type": "Pine",
+          "x": 2256,
+          "y": 336,
+          "layer": "Main"
+        },
+        {
+          "type": "Drums",
+          "x": 2640,
+          "y": 864,
+          "layer": "Main"
+        },
+        {
+          "type": "Lamp",
+          "x": 1776,
+          "y": 576,
+          "layer": "Main"
+        },
+        {
+          "type": "Car",
+          "x": 1152,
+          "y": 1224,
+          "layer": "Main"
+        },
+        {
+          "type": "Panel",
+          "x": 0,
+          "y": 0,
+          "layer": "Dusk",
+          "name": "night",
+          "height": 540,
+          "color": "#101b45",
+          "opacity": 0
+        },
+        {
+          "type": "Panel",
+          "x": 0,
+          "y": 0,
+          "layer": "UI",
+          "height": 70,
+          "opacity": 0.94
+        },
+        {
+          "type": "Panel",
+          "x": 0,
+          "y": 449,
+          "layer": "UI",
+          "height": 91,
+          "opacity": 0.95
+        },
+        {
+          "type": "Readout",
+          "x": 20,
+          "y": 10,
+          "layer": "UI",
+          "name": "district"
+        },
+        {
+          "type": "Objective",
+          "x": 20,
+          "y": 35,
+          "layer": "UI",
+          "name": "objective"
+        },
+        {
+          "type": "Caption",
+          "x": 20,
+          "y": 455,
+          "layer": "UI",
+          "name": "vitals"
+        },
+        {
+          "type": "Objective",
+          "x": 20,
+          "y": 480,
+          "layer": "UI",
+          "name": "action"
+        },
+        {
+          "type": "Caption",
+          "x": 20,
+          "y": 510,
+          "layer": "UI",
+          "name": "message",
+          "width": 925
+        },
+        {
+          "type": "Panel",
+          "x": 0,
+          "y": 0,
+          "layer": "Paper",
+          "height": 540,
+          "color": "#162c2e",
+          "opacity": 0.97
+        },
+        {
+          "type": "Display",
+          "x": 38,
+          "y": 32,
+          "layer": "Ink",
+          "name": "pageTitle",
+          "height": 65
+        },
+        {
+          "type": "Body",
+          "x": 42,
+          "y": 107,
+          "layer": "Ink",
+          "name": "pageBody",
+          "width": 500,
+          "height": 355
+        },
+        {
+          "type": "Caption",
+          "x": 575,
+          "y": 432,
+          "layer": "Ink",
+          "name": "legend",
+          "text": "Вы — жёлтый · цель — оранжевая\nВыходы — зелёные · тайники — серые",
+          "width": 377,
+          "height": 50
+        },
+        {
+          "type": "Caption",
+          "x": 42,
+          "y": 486,
+          "layer": "Ink",
+          "text": "[Esc]   Закрыть"
+        }
+      ]
+    },
+    {
+      "name": "Lost",
+      "width": 960,
+      "height": 540,
+      "background": "#192e32",
+      "script": "scripts/scenes/Front.js",
+      "layers": [
+        {
+          "name": "Main"
+        },
+        {
+          "name": "UI",
+          "parallax": [
+            0,
+            0
+          ],
+          "zoomRate": 0,
+          "visible": true
+        }
+      ],
+      "instances": [
+        {
+          "type": "Cover",
+          "x": 0,
+          "y": 0,
+          "layer": "Main"
+        },
+        {
+          "type": "Panel",
+          "x": 0,
+          "y": 0,
+          "layer": "UI",
+          "width": 565,
+          "height": 540,
+          "color": "#102528",
+          "opacity": 0.76
+        },
+        {
+          "type": "Caption",
+          "x": 42,
+          "y": 82,
+          "layer": "UI",
+          "text": "РЕЧНОЙ ДИСПЕТЧЕРСКИЙ УЗЕЛ   /   016",
+          "width": 490
+        },
+        {
+          "type": "Display",
+          "x": 40,
+          "y": 128,
+          "layer": "UI",
+          "name": "title",
+          "text": "Последний рейс"
+        },
+        {
+          "type": "Body",
+          "x": 44,
+          "y": 204,
+          "layer": "UI",
+          "name": "copy",
+          "text": "В эфире говорят, что через три дня уйдёт последний катер. Ваш приёмник замолчал на середине фразы."
+        },
+        {
+          "type": "MenuItem",
+          "x": 46,
+          "y": 367,
+          "layer": "UI",
+          "name": "primary"
+        },
+        {
+          "type": "MenuItem",
+          "x": 46,
+          "y": 411,
+          "layer": "UI",
+          "name": "secondary"
+        },
+        {
+          "type": "MenuItem",
+          "x": 46,
+          "y": 470,
+          "layer": "UI",
+          "name": "volume"
+        }
+      ]
+    },
+    {
+      "name": "Ending",
+      "width": 960,
+      "height": 540,
+      "background": "#192e32",
+      "script": "scripts/scenes/Front.js",
+      "layers": [
+        {
+          "name": "Main"
+        },
+        {
+          "name": "UI",
+          "parallax": [
+            0,
+            0
+          ],
+          "zoomRate": 0,
+          "visible": true
+        }
+      ],
+      "instances": [
+        {
+          "type": "Cover",
+          "x": 0,
+          "y": 0,
+          "layer": "Main"
+        },
+        {
+          "type": "Panel",
+          "x": 0,
+          "y": 0,
+          "layer": "UI",
+          "width": 565,
+          "height": 540,
+          "color": "#102528",
+          "opacity": 0.76
+        },
+        {
+          "type": "Caption",
+          "x": 42,
+          "y": 82,
+          "layer": "UI",
+          "text": "РЕЧНОЙ ДИСПЕТЧЕРСКИЙ УЗЕЛ   /   016",
+          "width": 490
+        },
+        {
+          "type": "Display",
+          "x": 40,
+          "y": 128,
+          "layer": "UI",
+          "name": "title",
+          "text": "Последний рейс"
+        },
+        {
+          "type": "Body",
+          "x": 44,
+          "y": 204,
+          "layer": "UI",
+          "name": "copy",
+          "text": "В эфире говорят, что через три дня уйдёт последний катер. Ваш приёмник замолчал на середине фразы."
+        },
+        {
+          "type": "MenuItem",
+          "x": 46,
+          "y": 367,
+          "layer": "UI",
+          "name": "primary"
+        },
+        {
+          "type": "MenuItem",
+          "x": 46,
+          "y": 411,
+          "layer": "UI",
+          "name": "secondary"
+        },
+        {
+          "type": "MenuItem",
+          "x": 46,
+          "y": 470,
+          "layer": "UI",
+          "name": "volume"
+        }
+      ]
+    }
+  ]
+}

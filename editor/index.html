@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Искра</title>
+<link rel="icon" href="/favicon.svg">
+<script defer src="/editor/window-session.js"></script>
+<link rel="stylesheet" href="/editor/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="titlebar">
+    <span class="brand">✦</span>
+    <span id="project-name"></span>
+    <span id="crumb" class="crumb"></span>
+    <button id="tb-search" class="tb-search"></button>
+    <span class="grow"></span>
+    <span id="save-status"></span>
+    <span id="tb-actions"></span>
+  </header>
+  <div id="workspace">
+    <aside id="dock-left" class="dock">
+      <div class="dock-head" id="left-tabs"></div>
+      <div class="dock-body" id="panel-project"></div>
+      <div class="dock-body hidden" id="panel-outline"></div>
+      <div class="resizer" data-dock="left"></div>
+    </aside>
+    <section id="center">
+      <nav id="tabs"></nav>
+      <div id="views"></div>
+      <section id="console" class="hidden">
+        <div class="resizer-h"></div>
+        <div class="console-head"><span>Консоль игры</span><span class="grow"></span><span id="console-actions"></span></div>
+        <div id="console-body"></div>
+      </section>
+    </section>
+    <aside id="dock-right" class="dock">
+      <div class="resizer" data-dock="right"></div>
+      <div class="dock-body" id="props"></div>
+    </aside>
+  </div>
+  <footer id="statusbar"></footer>
+</div>
+<div id="toasts"></div>
+<input type="file" id="file-input" multiple hidden>
+<div id="drop-hint">Отпустите файлы, чтобы добавить в проект</div>
+<script type="module" src="/editor/app.js"></script>
+</body>
+</html>

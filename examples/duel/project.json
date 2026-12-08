@@ -1,0 +1,216 @@
+{
+  "name": "Двадцать одно",
+  "version": 1,
+  "settings": {
+    "title": "Двадцать одно",
+    "width": 800,
+    "height": 480,
+    "startScene": "Table",
+    "mainScript": "scripts/main.js",
+    "scaleMode": "letterbox",
+    "networkMode": "server",
+    "networkCapacity": 2
+  },
+  "assets": {
+    "images": [],
+    "sounds": [],
+    "fonts": []
+  },
+  "objects": [
+    {
+      "name": "Title",
+      "kind": "text",
+      "font": "sans-serif",
+      "fontSize": 32,
+      "color": "#ffe2ad",
+      "width": 740,
+      "height": 52,
+      "origin": [
+        0,
+        0
+      ],
+      "collision": "none",
+      "bold": true
+    },
+    {
+      "name": "Status",
+      "kind": "text",
+      "font": "sans-serif",
+      "fontSize": 20,
+      "color": "#c8baa2",
+      "width": 745,
+      "height": 36,
+      "origin": [
+        0,
+        0
+      ],
+      "collision": "none"
+    },
+    {
+      "name": "Total",
+      "kind": "text",
+      "font": "sans-serif",
+      "fontSize": 82,
+      "color": "#fff3db",
+      "width": 340,
+      "height": 100,
+      "origin": [
+        0,
+        0
+      ],
+      "collision": "none",
+      "bold": true
+    },
+    {
+      "name": "Turn",
+      "kind": "text",
+      "font": "sans-serif",
+      "fontSize": 23,
+      "color": "#aecfc0",
+      "width": 700,
+      "height": 44,
+      "origin": [
+        0,
+        0
+      ],
+      "collision": "none"
+    },
+    {
+      "name": "Hint",
+      "kind": "text",
+      "font": "sans-serif",
+      "fontSize": 18,
+      "color": "#d4c8b1",
+      "width": 760,
+      "height": 55,
+      "origin": [
+        0,
+        0
+      ],
+      "collision": "none"
+    },
+    {
+      "name": "Card",
+      "kind": "text",
+      "font": "sans-serif",
+      "fontSize": 37,
+      "color": "#fff1cf",
+      "width": 128,
+      "height": 68,
+      "origin": [
+        0,
+        0
+      ],
+      "collision": "box",
+      "script": "scripts/card.js",
+      "align": "center",
+      "valign": "middle",
+      "vars": {
+        "slot": 0
+      }
+    },
+    {
+      "name": "Again",
+      "kind": "text",
+      "font": "sans-serif",
+      "fontSize": 20,
+      "color": "#eedaa4",
+      "width": 260,
+      "height": 48,
+      "origin": [
+        0,
+        0
+      ],
+      "collision": "box",
+      "script": "scripts/again.js"
+    }
+  ],
+  "scenes": [
+    {
+      "name": "Table",
+      "width": 800,
+      "height": 480,
+      "background": "#292924",
+      "layers": [
+        {
+          "name": "Main"
+        }
+      ],
+      "instances": [
+        {
+          "type": "Title",
+          "x": 28,
+          "y": 16,
+          "text": "Двадцать одно",
+          "name": "Title"
+        },
+        {
+          "type": "Status",
+          "x": 28,
+          "y": 69,
+          "text": "",
+          "name": "Status"
+        },
+        {
+          "type": "Total",
+          "x": 28,
+          "y": 116,
+          "text": "0",
+          "name": "Total"
+        },
+        {
+          "type": "Turn",
+          "x": 28,
+          "y": 227,
+          "text": "",
+          "name": "Turn"
+        },
+        {
+          "type": "Hint",
+          "x": 28,
+          "y": 415,
+          "text": "Сыграйте карту, чтобы получить ровно 21. Перебор — победа соперника.\nКлик по карте или клавиши 1, 2, 3.",
+          "name": "Hint"
+        },
+        {
+          "type": "Again",
+          "x": 510,
+          "y": 305,
+          "text": "Ещё партия [пробел]",
+          "name": "Again",
+          "visible": false
+        },
+        {
+          "type": "Card",
+          "x": 30,
+          "y": 302,
+          "text": "—",
+          "name": "Card0",
+          "vars": {
+            "slot": 0
+          }
+        },
+        {
+          "type": "Card",
+          "x": 178,
+          "y": 302,
+          "text": "—",
+          "name": "Card1",
+          "vars": {
+            "slot": 1
+          }
+        },
+        {
+          "type": "Card",
+          "x": 326,
+          "y": 302,
+          "text": "—",
+          "name": "Card2",
+          "vars": {
+            "slot": 2
+          }
+        }
+      ]
+    }
+  ]
+}

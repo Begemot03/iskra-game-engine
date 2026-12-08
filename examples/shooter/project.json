@@ -1,0 +1,838 @@
+{
+ "name": "demo-shooter",
+ "version": 1,
+ "settings": {
+  "title": "Последний патруль",
+  "width": 800,
+  "height": 480,
+  "scaleMode": "letterbox",
+  "pixelArt": true,
+  "background": "#111b2a",
+  "startScene": "Menu",
+  "inputActions": [
+   { "name": "fire", "keys": ["space"], "buttons": ["a"] },
+   { "name": "impulse", "keys": ["x"], "buttons": ["b"] }
+  ]
+ },
+ "assets": {
+  "images": [
+   {
+    "name": "stars",
+    "file": "assets/stars.png"
+   },
+   {
+    "name": "ship",
+    "file": "assets/ship.png"
+   },
+   {
+    "name": "invader",
+    "file": "assets/invader.png"
+   },
+   {
+    "name": "pulse",
+    "file": "assets/pulse-bolt.png"
+   },
+   {
+    "name": "enemy-pulse",
+    "file": "assets/enemy-pulse-bolt.png"
+   },
+   {
+    "name": "console",
+    "file": "assets/console.png"
+   },
+   {
+    "name": "diver",
+    "file": "assets/diver.png"
+   },
+   {
+    "name": "flagship",
+    "file": "assets/flagship.png"
+   },
+   {
+    "name": "pad",
+    "file": "assets/pad.png"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "shot",
+    "file": "assets/shot.wav"
+   },
+   {
+    "name": "impulse",
+    "file": "assets/impulse.wav"
+   },
+   {
+    "name": "hit",
+    "file": "assets/hit.wav"
+   }
+  ],
+  "fonts": []
+ },
+ "objects": [
+  {
+   "name": "Starfield",
+   "kind": "tiled",
+   "width": 560,
+   "height": 480,
+   "origin": [
+    0,
+    0
+   ],
+   "collision": "none",
+   "image": "stars"
+  },
+  {
+   "name": "Ship",
+   "kind": "sprite",
+   "width": 48,
+   "height": 39,
+   "origin": [
+    0.5,
+    0.5
+   ],
+   "collision": "box",
+   "animations": [
+    {
+     "name": "default",
+     "image": "ship",
+     "frames": [
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Invader",
+   "kind": "sprite",
+   "width": 48,
+   "height": 30,
+   "origin": [
+    0.5,
+    0.5
+   ],
+   "collision": "box",
+   "animations": [
+    {
+     "name": "default",
+     "image": "invader",
+     "frames": [
+      0
+     ]
+    }
+   ],
+   "tags": [
+    "Raider"
+   ]
+  },
+  {
+   "name": "Pulse",
+   "kind": "sprite",
+   "width": 18,
+   "height": 9,
+   "origin": [
+    0.5,
+    0.5
+   ],
+   "collision": "box",
+   "animations": [
+    {
+     "name": "default",
+     "image": "pulse",
+     "frames": [
+      0
+     ]
+    }
+   ],
+   "tags": [
+    "Projectile"
+   ],
+   "behaviors": [
+    {
+     "type": "bullet",
+     "speed": 465
+    },
+    {
+     "type": "destroyoutside",
+     "margin": 30
+    }
+   ]
+  },
+  {
+   "name": "Status",
+   "kind": "text",
+   "width": 210,
+   "height": 90,
+   "origin": [
+    0,
+    0
+   ],
+   "collision": "none",
+   "font": "sans-serif",
+   "fontSize": 30,
+   "color": "#fff3da",
+   "bold": true,
+   "align": "left",
+   "valign": "top"
+  },
+  {
+   "name": "Counter",
+   "kind": "text",
+   "width": 210,
+   "height": 84,
+   "origin": [
+    0,
+    0
+   ],
+   "collision": "none",
+   "font": "sans-serif",
+   "fontSize": 24,
+   "color": "#66dfd4",
+   "bold": true,
+   "align": "left",
+   "valign": "top"
+  },
+  {
+   "name": "Hint",
+   "kind": "text",
+   "width": 210,
+   "height": 108,
+   "origin": [
+    0,
+    0
+   ],
+   "collision": "none",
+   "font": "sans-serif",
+   "fontSize": 16,
+   "color": "#e0e6dd",
+   "bold": false,
+   "align": "left",
+   "valign": "top"
+  },
+  {
+   "name": "SceneLink",
+   "kind": "text",
+   "width": 210,
+   "height": 48,
+   "origin": [
+    0,
+    0
+   ],
+   "collision": "box",
+   "font": "sans-serif",
+   "fontSize": 18,
+   "color": "#7de5db",
+   "bold": true,
+   "align": "left",
+   "valign": "center",
+   "script": "scripts/SceneLink.js",
+   "vars": {
+    "destination": "Patrol",
+    "shortcut": "enter"
+   },
+   "behaviors": [
+    {
+     "type": "button"
+    }
+   ]
+  },
+  {
+   "name": "EnemyPulse",
+   "kind": "sprite",
+   "width": 22,
+   "height": 14,
+   "origin": [
+    0.5,
+    0.5
+   ],
+   "collision": "box",
+   "animations": [
+    {
+     "name": "default",
+     "image": "enemy-pulse",
+     "frames": [
+      0
+     ]
+    }
+   ],
+   "tags": [
+    "Projectile"
+   ],
+   "behaviors": [
+    {
+     "type": "bullet",
+     "speed": 230
+    },
+    {
+     "type": "destroyoutside",
+     "margin": 30
+    }
+   ]
+  },
+  {
+   "name": "Explosion",
+   "kind": "particles",
+   "width": 16,
+   "height": 16,
+   "collision": "none",
+   "particles": {
+    "rate": 0,
+    "burst": 15,
+    "lifeMin": 0.18,
+    "lifeMax": 0.38,
+    "speedMin": 35,
+    "speedMax": 115,
+    "spread": 360,
+    "sizeStart": 6,
+    "sizeEnd": 0,
+    "colorStart": "#fff0b7",
+    "colorEnd": "#f16f78",
+    "alphaStart": 1,
+    "alphaEnd": 0,
+    "duration": 0.05,
+    "destroyWhenDone": true
+   }
+  },
+  {
+   "name": "Console",
+   "kind": "sprite",
+   "animations": [
+    {
+     "name": "default",
+     "image": "console",
+     "frames": [
+      0
+     ]
+    }
+   ],
+   "width": 240,
+   "height": 480,
+   "origin": [
+    0,
+    0
+   ],
+   "collision": "none"
+  },
+  {
+   "name": "SoundSwitch",
+   "kind": "text",
+   "width": 160,
+   "height": 44,
+   "origin": [
+    0,
+    0
+   ],
+   "collision": "box",
+   "font": "sans-serif",
+   "fontSize": 16,
+   "color": "#7de5db",
+   "bold": true,
+   "align": "left",
+   "valign": "center",
+   "script": "scripts/SoundSwitch.js",
+   "vars": {},
+   "behaviors": [
+    {
+     "type": "button"
+    }
+   ]
+  },
+  {
+   "name": "ControlPad",
+   "kind": "text",
+   "width": 202,
+   "height": 56,
+   "origin": [
+    0,
+    0
+   ],
+   "collision": "box",
+   "font": "sans-serif",
+   "fontSize": 20,
+   "color": "#7de5db",
+   "bold": true,
+   "align": "center",
+   "valign": "center",
+   "script": "",
+   "vars": {},
+   "behaviors": [
+    { "type": "button", "inputAction": "impulse", "hoverScale": 1, "pressScale": 1 }
+   ]
+  },
+  {
+   "name": "Diver",
+   "kind": "sprite",
+   "width": 46,
+   "height": 38,
+   "origin": [
+    0.5,
+    0.5
+   ],
+   "collision": "box",
+   "animations": [
+    {
+     "name": "default",
+     "image": "diver",
+     "frames": [
+      0
+     ]
+    }
+   ],
+   "tags": [
+    "Raider"
+   ]
+  },
+  {
+   "name": "Flagship",
+   "script": "scripts/Flagship.js",
+   "kind": "sprite",
+   "width": 146,
+   "height": 62,
+   "origin": [
+    0.5,
+    0.5
+   ],
+   "collision": "box",
+   "animations": [
+    {
+     "name": "default",
+     "image": "flagship",
+     "frames": [
+      0
+     ]
+    }
+   ],
+   "tags": [],
+   "behaviors": [
+    {
+     "type": "sine",
+     "period": 5,
+     "magnitude": 115
+    }
+   ]
+  },
+  {
+   "name": "PadFace",
+   "kind": "sprite",
+   "origin": [
+    0,
+    0
+   ],
+   "width": 202,
+   "height": 56,
+   "collision": "none",
+   "animations": [
+    {
+     "name": "default",
+     "image": "pad",
+     "frames": [
+      0
+     ]
+    }
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "name": "Menu",
+   "width": 800,
+   "height": 480,
+   "background": "#19263d",
+   "script": "scripts/Menu.js",
+   "layers": [
+    {
+     "name": "Background"
+    },
+    {
+     "name": "Main"
+    },
+    {
+     "name": "UI",
+     "parallax": [
+      0,
+      0
+     ],
+     "zoomRate": 0
+    }
+   ],
+   "instances": [
+    {
+     "type": "Console",
+     "x": 0,
+     "y": 0,
+     "layer": "Background"
+    },
+    {
+     "type": "Starfield",
+     "x": 240,
+     "y": 0,
+     "layer": "Background",
+     "name": "field"
+    },
+    {
+     "type": "Flagship",
+     "x": 520,
+     "y": 82,
+     "layer": "Main"
+    },
+    {
+     "type": "Invader",
+     "x": 382,
+     "y": 90,
+     "layer": "Main"
+    },
+    {
+     "type": "Invader",
+     "x": 658,
+     "y": 90,
+     "layer": "Main"
+    },
+    {
+     "type": "Ship",
+     "x": 512,
+     "y": 300,
+     "layer": "Main",
+     "name": "hero",
+     "width": 96,
+     "height": 78
+    },
+    {
+     "type": "Status",
+     "x": 20,
+     "y": 22,
+     "layer": "UI",
+     "name": "title",
+     "text": "Последний\nпатруль",
+     "props": {
+      "fontSize": 29
+     }
+    },
+    {
+     "type": "Hint",
+     "x": 20,
+     "y": 120,
+     "layer": "UI",
+     "name": "intro",
+     "text": "Четыре цели заряжают\nзащитный импульс.\n\nWASD / стрелки: полёт\nПробел: огонь · X: импульс\nНа экране: ведите\nкорабль пальцем.",
+     "height": 182,
+     "props": {
+      "fontSize": 15
+     }
+    },
+    {
+     "type": "SceneLink",
+     "x": 20,
+     "y": 321,
+     "layer": "UI",
+     "name": "start",
+     "text": "Начать  [Enter]",
+     "vars": {
+      "destination": "Patrol",
+      "shortcut": "enter"
+     }
+    },
+    {
+     "type": "SoundSwitch",
+     "x": 20,
+     "y": 385,
+     "layer": "UI",
+     "text": "Звук: вкл."
+    }
+   ]
+  },
+  {
+   "name": "Patrol",
+   "width": 800,
+   "height": 480,
+   "background": "#19263d",
+   "script": "scripts/Patrol.js",
+   "layers": [
+    {
+     "name": "Background"
+    },
+    {
+     "name": "Main"
+    },
+    {
+     "name": "UI",
+     "parallax": [
+      0,
+      0
+     ],
+     "zoomRate": 0
+    }
+   ],
+   "instances": [
+    {
+     "type": "Console",
+     "x": 0,
+     "y": 0,
+     "layer": "Background"
+    },
+    {
+     "type": "Starfield",
+     "x": 240,
+     "y": 0,
+     "layer": "Background",
+     "name": "field"
+    },
+    {
+     "type": "Ship",
+     "x": 520,
+     "y": 430,
+     "layer": "Main",
+     "name": "player"
+    },
+    {
+     "type": "Invader",
+     "x": 312,
+     "y": 44,
+     "layer": "Main"
+    },
+    {
+     "type": "Invader",
+     "x": 416,
+     "y": 44,
+     "layer": "Main"
+    },
+    {
+     "type": "Invader",
+     "x": 520,
+     "y": 44,
+     "layer": "Main"
+    },
+    {
+     "type": "Invader",
+     "x": 624,
+     "y": 44,
+     "layer": "Main"
+    },
+    {
+     "type": "Invader",
+     "x": 728,
+     "y": 44,
+     "layer": "Main"
+    },
+    {
+     "type": "Invader",
+     "x": 312,
+     "y": 100,
+     "layer": "Main"
+    },
+    {
+     "type": "Invader",
+     "x": 416,
+     "y": 100,
+     "layer": "Main"
+    },
+    {
+     "type": "Invader",
+     "x": 520,
+     "y": 100,
+     "layer": "Main"
+    },
+    {
+     "type": "Invader",
+     "x": 624,
+     "y": 100,
+     "layer": "Main"
+    },
+    {
+     "type": "Invader",
+     "x": 728,
+     "y": 100,
+     "layer": "Main"
+    },
+    {
+     "type": "Status",
+     "x": 20,
+     "y": 23,
+     "layer": "UI",
+     "name": "status",
+     "text": "Последний\nпатруль",
+     "props": {
+      "fontSize": 28
+     }
+    },
+    {
+     "type": "Counter",
+     "x": 20,
+     "y": 111,
+     "layer": "UI",
+     "name": "counter",
+     "text": "Очки: 0",
+     "props": {
+      "fontSize": 22
+     }
+    },
+    {
+     "type": "Hint",
+     "x": 20,
+     "y": 249,
+     "layer": "UI",
+     "name": "hint",
+     "text": "Разбейте строй."
+    },
+    {
+     "type": "Hint",
+     "x": 20,
+     "y": 183,
+     "layer": "UI",
+     "name": "wave",
+     "text": "Волна 1 / 3"
+    },
+    {
+     "type": "SceneLink",
+     "x": 17,
+     "y": 435,
+     "layer": "UI",
+     "text": "Меню",
+     "vars": {
+      "destination": "Menu",
+      "shortcut": "escape"
+     },
+     "width": 75,
+     "name": "menu",
+     "props": {
+      "fontSize": 16
+     }
+    },
+    {
+     "type": "SoundSwitch",
+     "x": 106,
+     "y": 435,
+     "layer": "UI",
+     "width": 117,
+     "text": "Звук: вкл."
+    },
+    {
+     "type": "PadFace",
+     "x": 18,
+     "y": 323,
+     "layer": "UI",
+     "width": 202
+    },
+    {
+     "type": "ControlPad",
+     "x": 18,
+     "y": 323,
+     "layer": "UI",
+     "text": "◎  Импульс   0/4",
+     "name": "impulsePad"
+    },
+    {
+     "type": "Hint",
+     "x": 20,
+     "y": 387,
+     "layer": "UI",
+     "text": "Пробел: огонь · X: импульс",
+     "height": 38,
+     "props": {
+      "fontSize": 15
+     }
+    }
+   ]
+  },
+  {
+   "name": "Result",
+   "width": 800,
+   "height": 480,
+   "background": "#19263d",
+   "script": "scripts/Result.js",
+   "layers": [
+    {
+     "name": "Background"
+    },
+    {
+     "name": "Main"
+    },
+    {
+     "name": "UI",
+     "parallax": [
+      0,
+      0
+     ],
+     "zoomRate": 0
+    }
+   ],
+   "instances": [
+    {
+     "type": "Console",
+     "x": 0,
+     "y": 0,
+     "layer": "Background"
+    },
+    {
+     "type": "Starfield",
+     "x": 240,
+     "y": 0,
+     "layer": "Background",
+     "name": "field"
+    },
+    {
+     "type": "Ship",
+     "x": 512,
+     "y": 300,
+     "layer": "Main",
+     "name": "hero",
+     "width": 96,
+     "height": 78
+    },
+    {
+     "type": "Status",
+     "x": 20,
+     "y": 26,
+     "layer": "UI",
+     "name": "title",
+     "text": "Итог вылета",
+     "props": {
+      "fontSize": 27
+     }
+    },
+    {
+     "type": "Counter",
+     "x": 20,
+     "y": 125,
+     "layer": "UI",
+     "name": "summary",
+     "text": "Волна 1 / 3\nОчки: 0",
+     "height": 145,
+     "props": {
+      "fontSize": 20
+     }
+    },
+    {
+     "type": "SceneLink",
+     "x": 20,
+     "y": 322,
+     "layer": "UI",
+     "name": "retry",
+     "text": "Ещё раз  [R]",
+     "vars": {
+      "destination": "Patrol",
+      "shortcut": "r"
+     }
+    },
+    {
+     "type": "SceneLink",
+     "x": 20,
+     "y": 376,
+     "layer": "UI",
+     "name": "menu",
+     "text": "В меню  [Esc]",
+     "vars": {
+      "destination": "Menu",
+      "shortcut": "escape"
+     }
+    },
+    {
+     "type": "SoundSwitch",
+     "x": 20,
+     "y": 426,
+     "layer": "UI",
+     "text": "Звук: вкл."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,604 @@
+{
+  "name": "Аварийный свет",
+  "version": 1,
+  "settings": {
+    "title": "Аварийный свет",
+    "width": 800,
+    "height": 480,
+    "startScene": "Menu",
+    "scaleMode": "letterbox",
+    "pixelArt": true,
+    "gravity": 780,
+    "background": "#122632"
+  },
+  "assets": {
+    "images": [
+      {
+        "name": "cell",
+        "file": "assets/cell.png"
+      },
+      {
+        "name": "cover",
+        "file": "assets/cover.png"
+      },
+      {
+        "name": "depot",
+        "file": "assets/depot.png"
+      },
+      {
+        "name": "drone",
+        "file": "assets/drone.png"
+      },
+      {
+        "name": "exit",
+        "file": "assets/exit.png"
+      },
+      {
+        "name": "rack",
+        "file": "assets/rack.png"
+      },
+      {
+        "name": "runner",
+        "file": "assets/runner.png"
+      }
+    ],
+    "sounds": [
+      {
+        "name": "alarm",
+        "file": "assets/alarm.wav"
+      },
+      {
+        "name": "charge",
+        "file": "assets/charge.wav"
+      }
+    ],
+    "fonts": []
+  },
+  "objects": [
+    {
+      "name": "Cover",
+      "kind": "sprite",
+      "width": 800,
+      "height": 480,
+      "origin": [
+        0.5,
+        0.5
+      ],
+      "collision": "none",
+      "animations": [
+        {
+          "name": "default",
+          "image": "cover",
+          "frames": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Title",
+      "kind": "text",
+      "width": 385,
+      "height": 72,
+      "origin": [
+        0,
+        0
+      ],
+      "collision": "none",
+      "font": "sans-serif",
+      "fontSize": 38,
+      "color": "#fff4db",
+      "bold": true
+    },
+    {
+      "name": "Brief",
+      "kind": "text",
+      "width": 364,
+      "height": 165,
+      "origin": [
+        0,
+        0
+      ],
+      "collision": "none",
+      "font": "sans-serif",
+      "fontSize": 18,
+      "color": "#d3e2de",
+      "lineHeight": 1.25
+    },
+    {
+      "name": "Readout",
+      "kind": "text",
+      "width": 560,
+      "height": 45,
+      "origin": [
+        0,
+        0
+      ],
+      "collision": "none",
+      "font": "sans-serif",
+      "fontSize": 22,
+      "color": "#bbefce",
+      "bold": true
+    },
+    {
+      "name": "SceneLink",
+      "kind": "text",
+      "width": 210,
+      "height": 48,
+      "origin": [
+        0,
+        0
+      ],
+      "collision": "box",
+      "font": "sans-serif",
+      "fontSize": 18,
+      "color": "#bbefce",
+      "bold": true,
+      "align": "left",
+      "valign": "center",
+      "script": "scripts/SceneLink.js",
+      "vars": {
+        "destination": "Depot",
+        "shortcut": "enter"
+      },
+      "behaviors": [
+        {
+          "type": "button"
+        }
+      ]
+    },
+    {
+      "name": "SoundSwitch",
+      "kind": "text",
+      "width": 160,
+      "height": 44,
+      "origin": [
+        0,
+        0
+      ],
+      "collision": "box",
+      "font": "sans-serif",
+      "fontSize": 16,
+      "color": "#bbefce",
+      "bold": true,
+      "align": "left",
+      "valign": "center",
+      "script": "scripts/SoundSwitch.js",
+      "vars": {},
+      "behaviors": [
+        {
+          "type": "button"
+        }
+      ]
+    },
+    {
+      "name": "Floor",
+      "kind": "sprite",
+      "width": 800,
+      "height": 480,
+      "origin": [
+        0.5,
+        0.5
+      ],
+      "collision": "none",
+      "animations": [
+        {
+          "name": "default",
+          "image": "depot",
+          "frames": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Runner",
+      "kind": "sprite",
+      "width": 24,
+      "height": 24,
+      "origin": [
+        0.5,
+        0.5
+      ],
+      "behaviors": [
+        {
+          "type": "eightdir",
+          "maxSpeed": 178,
+          "acceleration": 1000,
+          "deceleration": 1300
+        },
+        {
+          "type": "bound"
+        }
+      ],
+      "collision": "box",
+      "animations": [
+        {
+          "name": "default",
+          "image": "runner",
+          "frames": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Drone",
+      "kind": "sprite",
+      "width": 28,
+      "height": 24,
+      "origin": [
+        0.5,
+        0.5
+      ],
+      "behaviors": [
+        {
+          "type": "npc",
+          "patrolX": 145,
+          "patrolY": 0,
+          "speed": 85,
+          "radius": 150,
+          "target": "Runner"
+        }
+      ],
+      "collision": "box",
+      "animations": [
+        {
+          "name": "default",
+          "image": "drone",
+          "frames": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Cell",
+      "kind": "sprite",
+      "width": 20,
+      "height": 25,
+      "origin": [
+        0.5,
+        0.5
+      ],
+      "collision": "box",
+      "animations": [
+        {
+          "name": "default",
+          "image": "cell",
+          "frames": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Rack",
+      "kind": "sprite",
+      "width": 48,
+      "height": 50,
+      "origin": [
+        0.5,
+        0.5
+      ],
+      "behaviors": [
+        {
+          "type": "solid"
+        }
+      ],
+      "collision": "box",
+      "animations": [
+        {
+          "name": "default",
+          "image": "rack",
+          "frames": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Exit",
+      "kind": "sprite",
+      "width": 44,
+      "height": 48,
+      "origin": [
+        0.5,
+        0.5
+      ],
+      "collision": "box",
+      "animations": [
+        {
+          "name": "default",
+          "image": "exit",
+          "frames": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Header",
+      "kind": "sprite",
+      "width": 800,
+      "height": 54,
+      "origin": [
+        0.5,
+        0.5
+      ],
+      "color": "#0e222a",
+      "behaviors": [
+        {
+          "type": "solid"
+        }
+      ],
+      "collision": "box"
+    }
+  ],
+  "scenes": [
+    {
+      "name": "Menu",
+      "width": 800,
+      "height": 480,
+      "layers": [
+        {
+          "name": "Background"
+        },
+        {
+          "name": "Rigging"
+        },
+        {
+          "name": "Main"
+        },
+        {
+          "name": "UI",
+          "parallax": [
+            0,
+            0
+          ],
+          "zoomRate": 0
+        }
+      ],
+      "instances": [
+        {
+          "type": "Cover",
+          "x": 400,
+          "y": 240,
+          "layer": "Background"
+        },
+        {
+          "type": "Title",
+          "x": 28,
+          "y": 67,
+          "layer": "UI",
+          "text": "Аварийный свет"
+        },
+        {
+          "type": "Brief",
+          "x": 28,
+          "y": 146,
+          "layer": "UI",
+          "text": "Соберите три батареи и доберитесь до зелёной двери. Если дрон вас заметит, уходите за стеллажи.\n\nСтрелки или WASD — движение. На сенсорном экране удерживайте палец в нужной стороне."
+        },
+        {
+          "type": "SceneLink",
+          "x": 28,
+          "y": 318,
+          "layer": "UI",
+          "text": "Начать   [Enter]",
+          "vars": {
+            "destination": "Depot",
+            "shortcut": "enter"
+          }
+        },
+        {
+          "type": "SoundSwitch",
+          "x": 28,
+          "y": 384,
+          "layer": "UI"
+        }
+      ]
+    },
+    {
+      "name": "Depot",
+      "width": 800,
+      "height": 480,
+      "layers": [
+        {
+          "name": "Background"
+        },
+        {
+          "name": "Rigging"
+        },
+        {
+          "name": "Main"
+        },
+        {
+          "name": "UI",
+          "parallax": [
+            0,
+            0
+          ],
+          "zoomRate": 0
+        }
+      ],
+      "instances": [
+        {
+          "type": "Floor",
+          "x": 400,
+          "y": 240,
+          "layer": "Background"
+        },
+        {
+          "type": "Header",
+          "x": 400,
+          "y": 27,
+          "layer": "Main"
+        },
+        {
+          "type": "Exit",
+          "x": 748,
+          "y": 103,
+          "layer": "Main",
+          "name": "exit"
+        },
+        {
+          "type": "Runner",
+          "x": 64,
+          "y": 415,
+          "layer": "Main",
+          "name": "runner"
+        },
+        {
+          "type": "Drone",
+          "x": 316,
+          "y": 108,
+          "layer": "Main"
+        },
+        {
+          "type": "Drone",
+          "x": 410,
+          "y": 406,
+          "layer": "Main"
+        },
+        {
+          "type": "Cell",
+          "x": 80,
+          "y": 110,
+          "layer": "Main"
+        },
+        {
+          "type": "Cell",
+          "x": 416,
+          "y": 247,
+          "layer": "Main"
+        },
+        {
+          "type": "Cell",
+          "x": 730,
+          "y": 405,
+          "layer": "Main"
+        },
+        {
+          "type": "Rack",
+          "x": 220,
+          "y": 150,
+          "layer": "Main",
+          "height": 148
+        },
+        {
+          "type": "Rack",
+          "x": 228,
+          "y": 338,
+          "layer": "Main",
+          "height": 84
+        },
+        {
+          "type": "Rack",
+          "x": 540,
+          "y": 289,
+          "layer": "Main",
+          "height": 150
+        },
+        {
+          "type": "Rack",
+          "x": 650,
+          "y": 148,
+          "layer": "Main",
+          "height": 65
+        },
+        {
+          "type": "Readout",
+          "x": 22,
+          "y": 12,
+          "layer": "UI",
+          "name": "status",
+          "text": "Батареи   0 / 3"
+        },
+        {
+          "type": "Readout",
+          "x": 594,
+          "y": 17,
+          "layer": "UI",
+          "text": "Склад № 04",
+          "props": {
+            "fontSize": 16
+          },
+          "width": 184
+        }
+      ],
+      "script": "scripts/Depot.js"
+    },
+    {
+      "name": "Result",
+      "width": 800,
+      "height": 480,
+      "layers": [
+        {
+          "name": "Background"
+        },
+        {
+          "name": "Rigging"
+        },
+        {
+          "name": "Main"
+        },
+        {
+          "name": "UI",
+          "parallax": [
+            0,
+            0
+          ],
+          "zoomRate": 0
+        }
+      ],
+      "instances": [
+        {
+          "type": "Cover",
+          "x": 400,
+          "y": 240,
+          "layer": "Background"
+        },
+        {
+          "type": "Title",
+          "x": 28,
+          "y": 68,
+          "layer": "UI",
+          "name": "title",
+          "text": "Итог смены"
+        },
+        {
+          "type": "Brief",
+          "x": 28,
+          "y": 153,
+          "layer": "UI",
+          "name": "summary",
+          "text": "Раунд завершён."
+        },
+        {
+          "type": "SceneLink",
+          "x": 28,
+          "y": 296,
+          "layer": "UI",
+          "text": "Ещё раз   [Enter]",
+          "vars": {
+            "destination": "Depot",
+            "shortcut": "enter"
+          }
+        },
+        {
+          "type": "SceneLink",
+          "x": 28,
+          "y": 358,
+          "layer": "UI",
+          "text": "В меню   [Esc]",
+          "vars": {
+            "destination": "Menu",
+            "shortcut": "escape"
+          }
+        }
+      ],
+      "script": "scripts/Result.js"
+    }
+  ]
+}

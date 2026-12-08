@@ -1,0 +1,238 @@
+{
+  "name": "Сбор искр",
+  "version": 1,
+  "settings": {
+    "title": "Сбор искр",
+    "width": 800,
+    "height": 480,
+    "startScene": "Courtyard",
+    "mainScript": "scripts/main.js",
+    "scaleMode": "letterbox",
+    "networkMode": "host",
+    "networkCapacity": 4
+  },
+  "assets": {
+    "images": [],
+    "sounds": [],
+    "fonts": []
+  },
+  "objects": [
+    {
+      "name": "Header",
+      "kind": "text",
+      "font": "sans-serif",
+      "fontSize": 28,
+      "color": "#f4f8f1",
+      "width": 745,
+      "height": 44,
+      "origin": [
+        0,
+        0
+      ],
+      "collision": "none",
+      "bold": true
+    },
+    {
+      "name": "Status",
+      "kind": "text",
+      "font": "sans-serif",
+      "fontSize": 20,
+      "color": "#b8d2c8",
+      "width": 750,
+      "height": 34,
+      "origin": [
+        0,
+        0
+      ],
+      "collision": "none"
+    },
+    {
+      "name": "Hint",
+      "kind": "text",
+      "font": "sans-serif",
+      "fontSize": 18,
+      "color": "#bad3cb",
+      "width": 770,
+      "height": 38,
+      "origin": [
+        0,
+        0
+      ],
+      "collision": "none"
+    },
+    {
+      "name": "Runner",
+      "kind": "text",
+      "font": "sans-serif",
+      "fontSize": 38,
+      "color": "#9de6fa",
+      "width": 52,
+      "height": 52,
+      "origin": [
+        0.5,
+        0.5
+      ],
+      "collision": "none",
+      "text": "●",
+      "align": "center",
+      "valign": "middle"
+    },
+    {
+      "name": "Spark",
+      "kind": "text",
+      "font": "sans-serif",
+      "fontSize": 32,
+      "color": "#ffdb64",
+      "width": 45,
+      "height": 45,
+      "origin": [
+        0.5,
+        0.5
+      ],
+      "collision": "none",
+      "text": "✦",
+      "align": "center",
+      "valign": "middle"
+    }
+  ],
+  "scenes": [
+    {
+      "name": "Courtyard",
+      "width": 800,
+      "height": 480,
+      "background": "#142d31",
+      "layers": [
+        {
+          "name": "Main"
+        }
+      ],
+      "instances": [
+        {
+          "type": "Header",
+          "x": 22,
+          "y": 12,
+          "text": "Сбор искр",
+          "name": "Header"
+        },
+        {
+          "type": "Status",
+          "x": 22,
+          "y": 63,
+          "text": "",
+          "name": "Status"
+        },
+        {
+          "type": "Hint",
+          "x": 20,
+          "y": 440,
+          "text": "",
+          "name": "Hint"
+        },
+        {
+          "type": "Spark",
+          "x": 160,
+          "y": 130,
+          "text": "✦",
+          "name": "Spark0"
+        },
+        {
+          "type": "Spark",
+          "x": 400,
+          "y": 175,
+          "text": "✦",
+          "name": "Spark1"
+        },
+        {
+          "type": "Spark",
+          "x": 650,
+          "y": 150,
+          "text": "✦",
+          "name": "Spark2"
+        },
+        {
+          "type": "Spark",
+          "x": 200,
+          "y": 360,
+          "text": "✦",
+          "name": "Spark3"
+        },
+        {
+          "type": "Spark",
+          "x": 590,
+          "y": 350,
+          "text": "✦",
+          "name": "Spark4"
+        }
+      ]
+    },
+    {
+      "name": "Depot",
+      "width": 800,
+      "height": 480,
+      "background": "#232f43",
+      "layers": [
+        {
+          "name": "Main"
+        }
+      ],
+      "instances": [
+        {
+          "type": "Header",
+          "x": 22,
+          "y": 12,
+          "text": "Сбор искр",
+          "name": "Header"
+        },
+        {
+          "type": "Status",
+          "x": 22,
+          "y": 63,
+          "text": "",
+          "name": "Status"
+        },
+        {
+          "type": "Hint",
+          "x": 20,
+          "y": 440,
+          "text": "",
+          "name": "Hint"
+        },
+        {
+          "type": "Spark",
+          "x": 95,
+          "y": 330,
+          "text": "✦",
+          "name": "Spark0"
+        },
+        {
+          "type": "Spark",
+          "x": 270,
+          "y": 150,
+          "text": "✦",
+          "name": "Spark1"
+        },
+        {
+          "type": "Spark",
+          "x": 410,
+          "y": 355,
+          "text": "✦",
+          "name": "Spark2"
+        },
+        {
+          "type": "Spark",
+          "x": 552,
+          "y": 166,
+          "text": "✦",
+          "name": "Spark3"
+        },
+        {
+          "type": "Spark",
+          "x": 705,
+          "y": 300,
+          "text": "✦",
+          "name": "Spark4"
+        }
+      ]
+    }
+  ]
+}
